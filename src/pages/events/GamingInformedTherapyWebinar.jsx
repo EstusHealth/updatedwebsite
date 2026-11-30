@@ -27,25 +27,37 @@ const SECTIONS = [
   ['About', 'about'],
 ]
 
-/* Chapter markers from the recording. The times come from the meeting
-   transcript, which includes a few minutes of pre-session chat, so the
-   published video may start at a different point. Spot-check two or three
-   markers against the real video, then set CHAPTER_OFFSET (in seconds) to shift
-   every marker at once. */
+/* Chapter markers, copied from the chapters on the published YouTube video
+   (re-edited upload, 30 November 2026). If the video is ever re-cut, paste the
+   new chapter list here. CHAPTER_OFFSET (in seconds) shifts every marker at
+   once and should stay 0 while these match the video description. */
 const CHAPTER_OFFSET = 0
 const CHAPTERS = [
-  ['0:05', 'Welcome and why this session'],
-  ['6:00', "Liam's path: finance, libraries, sales, then OT"],
-  ['10:00', 'Gaming as an occupation'],
-  ['12:35', 'Rapport and connection'],
-  ['19:25', 'The clinical frameworks'],
-  ['20:56', 'The gaming profile and baseline drift'],
-  ['23:52', 'Small hinges that swing big doors'],
-  ['27:44', 'How to implement it'],
-  ['32:47', 'Stakeholders and the in-between'],
-  ['39:17', 'Games by platform'],
-  ['47:45', 'Between sessions: Discord and Minecraft'],
-  ['53:11', 'Live Q&A'],
+  ['0:00', 'Intro'],
+  ['0:38', 'Who is Liam Fagan?'],
+  ['4:59', 'Gaming as an occupation'],
+  ['7:30', 'Rapport: meeting gamers where they are'],
+  ['12:59', 'The models behind the work'],
+  ['17:18', 'Small hinges: what we work on first'],
+  ['20:47', 'How we run gaming sessions'],
+  ['25:54', 'Gaming as the first step back'],
+  ['32:32', 'The best games for therapy'],
+  ['40:44', 'The in-between: Discord and Minecraft'],
+  ['46:33', 'Live Q&A'],
+  ['46:54', 'In-home and clinic sessions'],
+  ['47:39', 'When parents think screen time is evil'],
+  ['48:45', 'Best VR games for therapy'],
+  ['50:11', 'Nostalgia gaming and rapport'],
+  ['51:00', 'PVP games in therapy'],
+  ['52:17', 'Keeping parents and stakeholders on board'],
+  ['55:39', 'Nintendo for in-person sessions'],
+  ['57:18', "What if you're not a gamer?"],
+  ['1:04:41', 'Rapport while building daily living skills'],
+  ['1:06:57', 'VR setup and Overcooked'],
+  ['1:08:33', 'What gaming therapy looks like in clinic'],
+  ['1:11:19', 'When clients play age-inappropriate games'],
+  ['1:18:46', 'GTA, nuance and impulse control'],
+  ['1:22:56', 'Why I ran this workshop'],
 ]
 const toSeconds = (t) => {
   const p = t.split(':').map(Number)

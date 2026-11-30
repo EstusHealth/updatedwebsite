@@ -31,7 +31,7 @@
 
 export const ROUTES = [
   // Main
-  { path: '/', label: 'Home', group: 'Main', priority: 1.0, lastmod: '2026-10-28' },
+  { path: '/', label: 'Home', group: 'Main', priority: 1.0, lastmod: '2026-12-01' },
   { path: '/team', label: 'Meet the Team', group: 'Main', priority: 0.8, lastmod: '2026-07-12' },
   { path: '/clients', label: 'Client Portal: Book, Move or Cancel', group: 'Main', priority: 0.6, lastmod: '2026-10-28' },
   { path: '/contact', label: 'Book a Free Call & Referrals', group: 'Main', priority: 0.9, lastmod: '2026-10-28' },
@@ -47,12 +47,12 @@ export const ROUTES = [
   { path: '/services/assessments-reports', label: 'Assessments & Reports', group: 'Services', priority: 0.8, lastmod: '2026-07-12' },
 
   // Events
-  { path: '/events', label: 'Events & Webinars', group: 'Events', priority: 0.7, lastmod: '2026-07-12' },
-  { path: '/events/gaming-informed-therapy', label: 'Gaming-Informed Therapy Webinar', group: 'Events', priority: 0.7, lastmod: '2026-07-12' },
-  { path: '/events/boundary-setting', label: 'Boundary Setting Webinar', group: 'Events', priority: 0.7, lastmod: '2026-07-18' },
+  { path: '/events', label: 'Events & Webinars', group: 'Events', priority: 0.7, lastmod: '2026-12-01' },
+  { path: '/events/gaming-informed-therapy', label: 'Gaming-Informed Therapy Webinar', group: 'Events', priority: 0.7, lastmod: '2026-12-01' },
+  { path: '/events/boundary-setting', label: 'Boundary Setting Webinar', group: 'Events', priority: 0.7, lastmod: '2026-12-01' },
 
   // Guides and tools
-  { path: '/resources', label: 'Free Resources', group: 'Free Resources', priority: 0.7, lastmod: '2026-07-12' },
+  { path: '/resources', label: 'Free Resources', group: 'Free Resources', priority: 0.7, lastmod: '2026-12-01' },
   { path: '/resources/understanding-pda', label: 'Understanding PDA', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
   { path: '/resources/late-autism-diagnosis', label: 'Late Autism Diagnosis', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
   { path: '/resources/executive-function-complex-health', label: 'Executive Function & Complex Health', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },

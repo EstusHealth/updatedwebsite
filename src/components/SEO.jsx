@@ -64,7 +64,7 @@ export function videoObject(w) {
     url: `${SITE}${w.path}`,
     thumbnailUrl: `https://i.ytimg.com/vi/${w.videoId}/maxresdefault.jpg`,
     embedUrl: `https://www.youtube-nocookie.com/embed/${w.videoId}`,
-    uploadDate: w.dateISO,
+    uploadDate: w.uploadISO || w.dateISO,
     // `duration` in the catalogue is approximate ("~60 min"); keep it as a
     // whole-minute ISO 8601 value and drop it entirely if it is not parseable.
     ...(/(\d+)/.test(w.duration) ? { duration: `PT${w.duration.match(/(\d+)/)[1]}M` } : {}),

@@ -5,8 +5,11 @@
    page component (src/pages/events/*); this file holds only the index metadata.
 
    `videoId` is a YouTube ID. Thumbnails are derived from it, so we never store
-   an image path. To publish a new webinar: add an entry here, create its page
-   component, and wire the route in App.jsx.
+   an image path. `dateISO` is when the workshop ran; `uploadISO` is when the
+   current recording went up on YouTube (used for the video schema). To publish
+   a new webinar: add an entry here, create its page component, and wire the
+   route in App.jsx. The newest ones also show on the home page and the
+   resources hub through <LatestWebinars />.
    ========================================================================== */
 
 export const WEBINARS = [
@@ -17,10 +20,11 @@ export const WEBINARS = [
     title: 'Saying No: Boundary Setting',
     subtitle: 'Boundaries for neurodivergent brains, without the burnout',
     presenter: 'Liam Fagan & Nic Voican',
-    videoId: 'FoOVggbOI94',
+    videoId: '5I4NgKs5Ci4',
     dateISO: '2026-07-16',
+    uploadISO: '2026-11-30',
     dateLabel: 'July 2026',
-    duration: '~60 min',
+    duration: '~56 min',
     blurb:
       'What a boundary actually is (and the four things people mistake for one), the porous to rigid spectrum, the eight domains of life boundaries touch, and a six-step way to set them. Work through interactive tools, copy-ready scripts, and a troubleshooting guide for when you get push-back.',
   },
@@ -31,10 +35,11 @@ export const WEBINARS = [
     title: 'Gaming-Informed Therapy',
     subtitle: 'Why the controller belongs in the clinic room',
     presenter: 'Liam Fagan',
-    videoId: 'rU-a07QBf5w',
+    videoId: '53yh4yEU20k',
     dateISO: '2026-05-22',
+    uploadISO: '2026-11-30',
     dateLabel: 'May 2026',
-    duration: '~100 min',
+    duration: '~84 min',
     blurb:
       'How gaming, used with intention, becomes a bridge to communication, regulation and real-world goals for autistic, ADHD and PDA-profile clients. Watch the full workshop, browse a therapist-tested library of co-op games, and see the frameworks behind the play.',
   },
@@ -44,5 +49,9 @@ export const WEBINARS = [
 // guaranteed to exist for every upload, so callers fall back to `hqdefault`.
 export const ytThumb = (videoId, quality = 'maxresdefault') =>
   `https://i.ytimg.com/vi/${videoId}/${quality}.jpg`
+
+// Newest first, by the date the workshop ran.
+export const latestWebinars = (n = 2) =>
+  [...WEBINARS].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, n)
 
 export const webinarBySlug = (slug) => WEBINARS.find((w) => w.slug === slug)

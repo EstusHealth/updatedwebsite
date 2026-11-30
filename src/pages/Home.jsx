@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { Btn } from '../components/Bits'
+import LatestWebinars from '../components/LatestWebinars'
 import { BOOK_PATH, CAPACITY, DRIVING_WAITLIST } from '../lib/site'
 
 const AUDIENCES = [
@@ -175,6 +176,15 @@ export default function Home() {
           <SecIntro eyebrow="Real people, not a call centre" title="Meet the team" id="team-title" />
           <Crew />
           <div className="team-foot"><Btn to="/team" variant="btn--ghost">Full bios ▸</Btn></div>
+        </div>
+      </section>
+
+      {/* LATEST WEBINARS: a quiet strip, fed by src/lib/webinars.js */}
+      <section aria-labelledby="webinars-title" style={{ paddingTop: 0, paddingBottom: 48 }}>
+        <div className="wrap">
+          <SecIntro eyebrow="Free to watch" title="Latest webinars" id="webinars-title" />
+          <LatestWebinars />
+          <p className="latest-foot"><Link to="/events">All events and recordings ▸</Link></p>
         </div>
       </section>
 

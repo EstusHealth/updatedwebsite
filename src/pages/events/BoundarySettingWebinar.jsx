@@ -6,9 +6,9 @@ import { webinarBySlug } from '../../lib/webinars'
 import { PODCASTS } from '../../lib/site'
 
 /* Saying No: Boundary Setting for Neurodivergent Brains, as a free, navigable
-   resource hub built from Liam Fagan and Nic Voican's live webinar. The
-   recording is not published yet (WEBINAR.videoId is null), so the Watch
-   section shows a "coming soon" state and a static outline until it is.
+   resource hub built from Liam Fagan and Nic Voican's live webinar. If
+   WEBINAR.videoId is ever null, the Watch section falls back to a "coming
+   soon" state and a static outline.
 
    Content is drawn from the live session. Australian spelling, no em-dashes,
    second person, per the site copy rules. This is general education, not
@@ -31,23 +31,37 @@ const SECTIONS = [
   ['About', 'about'],
 ]
 
-/* Chapter markers for the recording. The times below are taken from the
-   meeting transcript, whose clock starts before the on-camera recording did, so
-   the published video is offset from those times. CHAPTER_OFFSET shifts every
-   marker at once: spot-check two or three against the real video, then set the
-   one number (in seconds, negative to pull markers earlier). */
-const CHAPTER_OFFSET = -466
+/* Chapter markers, copied from the chapters on the published YouTube video
+   (re-edited upload, 30 November 2026). If the video is ever re-cut, paste the
+   new chapter list here. CHAPTER_OFFSET (in seconds) shifts every marker at
+   once and should stay 0 while these match the video description. */
+const CHAPTER_OFFSET = 0
 const CHAPTERS = [
-  ['11:55', 'Welcome and why this session'],
-  ['13:53', 'What a boundary actually is'],
-  ['15:00', 'The four look-alikes'],
-  ['18:27', 'Why bother: the goals'],
-  ['27:49', 'Porous, healthy and rigid'],
-  ['31:25', 'Having something to protect'],
-  ['33:22', 'A need, not a diagnosis'],
-  ['40:12', 'The six steps'],
-  ['43:20', 'The eight domains'],
-  ['58:40', 'Live Q&A'],
+  ['0:00', 'Intro'],
+  ['0:28', 'Welcome and introductions'],
+  ['2:33', 'What is a boundary?'],
+  ['3:27', 'What a boundary is not'],
+  ['7:00', 'Why boundaries matter'],
+  ['9:20', 'Boundaries at work'],
+  ['13:50', 'Sensory needs and transitions'],
+  ['16:54', 'Rigid, healthy and porous boundaries'],
+  ['20:05', 'Have something to protect'],
+  ['22:39', 'Communicating your needs'],
+  ['24:36', 'When people push back'],
+  ['29:19', 'Six steps to setting a boundary'],
+  ['32:38', 'Eight types of boundaries'],
+  ['35:10', 'Relational boundaries'],
+  ['36:11', 'Emotional boundaries'],
+  ['37:05', 'Time boundaries'],
+  ['38:49', 'Identity boundaries'],
+  ['40:47', 'Intellectual boundaries'],
+  ['43:42', 'Devices and availability'],
+  ['45:21', 'Money boundaries'],
+  ['47:35', 'Live Q&A'],
+  ['50:32', 'Go-to resources'],
+  ['51:37', 'When someone imposes a rule on you'],
+  ['53:51', 'Why these webinars are free'],
+  ['54:37', 'Communication boundaries and AAC'],
 ]
 const toSeconds = (t) => {
   const p = t.split(':').map(Number)

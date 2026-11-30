@@ -4,6 +4,7 @@ import SEO, { breadcrumb } from '../../components/SEO'
 import { PageHero, CTABand, Btn, ReferralButton } from '../../components/Bits'
 import { JumpNav, StickyJumpNav, useActiveSection, useScrolledPast } from '../../components/JumpNav'
 import { COMMCARD_APP, GIVEWAY_APP } from '../../lib/site'
+import LatestWebinars from '../../components/LatestWebinars'
 
 // Sections users can jump to, in page order. [label, anchor id].
 const SECTIONS = [
@@ -162,6 +163,9 @@ export default function ResourcesHub() {
           <span className="eyebrow eyebrow--mauve">Events & Media</span>
           <h2 className="sec-head" style={{ marginTop: 16 }}>Come along, or catch up.</h2>
           <p className="lead" style={{ margin: '14px auto 0' }}>Live events, a growing archive of recordings, our podcasts, and the weekly Journal Club on Instagram.</p>
+          <div style={{ marginTop: 28 }}>
+            <LatestWebinars />
+          </div>
           <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
             <Btn to="/events" big>Events & Media ▸</Btn>
           </div>
