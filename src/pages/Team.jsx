@@ -161,28 +161,6 @@ export default function Team() {
         </div>
       </section>
 
-      {/* Non-clinical staff. Kept visually distinct from the clinician bios on
-          purpose, so the line between clinical and non-clinical stays obvious. */}
-      <section className="tint-section" id="operations">
-        <div className="wrap wrap--narrow">
-          <span className="eyebrow eyebrow--mauve">Operations</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Not everyone here is a clinician.</h2>
-          <article className="card card--static" id="jamie" style={{ marginTop: 24 }}>
-            <h3 style={{ fontSize: '1.4rem', color: 'var(--heading)', textTransform: 'uppercase', margin: '0 0 4px' }}>Jamie</h3>
-            <p className="role" style={{ margin: 0 }}>Accounts &amp; Admin · Live Sessions facilitator</p>
-            <p style={{ color: 'var(--text)', fontWeight: 600, margin: '14px 0 0' }}>
-              Jamie keeps the invoicing and admin running, which is the only reason the rest of us get to do clinical work.
-            </p>
-            <p style={{ color: 'var(--text-soft)', margin: '10px 0 0' }}>
-              He also competes in Fortnite at a top 250 Oceania level while studying at university, and he runs our free weekly Live Sessions on Discord. Jamie is not a clinician and doesn't give therapeutic advice.
-            </p>
-            <p style={{ marginTop: 18, marginBottom: 0 }}>
-              <Btn to="/services/live-sessions" variant="btn--ghost">See the Live Sessions ▸</Btn>
-            </p>
-          </article>
-        </div>
-      </section>
-
       <CTABand
         title="Ready to work with us?"
         body="Whether you're self-referring, a parent, or a support coordinator, we're here to help find the right fit."

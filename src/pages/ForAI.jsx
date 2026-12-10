@@ -30,7 +30,6 @@ const SERVICES = [
   ['Small Hinges Programs', '/services/small-hinges', `Short, single-session OT on one area at a time. Clients pick one or several, up to six sessions. Areas: ${HINGES.map((h) => h.h.toLowerCase()).join(', ')}.`],
   ['Gaming-Informed Therapy', '/services/gaming-informed-therapy', 'Therapy that uses games as a real clinical medium, plus a private, clinician-moderated Minecraft Bedrock server for clients between sessions.'],
   ['Assessments & Reports', '/services/assessments-reports', 'Functional capacity assessments, NDIS reports and OT documentation. Done by Nik Peshwani.'],
-  ['Live Sessions', '/services/live-sessions', 'Free weekly done-with-you sessions on Discord: Performance Gaming, and The Daily Grind (body doubling for study, admin and planning).'],
   ['Driving OT (coming soon)', '/resources/driving-ot', 'In-person driving assessments in Perth for learner drivers and fitness to drive. Waitlist open now.'],
 ]
 

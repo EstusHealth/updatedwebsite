@@ -14,7 +14,6 @@ import ForAI from './pages/ForAI'
 
 import OccupationalTherapy from './pages/services/OccupationalTherapy'
 import GamingInformedTherapy from './pages/services/GamingInformedTherapy'
-import LiveSessions from './pages/services/LiveSessions'
 import AssessmentsReports from './pages/services/AssessmentsReports'
 import SmallHinges from './pages/services/SmallHinges'
 
@@ -77,7 +76,6 @@ export default function App() {
 
         <Route path="/services/occupational-therapy" element={<OccupationalTherapy />} />
         <Route path="/services/gaming-informed-therapy" element={<GamingInformedTherapy />} />
-        <Route path="/services/live-sessions" element={<LiveSessions />} />
         <Route path="/services/assessments-reports" element={<AssessmentsReports />} />
         <Route path="/services/small-hinges" element={<SmallHinges />} />
 

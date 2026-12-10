@@ -34,8 +34,9 @@ export const CAPACITY = {
   clinicianStatus: 'Summer holiday & Term 1 2027 places available',
 }
 
-// Services menu. Assessments & Reports and Live Sessions stay live at their
-// own URLs but are out of the menus (site map v2, October 2026).
+// Services menu. Assessments & Reports stays live at its own URL but is out
+// of the menus (site map v2, October 2026). Live Sessions was retired in
+// December 2026 and redirects to Gaming-Informed Therapy.
 export const SERVICES = [
   { to: '/services/occupational-therapy', label: 'Occupational Therapy' },
   { to: '/services/small-hinges', label: 'Small Hinges' },
