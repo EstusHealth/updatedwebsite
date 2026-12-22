@@ -214,7 +214,7 @@ export default function Room() {
       <section className="room" aria-labelledby="hero-title">
         <div className="wrap room-top">
           <div className="room-copy">
-            <h1 id="hero-title">Can't sleep at night? We change the room, not the person.</h1>
+            <h1 id="hero-title"><span>Can't sleep at night?</span> <span>We change the room, not the person.</span></h1>
             <p className="sub">Sleep is one example. We're neuroaffirming occupational therapists for kids, teens and adults, and we do the same for daily routines, school, anxiety, sensory needs and social skills.</p>
             <div className="hero-cta">
               <Btn to={BOOK_PATH} big>Get started</Btn>
