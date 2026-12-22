@@ -1,20 +1,11 @@
-import { useRef } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO, { breadcrumb } from '../../components/SEO'
-import { PageHero, CTABand, Btn, ReferralButton } from '../../components/Bits'
-import { JumpNav, StickyJumpNav, useActiveSection, useScrolledPast } from '../../components/JumpNav'
+import { PageHero, CTABand, Btn, BookButton, SecIntro } from '../../components/Bits'
 import { COMMCARD_APP, GIVEWAY_APP } from '../../lib/site'
 import LatestWebinars from '../../components/LatestWebinars'
 
-// Sections users can jump to, in page order. [label, anchor id].
-const SECTIONS = [
-  ['Quizzes', 'quizzes'],
-  ['Guides', 'guides'],
-  ['Tools', 'tools'],
-  ['Driving OT', 'driving-ot'],
-  ['Events & Media', 'events'],
-]
-
+/* [name, path, topic, blurb] */
 const QUIZZES = [
   ['The Estus Sensory Profile', '/resources/sensory-profile', 'Sensory', 'Map your sensory strengths and patterns in about 7 minutes. Free, private, and yours to keep as a beautifully branded PDF report. Kids and teen/adult versions.'],
   ['PDA Profile Quiz', '/resources/pda-quiz', 'Autism', 'Discover your PDA archetype and get personalised strategies for navigating demands.'],
@@ -36,147 +27,86 @@ const GUIDES = [
 ]
 
 const TOOLS = [
-  { name: 'CommCard', tag: 'Augmented Communication App', desc: 'Ready-made phrases and custom cards for moments when speaking is hard. No signup, no data collected.', primary: { href: COMMCARD_APP, label: 'Open CommCard ↗' }, secondary: { to: '/resources/commcard', label: 'Learn more' } },
-  { name: 'The Shared Lexicon', tag: 'Interactive Glossary', desc: 'A family-friendly, neuroaffirming glossary across OT, neurodivergence, LGBTQIA+, gaming and Gen Z slang. Search any term, or expand a domain to explore.', primary: { to: '/resources/lexicon', label: 'Open the lexicon ▸' } },
-  { name: 'Open Loops', tag: 'Journaling Tool', desc: 'A private journaling tool for the unfinished threads your brain keeps running. Park them, give them a tiny next step, or close them.', primary: { to: '/resources/open-loops', label: 'Open the tool ▸' } },
-  { name: 'Second Brain Setup', tag: 'Free Guide', desc: 'Build a private second brain in Discord, so your actual brain can stop holding it all. A step-by-step setup you already have the app for.', primary: { to: '/resources/second-brain', label: 'Set it up ▸' } },
+  { name: 'CommCard', tag: 'Augmented Communication App', desc: 'Ready-made phrases and custom cards for moments when speaking is hard. No signup, no data collected.', primary: { href: COMMCARD_APP, label: 'Open CommCard' }, secondary: { to: '/resources/commcard', label: 'Learn more' } },
+  { name: 'The Shared Lexicon', tag: 'Interactive Glossary', desc: 'A family-friendly, neuroaffirming glossary across OT, neurodivergence, LGBTQIA+, gaming and Gen Z slang. Search any term, or expand a domain to explore.', primary: { to: '/resources/lexicon', label: 'Open the lexicon' } },
+  { name: 'Open Loops', tag: 'Journaling Tool', desc: 'A private journaling tool for the unfinished threads your brain keeps running. Park them, give them a tiny next step, or close them.', primary: { to: '/resources/open-loops', label: 'Open the tool' } },
+  { name: 'Second Brain Setup', tag: 'Free Guide', desc: 'Build a private second brain in Discord, so your actual brain can stop holding it all. A step-by-step setup you already have the app for.', primary: { to: '/resources/second-brain', label: 'Set it up' } },
 ]
 
-// Driving OT: the driving-specific resources, grouped in their own section so
-// learner drivers and their supporters have one place to land.
 const DRIVING = [
-  { name: 'Give Way!', tag: 'WA Road Rules Arcade', desc: 'A free arcade with 112 WA road scenarios. See the intersection from above and from the driver\'s seat, spot the hazard, then pick the safe move. Every rule referenced back to Drive Safe.', primary: { href: GIVEWAY_APP, label: 'Play Give Way! ▸' }, secondary: { to: '/resources/driving-ot', label: 'Learn more' } },
-  { name: 'Learner Driver Style Quiz', tag: 'Quiz', desc: 'Three quick sections reveal your driver type, your hazard radar and focus, and your sensory style on the road, plus practical tips to grow.', primary: { to: '/resources/learner-driver-quiz', label: 'Take the quiz ▸' } },
-  { name: 'Why driving is an OT thing', tag: 'Guide', desc: 'Scanning, predicting, deciding, and moving all at once, with the sensory load of a live road on top. Here is how we think about driving as an occupation.', primary: { to: '/resources/driving-ot', label: 'Read up ▸' } },
+  { name: 'Give Way!', tag: 'Driving', desc: 'A free arcade with 112 WA road scenarios. Spot the hazard, then pick the safe move. Every rule is referenced back to Drive Safe.', href: GIVEWAY_APP },
+  { name: 'Why driving is an OT thing', tag: 'Driving', desc: 'Scanning, predicting, deciding and moving all at once, with the sensory load of a live road on top.', to: '/resources/driving-ot', guide: true },
 ]
+
+const ALL = [
+  ...QUIZZES.map(([name, to, tag, desc]) => ({ kind: 'Quiz', name, to, tag, desc })),
+  ...GUIDES.map(([name, to, tag, mins, desc]) => ({ kind: 'Guide', name, to, tag, mins, desc })),
+  ...TOOLS.map((t) => ({ kind: 'Tool', name: t.name, tag: t.tag, desc: t.desc, ...t.primary })),
+  ...DRIVING.map((d) => ({ kind: d.guide ? 'Guide' : 'Tool', ...d })),
+]
+const KINDS = [['', 'Everything'], ['Quiz', 'Quizzes'], ['Guide', 'Guides'], ['Tool', 'Tools']]
+
+function Library() {
+  const [kind, setKind] = useState('')
+  const [q, setQ] = useState('')
+  const found = useMemo(() => {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean)
+    return ALL.filter((r) => (!kind || r.kind === kind) && words.every((w) => `${r.name} ${r.tag} ${r.desc} ${r.kind}`.toLowerCase().includes(w)))
+  }, [kind, q])
+
+  return (
+    <>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 24px', alignItems: 'center', marginBottom: 14 }}>
+        <label className="sr" htmlFor="find">Search the free tools</label>
+        <input id="find" className="search" type="search" placeholder="Try sleep, PDA or driving" value={q} onChange={(e) => setQ(e.target.value)} />
+        <div className="seg" role="group" aria-label="Show" style={{ flex: '1 1 380px', maxWidth: 520 }}>
+          {KINDS.map(([k, label]) => <button key={label} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>{label}</button>)}
+        </div>
+      </div>
+      <p className="small" aria-live="polite" style={{ margin: '0 0 24px' }}>{found.length === 1 ? '1 thing' : `${found.length} things`} to use</p>
+      {found.length === 0 && <p>Nothing matches that yet. Try a shorter word, or <Link className="text-link" to="/contact">ask us directly</Link>.</p>}
+      <div className="lib">
+        {found.map((r) => {
+          const inner = (
+            <>
+              <span className={`kind kind--${r.kind.toLowerCase()}`}>{r.kind}{r.mins ? `, ${r.mins}` : ''}</span>
+              <h3>{r.name}</h3>
+              <p>{r.desc}</p>
+            </>
+          )
+          return r.to ? <Link key={r.name} to={r.to}>{inner}</Link> : <a key={r.name} href={r.href}>{inner}</a>
+        })}
+      </div>
+    </>
+  )
+}
 
 export default function ResourcesHub() {
-  const active = useActiveSection(SECTIONS)
-  const sentinelRef = useRef(null)
-  const showSticky = useScrolledPast(sentinelRef)
   return (
     <>
       <SEO
         title="Free Resources | Estus Health"
         description="Free interactive quizzes and in-depth guides on PDA, autism, sleep, executive function, burnout, and gaming. Know your brain. Build your life."
         path="/resources"
-        schema={breadcrumb([
-          { name: 'Home', path: '/' },
-          { name: 'Free Resources', path: '/resources' },
-        ])}
+        schema={breadcrumb([{ name: 'Home', path: '/' }, { name: 'Free Resources', path: '/resources' }])}
       />
-      <PageHero eyebrow="Learn & Explore" title="Know your brain." accent="Build your life."
-        sub2="Understanding your neurotype is the first step toward support that actually sticks."
-        sub="Explore our free quizzes and guides, written for people navigating these experiences, not about them. No jargon, no clinical distance.">
-        <JumpNav sections={SECTIONS} active={active} />
-      </PageHero>
+      <PageHero title="Know your brain. Build your life."
+        sub="Free quizzes, guides and tools, written for people living this, not about them. No sign-up, no jargon." />
 
-      {/* Sticky mini-nav: slides in once the hero scrolls out of view. */}
-      <StickyJumpNav sections={SECTIONS} active={active} show={showSticky} />
-      <div ref={sentinelRef} aria-hidden="true" />
+      <section id="library" className="jump-target" aria-label="Library">
+        <div className="wrap"><Library /></div>
+      </section>
 
-      {/* Quizzes */}
-      <section id="quizzes" className="jump-target" style={{ paddingTop: 0 }}>
+      <section className="tint-section" aria-labelledby="watch-title">
         <div className="wrap">
-          <span className="eyebrow">Quizzes</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Find your type.</h2>
-          <div className="grid grid-3" style={{ marginTop: 32 }}>
-            {QUIZZES.map(([name, to, badge, desc]) => (
-              <Link className="card" to={to} key={to} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <span className="badge badge--mauve" style={{ alignSelf: 'flex-start' }}>{badge}</span>
-                <h3 style={{ color: 'var(--heading)', textTransform: 'uppercase', fontSize: '1.1rem' }}>{name}</h3>
-                <p style={{ color: 'var(--text-soft)', margin: 0, flex: 1 }}>{desc}</p>
-                <span className="profile-link">Take the quiz ▸</span>
-              </Link>
-            ))}
-          </div>
+          <SecIntro title="Rather watch?" id="watch-title" />
+          <LatestWebinars />
+          <div className="hero-cta"><Btn to="/events" variant="btn--ghost">All webinars and podcasts</Btn></div>
         </div>
       </section>
 
-      {/* Guides */}
-      <section id="guides" className="jump-target tint-section">
-        <div className="wrap">
-          <span className="eyebrow eyebrow--mauve">Guides</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Read up.</h2>
-          <div className="grid grid-2" style={{ marginTop: 32 }}>
-            {GUIDES.map(([name, to, badge, mins, desc]) => (
-              <Link className="card" to={to} key={to} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <span className="badge" style={{ alignSelf: 'flex-start' }}>{badge}</span>
-                  <span className="badge badge--ghost">{mins}</span>
-                </div>
-                <h3 style={{ color: 'var(--heading)', textTransform: 'uppercase', fontSize: '1.1rem' }}>{name}</h3>
-                <p style={{ color: 'var(--text-soft)', margin: 0, flex: 1 }}>{desc}</p>
-                <span className="profile-link">Read guide ▸</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Tools */}
-      <section id="tools" className="jump-target">
-        <div className="wrap">
-          <span className="eyebrow">Tools</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Free tools you can keep.</h2>
-          <div className="grid grid-3" style={{ marginTop: 32 }}>
-            {TOOLS.map((t) => (
-              <article className="card" key={t.name} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                <span className="badge" style={{ alignSelf: 'flex-start' }}>{t.tag}</span>
-                <h3 style={{ color: 'var(--heading)', textTransform: 'uppercase', fontSize: '1.1rem' }}>{t.name}</h3>
-                <p style={{ color: 'var(--text-soft)', margin: 0, flex: 1 }}>{t.desc}</p>
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                  <Btn to={t.primary.to} href={t.primary.href}>{t.primary.label}</Btn>
-                  {t.secondary && <Btn to={t.secondary.to} variant="btn--ghost">{t.secondary.label}</Btn>}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Driving OT */}
-      <section id="driving-ot" className="jump-target tint-section">
-        <div className="wrap">
-          <span className="eyebrow eyebrow--mauve">Driving OT</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Learn the road.</h2>
-          <p className="lead" style={{ marginTop: 14 }}>Driving is one of the most complex everyday occupations there is. These are free tools for learning it, built by OTs in Perth.</p>
-          <div className="grid grid-3" style={{ marginTop: 32 }}>
-            {DRIVING.map((d) => (
-              <article className="card" key={d.name} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                <span className="badge badge--mauve" style={{ alignSelf: 'flex-start' }}>{d.tag}</span>
-                <h3 style={{ color: 'var(--heading)', textTransform: 'uppercase', fontSize: '1.1rem' }}>{d.name}</h3>
-                <p style={{ color: 'var(--text-soft)', margin: 0, flex: 1 }}>{d.desc}</p>
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                  <Btn to={d.primary.to} href={d.primary.href}>{d.primary.label}</Btn>
-                  {d.secondary && <Btn to={d.secondary.to} variant="btn--ghost">{d.secondary.label}</Btn>}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Events & Media */}
-      <section id="events" className="jump-target">
-        <div className="wrap wrap--narrow" style={{ textAlign: 'center' }}>
-          <span className="eyebrow eyebrow--mauve">Events & Media</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Come along, or catch up.</h2>
-          <p className="lead" style={{ margin: '14px auto 0' }}>Live events, a growing archive of recordings, our podcasts, and the weekly Journal Club on Instagram.</p>
-          <div style={{ marginTop: 28 }}>
-            <LatestWebinars />
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
-            <Btn to="/events" big>Events & Media ▸</Btn>
-          </div>
-        </div>
-      </section>
-
-      <CTABand
-        title="Ready to take the next step?"
-        body="Quizzes and guides are a starting point. If you want personalised support, we're here."
-        buttons={<><ReferralButton big /><Btn to="/team" variant="btn--alt" big>Meet the Team</Btn></>}
-      />
+      <CTABand title="Want a person, not a quiz?" body="These are a starting point. If you want support that's built around you, we're here."
+        buttons={<><BookButton big /><Btn to="/team" variant="btn--ghost" big>Meet the team</Btn></>} />
     </>
   )
 }

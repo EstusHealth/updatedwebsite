@@ -1,87 +1,39 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
-import { Btn } from '../components/Bits'
+import Room from '../components/Room'
+import Finder from '../components/Finder'
+import Clip from '../components/Clip'
+import Journey from '../components/Journey'
 import LatestWebinars from '../components/LatestWebinars'
-import { BOOK_PATH, CAPACITY, DRIVING_WAITLIST } from '../lib/site'
+import { Btn, BookButton, Crew, CTABand, FactBand, SecIntro, TeamPhoto } from '../components/Bits'
+import { CAPACITY, COMMCARD_APP, DRIVING_WAITLIST } from '../lib/site'
 
-const AUDIENCES = [
-  { h: 'Adults, often diagnosed late', p: "You've been holding it together for years. Now you want daily life to cost less." },
-  { h: 'Teens and young adults', p: 'School, work, gaming, getting started on things. We meet you where you already are.' },
-  { h: 'Kids and their families', p: 'PDA-friendly, low-demand support, often through the games and stories your child loves.' },
+const MOMENTS = [
+  { clip: 'kitchen', h: 'Walked into the kitchen. No idea why.' },
+  { clip: 'keys', h: 'The keys were right here.' },
+  { clip: 'dishes', h: "It's only the dishes. Still can't start." },
+  { clip: 'floor', h: 'Home. Bag down. Floor.' },
 ]
 
-const SERVICE_CARDS = [
-  { to: '/services/occupational-therapy', top: 'var(--navy)', tag: 'Telehealth · ongoing', tone: 'c-navy', h: 'Ongoing OT', p: 'Regular sessions on routines, energy, sensory needs and getting things started.', link: 'Find out more' },
-  { to: '/services/small-hinges', top: 'var(--blue)', tag: '1 to 6 sessions', tone: 'c-blue', h: 'Small Hinges', p: 'One session per hinge: sleep, mornings, energy, mental load, transitions or switching off. Pick the ones you want.', link: 'Pick your hinges' },
-  { to: '/services/gaming-informed-therapy', top: 'var(--teal-brand)', tag: 'Gaming-informed', tone: 'c-teal', h: 'Therapy through games', p: 'Minecraft and other games as a way in, plus our moderated community server.', link: 'Find out more' },
-  { href: DRIVING_WAITLIST, top: 'var(--plum-brand)', tag: 'In person, Perth', tone: 'c-plum', soon: true, h: 'Driving OT', p: 'Learner drivers and fitness to drive. Opening soon.', link: 'Join the waitlist' },
+const TOOLS = [
+  { to: '/resources/sensory-profile', h: 'Sensory profile', p: 'Map what drains you and what helps. Keep it as a PDF. Kids and adult versions.', t: '7 minutes' },
+  { to: '/resources/energy-quiz', h: 'Energy quiz', p: 'Find your pattern: sprinter, drifter, juggler or conserver.', t: '3 minutes' },
+  { href: COMMCARD_APP, h: 'CommCard', p: 'Tap-to-speak phrases for when words are hard. No login.', t: 'App' },
+  { to: '/resources/understanding-pda', h: 'Understanding PDA', p: "Why the usual advice backfires, and what to do instead.", t: '8 minute read' },
 ]
 
-const STEPS = [
-  { n: 1, tone: 'c-navy', h: 'Send a referral form', p: 'About 5 minutes. A little about you, or the person you support, and your goals.' },
-  { n: 2, tone: 'c-blue', h: 'Book your call', p: 'We email you a link to book with Nik or Nam.' },
-  { n: 3, tone: 'c-teal', h: '15 minute call', p: 'Your goals, fees, funding and fit. Ask anything.' },
-  { n: 4, tone: 'c-plum', h: 'First session', p: 'Sign the service agreement online, then we start.' },
-]
-
-export const TEAM = [
-  { name: 'Nik Peshwani', who: 'Assessments + ongoing therapy', tone: 'c-blue', blurb: 'Experimenter energy. Tries it on himself before he suggests it to you.', img: '/team-nik.jpg' },
-  { name: 'Nam Lang', who: 'Ongoing therapy', tone: 'c-plum', blurb: 'Storyteller energy. Meets you through the game or story you already love.', img: '/team-nam.jpg' },
-  { name: 'Liam Fagan', who: 'Founder · Clinical supervisor', tone: 'c-navy', blurb: "Systems-and-structure energy. If it can be tracked or turned into a system, Liam's tried it on himself first.", img: '/team-liam.jpg' },
-]
-
-export function FactStrip({ third = { b: 'Telehealth, Australia-wide', s: 'From home, camera optional' } }) {
+function Moments() {
+  const [playing, setPlaying] = useState(null)
   return (
-    <section className="facts" aria-label="Key facts">
-      <div className="facts-grid">
-        <div className="fact"><b>No GP referral needed</b><span>Refer yourself or a family member</span></div>
-        <div className="fact"><b>NDIS + private</b><span>Self-managed, plan-managed or private</span></div>
-        <div className="fact"><b>{third.b}</b><span>{third.s}</span></div>
-        <div className="fact"><b>{CAPACITY.badge}</b><span>Limited places, offered in order</span></div>
-      </div>
-    </section>
-  )
-}
-
-export function SecIntro({ eyebrow, title, id }) {
-  return (
-    <div className="sec-intro">
-      <span className="eyebrow">{eyebrow}</span>
-      <h2 className="sec-head" id={id}>{title}</h2>
-    </div>
-  )
-}
-
-export function Crew() {
-  return (
-    <div className="crew-grid">
-      {TEAM.map((t) => (
-        <article className="crew" key={t.name}>
-          <div className="pic">
-            <img src={t.img} alt={`Portrait of ${t.name}`} width="500" height="525" loading="lazy" />
-            <span className="name">{t.name}</span>
-          </div>
-          <div className="body">
-            <span className={`label ${t.tone}`}>{t.who}</span>
-            <span className="small" style={{ fontSize: '1.02rem' }}>{t.blurb}</span>
-          </div>
-        </article>
+    <ul className="moments">
+      {MOMENTS.map((m) => (
+        <li key={m.clip}>
+          <Clip name={m.clip} label={m.h} playing={playing === m.clip} onToggle={() => setPlaying((p) => (p === m.clip ? null : m.clip))} />
+          <p>{m.h}</p>
+        </li>
       ))}
-    </div>
-  )
-}
-
-export function Steps({ steps = STEPS }) {
-  return (
-    <div className="ruled" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))' }}>
-      {steps.map((s) => (
-        <div key={s.n}>
-          <span className={`step-n ${s.tone}`} aria-hidden="true">{s.n}</span>
-          <b style={{ fontSize: '1.2rem' }}>{s.h}</b>
-          <span className="cell-body">{s.p}</span>
-        </div>
-      ))}
-    </div>
+    </ul>
   )
 }
 
@@ -90,119 +42,109 @@ export default function Home() {
     <>
       <SEO
         title="Estus Health | Neuroaffirming Occupational Therapy Perth"
-        description="A small team of neurodivergent occupational therapists in Perth, with telehealth Australia-wide. Working with autistic adults, PDA profiles, ADHD, and complex health."
+        description="Neuroaffirming occupational therapy for kids, teens and adults. We change the room, not the person. Perth based, telehealth Australia-wide. NDIS and private, no GP referral needed."
         path="/"
       />
 
-      {/* HERO */}
-      <section className="hero" aria-labelledby="hero-title" style={{ paddingBottom: 72 }}>
-        <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px 48px', alignItems: 'flex-end', justifyContent: 'space-between' }}>
-            <div style={{ flex: '1 1 560px', minWidth: 0 }}>
-              <span className="eyebrow">Occupational therapy · NDIS + private · Telehealth Australia-wide</span>
-              <h1 id="hero-title">Occupational therapy for <span className="accent">kids, teens and adults.</span></h1>
-            </div>
-            <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: 440, display: 'flex', flexDirection: 'column', gap: 18 }}>
-              <span className="badge badge--mauve" style={{ alignSelf: 'flex-start' }}>{CAPACITY.badge}</span>
-              <p className="sub" style={{ margin: 0 }}>Neuroaffirming help with daily routines, school, anxiety, sensory needs and social skills. Free 15 minute call to start.</p>
-              <div className="hero-cta" style={{ marginTop: 0 }}>
-                <Btn to={BOOK_PATH} big>Get started</Btn>
-                <a href="#services" style={{ fontWeight: 600, color: 'var(--navy)', textDecoration: 'underline', textUnderlineOffset: 3 }}>See what we do</a>
+      <Room />
+      <FactBand />
+
+      <section aria-labelledby="moments-title">
+        <div className="wrap">
+          <SecIntro title="Know one of these?" id="moments-title">
+            That's really us, at home. It isn't laziness. The set-up is asking too much, and a set-up can change.
+          </SecIntro>
+          <Moments />
+        </div>
+      </section>
+
+      <section id="start" className="tint-plum jump-target" aria-labelledby="start-title">
+        <div className="wrap">
+          <SecIntro title="Where do I start?" id="start-title">Three taps. We'll point you to the right service, the right OT and the real cost.</SecIntro>
+          <Finder />
+        </div>
+      </section>
+
+      <section id="services" className="jump-target" aria-labelledby="services-title">
+        <div className="wrap">
+          <SecIntro title="Ways to work with us" id="services-title" />
+          <div className="doors on-fill">
+            <Link to="/services/occupational-therapy" className="door door--ot">
+              <h3>Ongoing OT</h3>
+              <p>Regular sessions on routines, energy, sensory needs and getting things started.</p>
+              <span className="go">See how ongoing OT works</span>
+              <img src="/clips/headphones.webp" alt="" loading="lazy" width="540" height="720" />
+            </Link>
+            <Link to="/services/small-hinges" className="door door--hinge">
+              <h3>Small Hinges</h3>
+              <p>One session, one thing: sleep, mornings, energy, mental load, transitions or switching off.</p>
+              <span className="go">Pick your hinges</span>
+            </Link>
+            <Link to="/services/gaming-informed-therapy" className="door door--game">
+              <img src="/img/controllers-700.webp" alt="" loading="lazy" width="700" height="671" />
+              <h3>Therapy through games</h3>
+              <p>Minecraft and other games as a way in, plus our own moderated server.</p>
+              <span className="go">See how games help</span>
+            </Link>
+            <div className="door door--drive">
+              <div>
+                <h3>Driving OT is opening soon in Perth</h3>
+                <p>Learner drivers and fitness to drive, in person. Get on the list and we'll tell you first.</p>
               </div>
-              <p className="small" style={{ margin: 0 }}>Already a client? <Link to="/clients" style={{ fontWeight: 600, color: 'var(--navy)', textDecoration: 'underline', textUnderlineOffset: 3, display: 'inline-block', padding: '10px 0' }}>Book, move or cancel in the client portal</Link></p>
+              <a className="btn btn--alt" style={{ color: 'var(--navy)', borderColor: 'var(--navy)' }} href={DRIVING_WAITLIST} target="_blank" rel="noopener">Join the waitlist</a>
             </div>
           </div>
-
-          <figure className="photo-card" style={{ margin: 0 }}>
-            <img src="/team-photo.jpeg" alt="The Estus Health team, Liam, Nam and Nik" width="994" height="454" loading="eager" style={{ aspectRatio: '994 / 454', height: 'auto' }} />
-            <figcaption style={{ background: 'var(--black)', color: '#fff', padding: '12px 20px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px 20px', borderTop: '2px solid var(--black)' }}>
-              <span style={{ fontFamily: 'var(--f-display)', fontSize: '1.2rem', textTransform: 'uppercase', letterSpacing: '.04em' }}>Liam, Nam and Nik</span>
-              <span className="label" style={{ color: 'var(--on-dark-accent)' }}>The OTs you'll actually talk to</span>
-            </figcaption>
-          </figure>
         </div>
       </section>
 
-      <FactStrip />
-
-      {/* WHO */}
-      <section aria-labelledby="who-title" style={{ paddingBottom: 24 }}>
+      <section className="tint-section" aria-labelledby="team-title">
         <div className="wrap">
-          <SecIntro eyebrow="Who we work with" title="Is this you?" id="who-title" />
-          <div className="ruled">
-            {AUDIENCES.map((a) => (
-              <div key={a.h}>
-                <span className="cell-title">{a.h}</span>
-                <span className="cell-body">{a.p}</span>
-              </div>
-            ))}
+          <div className="hero-split" style={{ alignItems: 'center', marginBottom: 72 }}>
+            <TeamPhoto />
+            <div>
+              <h2 className="sec-head" id="team-title">You'll talk to one of these three.</h2>
+              <p className="lead" style={{ marginTop: 20 }}>Not a call centre and not a waitlist robot. The OT on your free call is the OT you'd work with.</p>
+              <p style={{ margin: '18px 0 0' }}><b>{CAPACITY.heading}</b> Places go in the order referrals come in.</p>
+              <div className="hero-cta"><Btn to="/team" variant="btn--ghost">Read their full bios</Btn></div>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section id="services" className="jump-target" aria-labelledby="services-title" style={{ paddingBottom: 24 }}>
-        <div className="wrap">
-          <SecIntro eyebrow="Services" title="Ways we can work together" id="services-title" />
-          <div className="svc-grid">
-            {SERVICE_CARDS.map((s) => {
-              const inner = (
-                <>
-                  <span className={`label ${s.tone}`}>{s.tag}{s.soon && <span className="soon">Coming soon</span>}</span>
-                  <span className="cell-title" style={{ fontSize: '1.5rem' }}>{s.h}</span>
-                  <span className="cell-body">{s.p}</span>
-                  <span className={`cell-link ${s.tone}`}>{s.link} ▸</span>
-                </>
-              )
-              return s.to
-                ? <Link key={s.h} to={s.to} className="svc" style={{ borderTopColor: s.top }}>{inner}</Link>
-                : <a key={s.h} href={s.href} className="svc" style={{ borderTopColor: s.top }}>{inner}</a>
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section aria-labelledby="how-title" style={{ paddingBottom: 24 }}>
-        <div className="wrap">
-          <SecIntro eyebrow="No surprises" title="How it works" id="how-title" />
-          <Steps />
-        </div>
-      </section>
-
-      {/* TEAM */}
-      <section aria-labelledby="team-title">
-        <div className="wrap">
-          <SecIntro eyebrow="Real people, not a call centre" title="Meet the team" id="team-title" />
           <Crew />
-          <div className="team-foot"><Btn to="/team" variant="btn--ghost">Full bios ▸</Btn></div>
         </div>
       </section>
 
-      {/* LATEST WEBINARS: a quiet strip, fed by src/lib/webinars.js */}
-      <section aria-labelledby="webinars-title" style={{ paddingTop: 0, paddingBottom: 48 }}>
+      <section aria-labelledby="how-title">
         <div className="wrap">
-          <SecIntro eyebrow="Free to watch" title="Latest webinars" id="webinars-title" />
+          <SecIntro title="What happens after you press the button" id="how-title" />
+          <Journey />
+          <div className="hero-cta" style={{ marginTop: 48 }}><BookButton big /><Link className="text-link" to="/contact#faq">Read the common questions</Link></div>
+        </div>
+      </section>
+
+      <section className="tint-teal" aria-labelledby="tools-title">
+        <div className="wrap">
+          <SecIntro title="Not ready to talk? Take something useful." id="tools-title">Free, no sign-up, and yours to keep.</SecIntro>
+          <ul className="tools-list">
+            {TOOLS.map((t) => {
+              const inner = <><b>{t.h}</b><span>{t.p}</span><span className="mins">{t.t}</span></>
+              return <li key={t.h}>{t.to ? <Link to={t.to}>{inner}</Link> : <a href={t.href}>{inner}</a>}</li>
+            })}
+          </ul>
+          <div className="hero-cta"><Btn to="/resources" variant="btn--ghost">See all quizzes, guides and tools</Btn></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="webinars-title" style={{ paddingBottom: 0 }}>
+        <div className="wrap">
+          <SecIntro title="Watch a full workshop, free" id="webinars-title" />
           <LatestWebinars />
-          <p className="latest-foot"><Link to="/events">All events and recordings ▸</Link></p>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section aria-labelledby="final-title" style={{ paddingTop: 8, paddingBottom: 80 }}>
-        <div className="wrap">
-          <div className="split">
-            <div className="l">
-              <h2 id="final-title">Start with a short referral form.</h2>
-              <p>Then book a free 15 minute call with the OT you'd actually work with. Fees, funding and FAQ are on the next page.</p>
-            </div>
-            <div className="r">
-              <Btn to={BOOK_PATH} big>Get started</Btn>
-              <Link to={`${BOOK_PATH}#pros`}>I'm a professional referring ▸</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CTABand
+        title="Start with a 5 minute form."
+        body="Then a free 15 minute call. Camera off is fine. If phone calls are hard, tell us and we'll use text, email or chat."
+        buttons={<><BookButton big /><Btn to="/contact#pros" variant="btn--ghost" big>I'm referring a client</Btn></>}
+      />
     </>
   )
 }

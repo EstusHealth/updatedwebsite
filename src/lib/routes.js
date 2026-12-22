@@ -7,8 +7,8 @@
     - the <noscript> nav in index.html   (vite.config.js transformIndexHtml)
     - the prerender route list      (scripts/prerender.mjs, via the sitemap)
 
-  generate-sitemap.mjs also validates this list against the <Route path> set in
-  src/App.jsx and against public/llms.txt, and fails the build on a mismatch.
+  generate-sitemap.mjs also validates this list against the page list in
+  src/lib/pages.js and against public/llms.txt, and fails the build on a mismatch.
   A route missing here is a route that never gets prerendered, so the drift is
   worth catching loudly.
 
@@ -25,33 +25,33 @@
               React #root for the prerenderer to wait on. Omitted means true.
     unlisted  Set true for pages reached only by a direct link (for example
               from a form confirmation). Kept out of sitemap.xml, llms.txt
-              and the <noscript> nav, and not prerendered. The page itself
+              and the <noscript> nav. The page itself
               should render <SEO noindex />.
 */
 
 export const ROUTES = [
   // Main
-  { path: '/', label: 'Home', group: 'Main', priority: 1.0, lastmod: '2026-12-01' },
-  { path: '/team', label: 'Meet the Team', group: 'Main', priority: 0.8, lastmod: '2026-07-12' },
-  { path: '/clients', label: 'Client Portal: Book, Move or Cancel', group: 'Main', priority: 0.6, lastmod: '2026-10-28' },
-  { path: '/contact', label: 'Book a Free Call & Referrals', group: 'Main', priority: 0.9, lastmod: '2026-10-28' },
-  { path: '/what-to-expect', label: 'What to Expect on Your Free Call', group: 'Main', priority: 0.5, lastmod: '2026-10-28' },
+  { path: '/', label: 'Home', group: 'Main', priority: 1.0, lastmod: '2026-12-22' },
+  { path: '/team', label: 'Meet the Team', group: 'Main', priority: 0.8, lastmod: '2026-12-22' },
+  { path: '/clients', label: 'Client Portal: Book, Move or Cancel', group: 'Main', priority: 0.6, lastmod: '2026-12-22' },
+  { path: '/contact', label: 'Book a Free Call & Referrals', group: 'Main', priority: 0.9, lastmod: '2026-12-22' },
+  { path: '/what-to-expect', label: 'What to Expect on Your Free Call', group: 'Main', priority: 0.5, lastmod: '2026-12-22' },
   { path: '/ai', label: 'Key Facts for AI Assistants', group: 'Main', priority: 0.5, lastmod: '2026-11-24' },
-  { path: '/book-your-call', label: 'Book Your Call', group: 'Main', priority: 0.1, lastmod: '2026-10-28', unlisted: true },
+  { path: '/book-your-call', label: 'Book Your Call', group: 'Main', priority: 0.1, lastmod: '2026-12-22', unlisted: true },
 
   // Services
-  { path: '/services/occupational-therapy', label: 'Occupational Therapy', group: 'Services', priority: 0.8, lastmod: '2026-07-12' },
-  { path: '/services/small-hinges', label: 'Small Hinges Programs', group: 'Services', priority: 0.8, lastmod: '2026-10-28' },
-  { path: '/services/gaming-informed-therapy', label: 'Gaming-Informed Therapy', group: 'Services', priority: 0.8, lastmod: '2026-10-28' },
-  { path: '/services/assessments-reports', label: 'Assessments & Reports', group: 'Services', priority: 0.8, lastmod: '2026-07-12' },
+  { path: '/services/occupational-therapy', label: 'Occupational Therapy', group: 'Services', priority: 0.8, lastmod: '2026-12-22' },
+  { path: '/services/small-hinges', label: 'Small Hinges Programs', group: 'Services', priority: 0.8, lastmod: '2026-12-22' },
+  { path: '/services/gaming-informed-therapy', label: 'Gaming-Informed Therapy', group: 'Services', priority: 0.8, lastmod: '2026-12-22' },
+  { path: '/services/assessments-reports', label: 'Assessments & Reports', group: 'Services', priority: 0.8, lastmod: '2026-12-22' },
 
   // Events
-  { path: '/events', label: 'Events & Webinars', group: 'Events', priority: 0.7, lastmod: '2026-12-01' },
+  { path: '/events', label: 'Events & Webinars', group: 'Events', priority: 0.7, lastmod: '2026-12-22' },
   { path: '/events/gaming-informed-therapy', label: 'Gaming-Informed Therapy Webinar', group: 'Events', priority: 0.7, lastmod: '2026-12-01' },
   { path: '/events/boundary-setting', label: 'Boundary Setting Webinar', group: 'Events', priority: 0.7, lastmod: '2026-12-01' },
 
   // Guides and tools
-  { path: '/resources', label: 'Free Resources', group: 'Free Resources', priority: 0.7, lastmod: '2026-12-01' },
+  { path: '/resources', label: 'Free Resources', group: 'Free Resources', priority: 0.7, lastmod: '2026-12-22' },
   { path: '/resources/understanding-pda', label: 'Understanding PDA', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
   { path: '/resources/late-autism-diagnosis', label: 'Late Autism Diagnosis', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
   { path: '/resources/executive-function-complex-health', label: 'Executive Function & Complex Health', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },

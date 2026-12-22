@@ -208,7 +208,7 @@ function Accordion({ items, color, numbered = false }) {
         <details key={title} className="card card--static" style={{ padding: '18px 22px', borderLeft: `8px solid ${color}` }}>
           <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--heading)', fontSize: '1.02rem' }}>
             {numbered && (
-              <span style={{ fontFamily: 'var(--f-display)', fontSize: '.78rem', color, marginRight: 10 }}>{String(i + 1).padStart(2, '0')}</span>
+              <span style={{ fontFamily: 'var(--f-display)', fontSize: '0.9375rem', color, marginRight: 10 }}>{String(i + 1).padStart(2, '0')}</span>
             )}
             {title}
           </summary>
@@ -230,7 +230,7 @@ function Watch() {
           <div style={{ minHeight: 220, display: 'grid', placeItems: 'center', textAlign: 'center', padding: '40px 24px', background: 'var(--surface-2)' }}>
             <div>
               <span className="badge badge--mauve">Recording coming soon</span>
-              <p style={{ color: 'var(--text)', fontWeight: 700, margin: '16px 0 4px', fontFamily: 'var(--f-head)', textTransform: 'uppercase', fontSize: '1.1rem' }}>The video is on its way.</p>
+              <p style={{ color: 'var(--text)', fontWeight: 700, margin: '16px 0 4px', fontFamily: 'var(--f-head)', fontSize: '1.1rem' }}>The video is on its way.</p>
               <p style={{ color: 'var(--text-soft)', margin: 0, maxWidth: '46ch' }}>Everything below is interactive and ready to use today.</p>
             </div>
           </div>
@@ -238,7 +238,7 @@ function Watch() {
         <div style={{ display: 'grid', gap: 10, marginTop: 20 }}>
           {OUTLINE.map(([h, p], i) => (
             <div key={h} className="card card--static" style={{ padding: '14px 18px', display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-              <span aria-hidden="true" style={{ flex: 'none', fontFamily: 'var(--f-display)', fontSize: '.8rem', color: 'var(--mauve)', marginTop: 2 }}>{String(i + 1).padStart(2, '0')}</span>
+              <span aria-hidden="true" style={{ flex: 'none', fontFamily: 'var(--f-display)', fontSize: '0.9375rem', color: 'var(--mauve)', marginTop: 2 }}>{String(i + 1).padStart(2, '0')}</span>
               <span>
                 <span style={{ display: 'block', fontWeight: 700, color: 'var(--heading)' }}>{h}</span>
                 <span style={{ color: 'var(--text-soft)', fontSize: '.94rem' }}>{p}</span>
@@ -263,7 +263,7 @@ function Watch() {
           allowFullScreen
         />
       </div>
-      <p style={{ color: 'var(--text-soft)', fontSize: '.9rem', margin: '20px 0 0' }}>
+      <p style={{ color: 'var(--text-soft)', fontSize: '0.9375rem', margin: '20px 0 0' }}>
         <strong style={{ color: 'var(--heading)' }}>Jump to a chapter.</strong> Tap any marker to start the video there.
       </p>
       <div className="chapters" role="group" aria-label="Video chapters">
@@ -304,7 +304,7 @@ function SortGame() {
     return (
       <div className="card bw-panel" style={{ textAlign: 'center' }}>
         <span className="badge badge--mauve">Round complete</span>
-        <p style={{ fontFamily: 'var(--f-head)', fontSize: '1.6rem', color: 'var(--heading)', textTransform: 'uppercase', margin: '16px 0 6px' }}>You got {score} of {SORT_ITEMS.length}</p>
+        <p style={{ fontFamily: 'var(--f-head)', fontSize: '1.6rem', color: 'var(--heading)', margin: '16px 0 6px' }}>You got {score} of {SORT_ITEMS.length}</p>
         <p style={{ color: 'var(--text-soft)', maxWidth: '48ch', margin: '0 auto 20px' }}>
           The tell is always the same: a real boundary describes what <strong style={{ color: 'var(--text)' }}>you</strong> will do. Everything else is about someone else’s behaviour, or is a nice-to-have you can trade away.
         </p>
@@ -341,7 +341,7 @@ function SortGame() {
         <div className={`bw-feedback${correct ? ' is-right' : ' is-wrong'}`}>
           <strong>{correct ? 'Correct.' : `Not quite, that is a ${TYPES[item.answer].label.toLowerCase()}.`}</strong> {item.why}
           <div style={{ marginTop: 14 }}>
-            <button className="btn" onClick={next}>{i + 1 >= SORT_ITEMS.length ? 'See your score' : 'Next ▸'}</button>
+            <button className="btn" onClick={next}>{i + 1 >= SORT_ITEMS.length ? 'See your score' : 'Next'}</button>
           </div>
         </div>
       )}
@@ -418,7 +418,7 @@ function DomainProfiler() {
               <p>{growth.tip}</p>
             </div>
           </div>
-          <p style={{ color: 'var(--text-soft)', fontSize: '.9rem', margin: '18px 0 0' }}>
+          <p style={{ color: 'var(--text-soft)', fontSize: '0.9375rem', margin: '18px 0 0' }}>
             Ranked strongest to weakest:
           </p>
           <div style={{ display: 'grid', gap: 8, marginTop: 10 }}>
@@ -503,7 +503,7 @@ export default function BoundarySettingWebinar() {
         <Btn href="#scripts" variant="btn--alt">Jump to the scripts</Btn>
       </PageHero>
 
-      <div className="wrap" style={{ paddingBottom: 6 }}>
+      <div className="wrap jump-wrap">
         <JumpNav sections={SECTIONS} active={active} />
       </div>
       <StickyJumpNav sections={SECTIONS} active={active} show={showSticky} />
@@ -532,13 +532,13 @@ export default function BoundarySettingWebinar() {
           </div>
           <p className="pullquote">"If you start yelling at me, I will leave and go home." You define the limit, and you define your own response to it.</p>
 
-          <h3 style={{ fontFamily: 'var(--f-head)', textTransform: 'uppercase', color: 'var(--heading)', fontSize: '1.15rem', margin: '28px 0 4px' }}>The four things people mistake for a boundary</h3>
+          <h3 style={{ fontFamily: 'var(--f-head)', color: 'var(--heading)', fontSize: '1.15rem', margin: '28px 0 4px' }}>The four things people mistake for a boundary</h3>
           <div style={{ display: 'grid', gap: 12, marginTop: 16 }}>
             {LOOKALIKES.map(([k, tag, body]) => (
               <div key={k} className="card card--static" style={{ padding: '16px 20px' }}>
                 <div style={{ display: 'flex', gap: 10, alignItems: 'baseline', flexWrap: 'wrap' }}>
-                  <strong style={{ color: 'var(--heading)', fontFamily: 'var(--f-head)', textTransform: 'uppercase', fontSize: '1rem' }}>{k}</strong>
-                  <span style={{ fontFamily: 'var(--f-display)', fontSize: '.6rem', textTransform: 'uppercase', letterSpacing: '.5px', color: 'var(--mauve)' }}>{tag}</span>
+                  <strong style={{ color: 'var(--heading)', fontFamily: 'var(--f-head)', fontSize: '1rem' }}>{k}</strong>
+                  <span style={{ fontFamily: 'var(--f-display)', fontSize: '0.9375rem', color: 'var(--mauve)' }}>{tag}</span>
                 </div>
                 <p style={{ color: 'var(--text-soft)', margin: '6px 0 0', fontSize: '.95rem' }}>{body}</p>
               </div>
@@ -572,7 +572,7 @@ export default function BoundarySettingWebinar() {
             <span><b style={{ color: 'var(--mauve)' }}>Rigid</b> fixed, everyone at arm's length</span>
           </div>
           <p style={{ marginTop: 4 }}>
-            <Btn to="/resources/boundary-style-quiz">Take the Boundary Style quiz ▸</Btn>
+            <Btn to="/resources/boundary-style-quiz">Take the Boundary Style quiz</Btn>
           </p>
         </div>
       </section>
@@ -585,7 +585,7 @@ export default function BoundarySettingWebinar() {
           <p className="lead" style={{ margin: '14px 0 26px' }}>Boundaries show up across eight domains of life. Rate each one to build a quick profile of where you are solid and where there is room to grow. Every domain below also carries an example and a starter tip.</p>
           <DomainProfiler />
 
-          <h3 style={{ fontFamily: 'var(--f-head)', textTransform: 'uppercase', color: 'var(--heading)', fontSize: '1.15rem', margin: '34px 0 4px' }}>The eight domains, up close</h3>
+          <h3 style={{ fontFamily: 'var(--f-head)', color: 'var(--heading)', fontSize: '1.15rem', margin: '34px 0 4px' }}>The eight domains, up close</h3>
           <p className="lead" style={{ margin: '6px 0 20px' }}>Tap any domain to see what a boundary can look like there.</p>
           <div style={{ display: 'grid', gap: 12 }}>
             {DOMAINS.map((d) => (
@@ -610,7 +610,7 @@ export default function BoundarySettingWebinar() {
           <p className="lead" style={{ margin: '14px 0 20px' }}>This is a long-term practice, not a one-off. Nic and Liam use these six steps with clients over months, not minutes. Tap each step to open it.</p>
           <Accordion items={STEPS} color="var(--mauve)" numbered />
           <div className="callout" style={{ marginTop: 24 }}>
-            <strong style={{ color: 'var(--mauve)', textTransform: 'uppercase', fontSize: '.72rem', letterSpacing: '.5px', display: 'block', marginBottom: 6 }}>The shortcut: have something to protect</strong>
+            <strong style={{ color: 'var(--mauve)', fontSize: '0.9375rem', display: 'block', marginBottom: 6 }}>The shortcut: have something to protect</strong>
             <span style={{ color: 'var(--text-soft)' }}>Saying no gets dramatically easier when there is a clear thing on the other side of it. The friend training for a marathon never had to argue: "Can't, training for a marathon" ended every invitation, and everyone respected it. Get clear on what you are protecting towards, and the no writes itself.</span>
           </div>
         </div>
@@ -646,17 +646,17 @@ export default function BoundarySettingWebinar() {
             <p>They ran this session because so much of their work comes back to the same thing: helping people protect their space, time and relationships in a way that keeps the healthy relationships flourishing. Their take is deliberately practical and neuroaffirming, focused on how you actually implement this, day to day, from a neurodivergent lens.</p>
           </div>
           <div className="callout" style={{ marginTop: 22 }}>
-            <strong style={{ color: 'var(--mauve)', textTransform: 'uppercase', fontSize: '.72rem', letterSpacing: '.5px', display: 'block', marginBottom: 6 }}>Go deeper</strong>
+            <strong style={{ color: 'var(--mauve)', fontSize: '0.9375rem', display: 'block', marginBottom: 6 }}>Go deeper</strong>
             <span style={{ color: 'var(--text-soft)' }}>Both hosts recommend Mark Manson's long-form deep dive on boundaries (it runs about four hours) for the history and philosophy behind the idea. This page is the neurodivergent, put-it-into-practice companion to that.</span>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 22 }}>
-            <Btn href={PODCASTS.performanceLab.url} variant="btn--ghost">Performance Lab podcast ↗</Btn>
-            <Btn href={PODCASTS.otAndYap.url} variant="btn--ghost">OT and Yap podcast ↗</Btn>
-            <Btn href={YOUTUBE} variant="btn--ghost">YouTube ↗</Btn>
-            <Btn href={LINKEDIN} variant="btn--ghost">LinkedIn ↗</Btn>
+            <Btn href={PODCASTS.performanceLab.url} variant="btn--ghost">Performance Lab podcast</Btn>
+            <Btn href={PODCASTS.otAndYap.url} variant="btn--ghost">OT and Yap podcast</Btn>
+            <Btn href={YOUTUBE} variant="btn--ghost">YouTube</Btn>
+            <Btn href={LINKEDIN} variant="btn--ghost">LinkedIn</Btn>
           </div>
           <div className="callout" style={{ marginTop: 26 }}>
-            <p style={{ color: 'var(--text-soft)', margin: 0, fontSize: '.92rem' }}>This page is a free educational resource. It shares two occupational therapists' general approach to boundaries. It is not individual medical, psychological or therapeutic advice, and it is not a substitute for assessment by a qualified professional who knows the specific person. If money, safety or a relationship feels unsafe, please reach out to a professional directly.</p>
+            <p style={{ color: 'var(--text-soft)', margin: 0, fontSize: '0.9375rem' }}>This page is a free educational resource. It shares two occupational therapists' general approach to boundaries. It is not individual medical, psychological or therapeutic advice, and it is not a substitute for assessment by a qualified professional who knows the specific person. If money, safety or a relationship feels unsafe, please reach out to a professional directly.</p>
           </div>
         </div>
       </section>
@@ -664,7 +664,7 @@ export default function BoundarySettingWebinar() {
       <CTABand
         title="Want support putting this into practice?"
         body="Our events and resources are free and open to everyone. When you are ready for one-on-one support, we are here."
-        buttons={<><ReferralButton big /><Btn to="/events" variant="btn--alt" big>More events ▸</Btn></>}
+        buttons={<><ReferralButton big /><Btn to="/events" variant="btn--alt" big>More events</Btn></>}
       />
     </>
   )
@@ -675,12 +675,12 @@ export default function BoundarySettingWebinar() {
 const BW_CSS = `
   .bw-panel { padding: 22px 24px; }
   .bw-panel-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
-  .bw-count { font-family: var(--f-display); font-size:.66rem; text-transform:uppercase; letter-spacing:.5px; color: var(--text-soft); }
+  .bw-count { font-family: var(--f-display); font-size:0.9375rem; color: var(--text-soft); }
 
-  .bw-sort-line { font-family: var(--f-head); font-size: clamp(1.15rem, 3.4vw, 1.5rem); color: var(--heading); line-height:1.25; letter-spacing:-.3px; margin: 4px 0 18px; }
+  .bw-sort-line { font-family: var(--f-head); font-size: clamp(1.15rem, 3.4vw, 1.5rem); color: var(--heading); line-height:1.25; margin: 4px 0 18px; }
   .bw-type-row { display:flex; flex-wrap:wrap; gap:8px; }
   .bw-type {
-    font-family: var(--f-body); font-weight:600; font-size:.9rem;
+    font-family: var(--f-body); font-weight:600; font-size:0.9375rem;
     color: var(--text); background: var(--surface);
     border: 2px solid var(--line); border-radius:999px;
     padding: 9px 16px; cursor:pointer;
@@ -709,13 +709,13 @@ const BW_CSS = `
 
   .bw-spectrum { display:grid; grid-template-columns: repeat(3,1fr); gap:10px; margin-top:20px; }
   .bw-spectrum-seg { text-align:center; border:2px solid var(--line); border-radius:12px; padding:12px 8px; background: var(--surface); }
-  .bw-spectrum-seg span { display:block; font-family: var(--f-display); font-size:.62rem; text-transform:uppercase; letter-spacing:.5px; color: var(--text-soft); }
+  .bw-spectrum-seg span { display:block; font-family: var(--f-display); font-size:0.9375rem; color: var(--text-soft); }
   .bw-spectrum-seg b { font-family: var(--f-head); font-size:1.5rem; color: var(--heading); }
   .bw-spectrum-seg.is-on { border-color: var(--mauve); background: var(--surface-2); }
   .bw-spectrum-seg.is-on b { color: var(--mauve); }
 
-  .bw-mini-legend { display:flex; flex-wrap:wrap; gap:8px 20px; margin: 0 0 20px; font-size:.86rem; color: var(--text-soft); }
-  .bw-mini-legend b { text-transform:uppercase; font-family: var(--f-display); font-size:.68rem; letter-spacing:.5px; margin-right:5px; }
+  .bw-mini-legend { display:flex; flex-wrap:wrap; gap:8px 20px; margin: 0 0 20px; font-size:0.9375rem; color: var(--text-soft); }
+  .bw-mini-legend b { font-family: var(--f-display); font-size:0.9375rem; margin-right:5px; }
 
   .bw-domain-row { }
   .bw-domain-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
@@ -723,7 +723,7 @@ const BW_CSS = `
   .bw-scale { display:flex; gap:6px; }
   .bw-dot {
     width:34px; height:34px; border-radius:9px; cursor:pointer;
-    font-family: var(--f-display); font-size:.8rem; color: var(--text-soft);
+    font-family: var(--f-display); font-size:0.9375rem; color: var(--text-soft);
     background: var(--surface); border:2px solid var(--line);
     transition: background .12s ease, color .12s ease, transform .1s ease;
   }
@@ -736,21 +736,21 @@ const BW_CSS = `
   .bw-hi { border:3px solid var(--line); border-radius: var(--radius); padding:18px 20px; background: var(--surface); }
   .bw-hi--strong { box-shadow: 6px 6px 0 var(--teal); }
   .bw-hi--growth { box-shadow: 6px 6px 0 var(--mauve); }
-  .bw-hi-lab { font-family: var(--f-display); font-size:.62rem; text-transform:uppercase; letter-spacing:.5px; color: var(--text-soft); }
-  .bw-hi-name { display:block; font-family: var(--f-head); font-size:1.3rem; text-transform:uppercase; color: var(--heading); margin:6px 0 8px; }
-  .bw-hi p { margin:0; color: var(--text-soft); font-size:.92rem; }
+  .bw-hi-lab { font-family: var(--f-display); font-size:0.9375rem; color: var(--text-soft); }
+  .bw-hi-name { display:block; font-family: var(--f-head); font-size:1.3rem; color: var(--heading); margin:6px 0 8px; }
+  .bw-hi p { margin:0; color: var(--text-soft); font-size:0.9375rem; }
 
   .bw-rank-row { display:flex; align-items:center; gap:12px; }
-  .bw-rank-name { flex: 0 0 42%; font-weight:600; color: var(--text); font-size:.9rem; }
+  .bw-rank-name { flex: 0 0 42%; font-weight:600; color: var(--text); font-size:0.9375rem; }
   .bw-rank-row .bw-bar { flex:1; }
-  .bw-rank-num { flex:none; font-family: var(--f-display); font-size:.66rem; color: var(--text-soft); width:34px; text-align:right; }
+  .bw-rank-num { flex:none; font-family: var(--f-display); font-size:0.9375rem; color: var(--text-soft); width:34px; text-align:right; }
 
   .bw-script { display:flex; gap:14px; align-items:center; padding:16px 18px; }
   .bw-script-txt { flex:1; min-width:0; }
-  .bw-script-cap { font-family: var(--f-display); font-size:.6rem; text-transform:uppercase; letter-spacing:.5px; color: var(--mauve); }
+  .bw-script-cap { font-family: var(--f-display); font-size:0.9375rem; color: var(--mauve); }
   .bw-script-line { font-size:1.02rem; color: var(--heading); font-weight:600; margin:5px 0 0; }
   .bw-copy {
-    flex:none; font-family: var(--f-display); font-size:.66rem; text-transform:uppercase; letter-spacing:.5px;
+    flex:none; font-family: var(--f-display); font-size:0.9375rem; 
     color: var(--text); background: var(--surface); border:2px solid var(--line); border-radius:999px;
     padding:8px 14px; cursor:pointer; transition: background .12s ease, color .12s ease;
   }

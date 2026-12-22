@@ -1,7 +1,6 @@
 import { useLocation } from 'react-router-dom'
 import SEO from '../components/SEO'
-import { Btn } from '../components/Bits'
-import { SecIntro } from './Home'
+import { Btn, Portrait, SecIntro } from '../components/Bits'
 import { CLINICIANS, EMAIL, BOOKING_PAGE } from '../lib/site'
 
 /*
@@ -11,10 +10,10 @@ import { CLINICIANS, EMAIL, BOOKING_PAGE } from '../lib/site'
 const BY_NAME = { nik: CLINICIANS.nik, nam: CLINICIANS.nam }
 
 const STEPS = [
-  { n: 1, tone: 'c-navy', top: 'top-navy', h: 'Join the link', p: 'Phone or computer. Camera off is fine.' },
-  { n: 2, tone: 'c-blue', top: 'top-blue', h: "Tell us what's going on", p: 'No need to prepare. Say as much or as little as you like.' },
-  { n: 3, tone: 'c-teal', top: 'top-teal', h: 'We explain how we work', p: 'What sessions look like, fees, funding and when you could start.' },
-  { n: 4, tone: 'c-plum', top: 'top-plum', h: 'You decide', p: 'Book, think it over, or we point you to someone better suited.' },
+  { h: 'Join the link', p: 'Phone or computer. Camera off is fine.' },
+  { h: "Tell us what's going on", p: 'No need to prepare. Say as much or as little as you like.' },
+  { h: 'We explain how we work', p: 'What sessions look like, fees, funding and when you could start.' },
+  { h: 'You decide', p: 'Book, think it over, or we point you to someone better suited.' },
 ]
 
 const HANDY = [
@@ -37,66 +36,43 @@ export default function WhatToExpect() {
         path="/what-to-expect"
       />
 
-      <section className="hero" aria-labelledby="page-title">
-        <div className="wrap" style={{ display: 'flex', flexWrap: 'wrap', gap: 40, alignItems: 'center' }}>
-          <div style={{ flex: '1 1 460px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 18 }}>
-            <span className="eyebrow">You're booked in</span>
-            <h1 id="page-title" style={{ margin: 0 }}>Here's what to expect on your free call.</h1>
-            <div className="panel" style={{ display: 'flex', flexWrap: 'wrap' }}>
-              <div style={{ flex: '1 1 200px', padding: '14px 18px', borderRight: '1px solid var(--black)' }}>
-                <span className="label" style={{ color: 'var(--text-soft)' }}>When</span>
-                <div className="price" style={{ fontSize: '1.3rem' }}>In your confirmation email</div>
-              </div>
-              <div style={{ flex: '1 1 160px', padding: '14px 18px' }}>
-                <span className="label" style={{ color: 'var(--text-soft)' }}>How long</span>
-                <div className="price" style={{ fontSize: '1.3rem' }}>15 minutes</div>
-              </div>
-            </div>
+      <section className="hero hero--page" aria-labelledby="page-title">
+        <div className="wrap hero-split" style={{ alignItems: 'center' }}>
+          <div>
+            <h1 id="page-title">You're booked in. Here's how the call goes.</h1>
+            <p className="sub" style={{ marginTop: 24 }}>15 minutes, free, camera optional. The time and the video link are in your confirmation email.</p>
           </div>
-          <div style={{ flex: '1 1 320px', minWidth: 0, maxWidth: 460, display: 'grid', gridTemplateColumns: `repeat(${people.length}, minmax(0, 1fr))`, gap: 16 }}>
+          <div className="grid" style={{ gridTemplateColumns: `repeat(${people.length}, minmax(0, 260px))`, justifyContent: 'center' }}>
             {people.map((p) => (
-              <figure key={p.key} className="crew" style={{ margin: 0, boxShadow: '8px 8px 0 var(--teal-brand)' }}>
-                <div className="pic"><img src={p.img} alt={`Portrait of ${p.full}`} width="400" height="420" style={{ filter: 'none' }} /></div>
-                <figcaption className="body">
-                  <span className={`label ${p.tone}`}>{p.tag}</span>
-                  <span className="cell-title" style={{ fontSize: '1.4rem' }}>{pick ? `You'll talk to ${p.first}` : p.full}</span>
-                </figcaption>
+              <figure key={p.key} className="crew" style={{ display: 'block' }}>
+                <Portrait id={p.key} name={p.full} sizes="260px" eager />
+                <figcaption style={{ marginTop: 14 }}><b style={{ fontFamily: 'var(--f-head)', fontSize: '1.375rem' }}>{pick ? `You'll talk to ${p.first}` : p.full}</b><br /><span className="role">{p.tag}</span></figcaption>
               </figure>
             ))}
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="steps-title" style={{ paddingBottom: 24 }}>
+      <section aria-labelledby="steps-title">
         <div className="wrap">
-          <SecIntro eyebrow="Step by step" title="The call" id="steps-title" />
-          <div className="ruled" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))' }}>
-            {STEPS.map((s) => (
-              <div key={s.n} className={s.top}>
-                <span className={`step-n ${s.tone}`} aria-hidden="true">{s.n}</span>
-                <b style={{ fontSize: '1.2rem' }}>{s.h}</b>
-                <span className="cell-body">{s.p}</span>
-              </div>
-            ))}
-          </div>
+          <SecIntro title="The call" id="steps-title" />
+          <ol className="seq">{STEPS.map((s) => <li key={s.h}><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
         </div>
       </section>
 
-      <section aria-label="Before the call" style={{ paddingBottom: 80 }}>
-        <div className="wrap grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
-          <div className="panel">
-            <div className="ph label">Handy to have, not required</div>
-            <div className="pb">
-              {HANDY.map(([k, v]) => (
-                <div className="dots" key={k}><b>{k}</b><span className="fill"></span><span>{v}</span></div>
-              ))}
-            </div>
+      <section className="tint-section" aria-label="Before the call">
+        <div className="wrap hero-split">
+          <div>
+            <h2 className="sec-head" style={{ marginBottom: 24 }}>Handy to have, not required</h2>
+            <ul className="rows">{HANDY.map(([k, v]) => <li className="row" key={k}><b>{k}</b><span>{v}</span></li>)}</ul>
           </div>
-          <div style={{ border: '2px solid var(--black)', background: 'var(--black)', color: 'var(--on-dark)', padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <span style={{ fontFamily: 'var(--f-display)', fontSize: '1.6rem', textTransform: 'uppercase', lineHeight: 1.1 }}>Need to change something?</span>
-            <span style={{ color: 'var(--on-dark-soft)' }}>New time, or rather do it by chat? Use the link in your confirmation email, or email us and we'll sort it.</span>
-            <Btn href={`mailto:${EMAIL}?subject=Change%20my%20welcome%20call`} variant="btn--teal">Email {EMAIL}</Btn>
-            <a href={BOOKING_PAGE} style={{ color: 'var(--on-dark-accent)', fontWeight: 600 }}>Back to booking ▸</a>
+          <div>
+            <h2 className="sec-head">Need to change something?</h2>
+            <p style={{ margin: '20px 0 0' }}>New time, or rather do it by chat? Use the link in your confirmation email, or email us and we'll sort it.</p>
+            <div className="hero-cta">
+              <Btn href={`mailto:${EMAIL}?subject=Change%20my%20welcome%20call`}>Email {EMAIL}</Btn>
+              <Btn to={BOOKING_PAGE} variant="btn--ghost">Back to booking</Btn>
+            </div>
           </div>
         </div>
       </section>

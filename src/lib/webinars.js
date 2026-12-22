@@ -4,8 +4,8 @@
    own dedicated page. The rich, interactive content for a webinar lives in its
    page component (src/pages/events/*); this file holds only the index metadata.
 
-   `videoId` is a YouTube ID. Thumbnails are derived from it, so we never store
-   an image path. `dateISO` is when the workshop ran; `uploadISO` is when the
+   `videoId` is a YouTube ID. `still` is its thumbnail, saved in public/img so
+   pages do not call YouTube until someone presses play. `dateISO` is when the workshop ran; `uploadISO` is when the
    current recording went up on YouTube (used for the video schema). To publish
    a new webinar: add an entry here, create its page component, and wire the
    route in App.jsx. The newest ones also show on the home page and the
@@ -21,6 +21,7 @@ export const WEBINARS = [
     subtitle: 'Boundaries for neurodivergent brains, without the burnout',
     presenter: 'Liam Fagan & Nic Voican',
     videoId: '5I4NgKs5Ci4',
+    still: '/img/webinar-boundary-setting.webp',
     dateISO: '2026-07-16',
     uploadISO: '2026-11-30',
     dateLabel: 'July 2026',
@@ -36,6 +37,7 @@ export const WEBINARS = [
     subtitle: 'Why the controller belongs in the clinic room',
     presenter: 'Liam Fagan',
     videoId: '53yh4yEU20k',
+    still: '/img/webinar-gaming.webp',
     dateISO: '2026-05-22',
     uploadISO: '2026-11-30',
     dateLabel: 'May 2026',
@@ -44,11 +46,6 @@ export const WEBINARS = [
       'How gaming, used with intention, becomes a bridge to communication, regulation and real-world goals for autistic, ADHD and PDA-profile clients. Watch the full workshop, browse a therapist-tested library of co-op games, and see the frameworks behind the play.',
   },
 ]
-
-// YouTube thumbnail URLs for a video id. `maxresdefault` is 16:9 but is not
-// guaranteed to exist for every upload, so callers fall back to `hqdefault`.
-export const ytThumb = (videoId, quality = 'maxresdefault') =>
-  `https://i.ytimg.com/vi/${videoId}/${quality}.jpg`
 
 // Newest first, by the date the workshop ran.
 export const latestWebinars = (n = 2) =>

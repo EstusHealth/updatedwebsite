@@ -230,7 +230,7 @@ export default function EdsHsd() {
           </div>
           <div className="callout" style={{ marginTop: 24 }}>
             <span className="badge badge--mauve">Research Snapshot</span>
-            <h3 style={{ margin: '14px 0 12px', color: 'var(--heading)', fontFamily: 'var(--f-head)', textTransform: 'uppercase', fontSize: '1.1rem' }}>Key findings</h3>
+            <h3 style={{ margin: '14px 0 12px', color: 'var(--heading)', fontFamily: 'var(--f-head)', fontSize: '1.1rem' }}>Key findings</h3>
             <ul style={{ color: 'var(--text-soft)', margin: 0, paddingLeft: '1.2em' }}>
               <li>Over 50% of autistic, ADHD, and Tourette's adults show clinically significant hypermobility, versus roughly 20% of the general population</li>
               <li>People with EDS are 5.6 times more likely to have an ADHD diagnosis</li>
@@ -238,7 +238,7 @@ export default function EdsHsd() {
               <li>Hypermobility mediates increased pain and dysautonomia in neurodivergent populations</li>
               <li>Shared genetic pathways between EDS/HSD and autism have been identified at the molecular level</li>
             </ul>
-            <p style={{ fontSize: '.85rem', fontStyle: 'italic', color: 'var(--text-soft)', margin: '14px 0 0' }}>
+            <p style={{ fontSize: '0.9375rem', fontStyle: 'italic', color: 'var(--text-soft)', margin: '14px 0 0' }}>
               Sources: Csecs et al. (2022), Frontiers in Psychiatry; Casanova et al. (2020), Journal of Personalized Medicine; Swedish National Registry (2016)
             </p>
           </div>

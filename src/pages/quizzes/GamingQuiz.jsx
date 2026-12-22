@@ -407,16 +407,16 @@ export default function GamingQuiz() {
           <style>{`
             .quiz-container {
               --q-primary: var(--teal);
-              --q-primary-light: rgba(28,232,240,.10);
+              --q-primary-light: var(--tint-teal);
               --q-dark: var(--heading);
               --q-cream: var(--surface-2);
               --q-cream-light: var(--surface-2);
               --q-accent: var(--mauve);
-              --q-accent-light: rgba(255,46,154,.14);
+              --q-accent-light: var(--tint-plum);
               --q-text: var(--text);
               --q-text-muted: var(--text-soft);
-              --q-bg: var(--surface);
-              --q-bg-light: var(--surface-2);
+              --q-bg: var(--surface-2);
+              --q-bg-light: var(--surface);
               --q-border: var(--line);
               font-family: var(--f-body);
               color: var(--q-text);
@@ -430,24 +430,24 @@ export default function GamingQuiz() {
             .quiz-container .fade-out { opacity: 0; transform: translateY(12px); transition: opacity 0.3s ease, transform 0.3s ease; }
             .quiz-container h1, .quiz-container h2, .quiz-container h3 { font-family: var(--f-head); color: var(--q-dark); }
             .quiz-container .landing-hero { text-align: center; padding: 4rem 1rem 3rem; }
-            .quiz-container .landing-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; line-height: 1.15; margin-bottom: 1rem; text-transform: uppercase; }
+            .quiz-container .landing-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; line-height: 1.15; margin-bottom: 1rem; }
             .quiz-container .landing-hero .subtitle { font-size: 1.15rem; color: var(--q-text-muted); max-width: 520px; margin: 0 auto 2rem; line-height: 1.6; }
-            .quiz-container .landing-hero .time-badge { display: inline-block; background: var(--q-cream-light); border: 1px solid var(--q-border); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.85rem; color: var(--q-text-muted); margin-bottom: 2.5rem; }
-            .quiz-container .landing-notes { max-width: 480px; margin: 0 auto 2.5rem; text-align: left; background: var(--q-cream-light); border-radius: 12px; padding: 1.5rem 2rem; font-size: 0.92rem; color: var(--q-text-muted); line-height: 1.65; }
-            .quiz-container .btn-primary { display: inline-block; background: var(--q-primary); color: var(--btn-text); border: 3px solid var(--line); padding: 1rem 2.5rem; border-radius: 999px; font-family: var(--f-display); text-transform: uppercase; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+            .quiz-container .landing-hero .time-badge { display: inline-block; background: var(--q-cream-light); border: 1px solid var(--q-border); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.9375rem; color: var(--q-text-muted); margin-bottom: 2.5rem; }
+            .quiz-container .landing-notes { max-width: 480px; margin: 0 auto 2.5rem; text-align: left; background: var(--q-cream-light); border-radius: 12px; padding: 1.5rem 2rem; font-size: 0.9375rem; color: var(--q-text-muted); line-height: 1.65; }
+            .quiz-container .btn-primary { display: inline-block; background: var(--q-primary); color: var(--btn-text); border: 3px solid var(--line); padding: 1rem 2.5rem; border-radius: 999px; font-family: var(--f-display); font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.15s; }
             .quiz-container .btn-primary:hover { background: var(--q-dark); transform: translateY(-1px); }
             .quiz-container .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
             .quiz-container .btn-primary:focus-visible { outline: 2px solid var(--q-primary); outline-offset: 2px; }
-            .quiz-container .btn-secondary { display: inline-block; background: transparent; color: var(--q-primary); border: 3px solid var(--line); padding: 0.85rem 2rem; border-radius: 999px; font-family: var(--f-display); text-transform: uppercase; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+            .quiz-container .btn-secondary { display: inline-block; background: transparent; color: var(--q-primary); border: 3px solid var(--line); padding: 0.85rem 2rem; border-radius: 999px; font-family: var(--f-display); font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
             .quiz-container .btn-secondary:hover { background: var(--q-primary-light); }
             .quiz-container .btn-secondary:focus-visible { outline: 2px solid var(--q-primary); outline-offset: 2px; }
             .quiz-container .progress-bar { display: flex; gap: 0.5rem; margin-bottom: 2.5rem; padding: 0 0.5rem; }
             .quiz-container .progress-segment { flex: 1; height: 4px; border-radius: 4px; background: var(--q-border); transition: background 0.3s ease; }
             .quiz-container .progress-segment.active { background: var(--q-primary); }
             .quiz-container .progress-segment.completed { background: var(--q-accent); }
-            .quiz-container .section-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--q-text-muted); margin-bottom: 0.5rem; }
+            .quiz-container .section-label { font-size: 0.9375rem; color: var(--q-text-muted); margin-bottom: 0.5rem; }
             .quiz-container .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 2rem; }
-            .quiz-container .question-card { background: var(--q-bg); border-radius: 12px; padding: 1.75rem 2rem; margin-bottom: 1.75rem; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border-left: 4px solid var(--q-accent); }
+            .quiz-container .question-card { background: var(--q-bg); border-radius: 12px; padding: 1.75rem 2rem; margin-bottom: 1.75rem; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
             .quiz-container .question-text { font-size: 1.05rem; font-weight: 500; line-height: 1.55; margin-bottom: 1rem; }
             .quiz-container .option-btn { display: block; width: 100%; text-align: left; padding: 0.9rem 1.25rem; margin: 0.45rem 0; border: 2px solid var(--q-border); border-radius: 8px; background: var(--q-bg-light); cursor: pointer; font-family: var(--f-body); font-size: 0.95rem; line-height: 1.5; color: var(--q-text); transition: all 0.2s ease; }
             .quiz-container .option-btn:hover { border-color: var(--q-accent); background: var(--q-accent-light); transform: translateX(3px); }

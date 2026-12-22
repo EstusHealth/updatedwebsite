@@ -45,14 +45,15 @@ export default function DrivingOT() {
       />
       <PageHero eyebrow="Driving OT" badge="Driving assessments coming soon" title="Driving is an occupation." accent="Train it like one."
         sub2="Free driving resources, built by occupational therapists in Perth."
-        sub="Reading a handbook and reading a road are two different skills. These tools work on the second one: seeing the scene, spotting the hazard, and choosing the safe move before you are doing it at 60km/h.">
-        <Btn href={GIVEWAY_APP} big>Play Give Way! ▸</Btn>
+        sub="Reading a handbook and reading a road are two different skills. These tools work on the second one: seeing the scene, spotting the hazard, and choosing the safe move before you are doing it at 60km/h."
+        photo={{ src: '/img/driving-1000.webp', alt: 'Nik driving, wearing sunglasses and an Estus shirt', w: 1000, h: 995 }}>
+        <Btn href={GIVEWAY_APP} big>Play Give Way!</Btn>
         <Btn to="/resources/learner-driver-quiz" variant="btn--alt" big>Learner Driver Quiz</Btn>
         <Btn href={DRIVING_WAITLIST} variant="btn--ghost" big>Join the waitlist</Btn>
       </PageHero>
 
       {/* The arcade */}
-      <section id="give-way" className="jump-target" style={{ paddingTop: 0 }}>
+      <section id="give-way" className="jump-target">
         <div className="wrap">
           <span className="eyebrow">The Arcade</span>
           <h2 className="sec-head" style={{ marginTop: 16 }}>Give Way!</h2>
@@ -71,7 +72,7 @@ export default function DrivingOT() {
               Free, no signup, nothing stored. Works on a phone, a tablet, or a laptop.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 20 }}>
-              <Btn href={GIVEWAY_APP} big>Play Give Way! ▸</Btn>
+              <Btn href={GIVEWAY_APP} big>Play Give Way!</Btn>
             </div>
           </div>
         </div>
@@ -98,7 +99,7 @@ export default function DrivingOT() {
           <div className="grid grid-2" style={{ marginTop: 32 }}>
             {WHY.map(([h, p]) => (
               <article className="card" key={h}>
-                <h3 style={{ color: 'var(--heading)', textTransform: 'uppercase', fontSize: '1.05rem', marginBottom: 8 }}>{h}</h3>
+                <h3 style={{ color: 'var(--heading)', fontSize: '1.05rem', marginBottom: 8 }}>{h}</h3>
                 <p style={{ color: 'var(--text-soft)', margin: 0 }}>{p}</p>
               </article>
             ))}
@@ -141,7 +142,7 @@ export default function DrivingOT() {
             goes, the arcade gives it something to do.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
-            <Btn to="/resources/learner-driver-quiz" big>Take the quiz ▸</Btn>
+            <Btn to="/resources/learner-driver-quiz" big>Take the quiz</Btn>
           </div>
         </div>
       </section>

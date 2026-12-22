@@ -20,13 +20,13 @@
        what they read. Tags carry data-rh="true" so react-helmet-async adopts
        and replaces them at runtime instead of duplicating them. -->
   <title>Estus Health | Neuroaffirming Occupational Therapy Perth</title>
-  <meta data-rh="true" name="description" content="A small team of neurodivergent occupational therapists in Perth, with telehealth Australia-wide. Working with autistic adults, PDA profiles, ADHD, and complex health." />
+  <meta data-rh="true" name="description" content="Neuroaffirming occupational therapy for kids, teens and adults. We change the room, not the person. Perth based, telehealth Australia-wide. NDIS and private, no GP referral needed." />
   <meta data-rh="true" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link data-rh="true" rel="canonical" href="https://www.estushealth.com.au/" />
   <meta data-rh="true" property="og:type" content="website" />
   <meta data-rh="true" property="og:site_name" content="Estus Health" />
   <meta data-rh="true" property="og:title" content="Estus Health | Neuroaffirming Occupational Therapy Perth" />
-  <meta data-rh="true" property="og:description" content="A small team of neurodivergent occupational therapists in Perth, with telehealth Australia-wide. Working with autistic adults, PDA profiles, ADHD, and complex health." />
+  <meta data-rh="true" property="og:description" content="Neuroaffirming occupational therapy for kids, teens and adults. We change the room, not the person. Perth based, telehealth Australia-wide. NDIS and private, no GP referral needed." />
   <meta data-rh="true" property="og:url" content="https://www.estushealth.com.au/" />
   <meta data-rh="true" property="og:image" content="https://www.estushealth.com.au/og-image.png" />
   <meta data-rh="true" property="og:locale" content="en_AU" />
@@ -45,7 +45,7 @@
     "description": "Neuroaffirming occupational therapy for autistic adults, teens, and PDA profiles. Gaming-informed therapy, executive function support, NDIS and private clients.",
     "url": "https://www.estushealth.com.au/",
     "email": "hello@estushealth.com",
-    "image": "https://www.estushealth.com.au/team-photo.jpeg",
+    "image": "https://www.estushealth.com.au/img/team-1800.webp",
     "address": { "@type": "PostalAddress", "addressLocality": "Perth", "addressRegion": "WA", "addressCountry": "AU" },
     "areaServed": "Australia",
     "openingHoursSpecification": {
@@ -68,12 +68,18 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#090909" />
+  <meta name="theme-color" content="#FFFFFF" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Estus brand fonts: Oswald headings, Barlow body, Barlow Semi Condensed labels. -->
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Comfort settings, applied before first paint. Mirrors src/lib/comfort.js. -->
+  <script>
+    try {
+      var c = JSON.parse(localStorage.getItem('estus-comfort')) || {}, d = document.documentElement.dataset;
+      ['theme', 'size', 'space', 'motion'].forEach(function (k) { if (c[k]) d[k] = c[k] });
+    } catch (e) {}
+  </script>
+
+  <link rel="preload" href="/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin />
 </head>
 <body>
   <div id="root"></div>

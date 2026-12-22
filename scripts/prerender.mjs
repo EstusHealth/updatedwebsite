@@ -3,11 +3,11 @@
 // serve them the same empty shell on every URL. This renders every route in the
 // sitemap with React on the server (src/entry-server.jsx, built by
 // `vite build --ssr`) and writes dist/<route>/index.html. Vercel serves those
-// static files directly (the filesystem is checked before the SPA rewrite),
+// static files directly for each URL,
 // and real users still boot the full SPA on top.
 //
 // No headless browser is involved, so there is no environment-dependent step
-// that can skip. Any route that renders empty, stuck on "Loading...", or with
+// that can skip. Any route that renders empty, stuck on the fallback, or with
 // the wrong canonical FAILS THE BUILD. A deploy either has real HTML on every
 // page or it does not ship.
 //
@@ -55,8 +55,8 @@ function headFrom(helmet) {
 function checkRoute(route, html, helmet) {
   const problems = []
   const text = textOf(html)
-  if (text.length < MIN_TEXT_CHARS) problems.push(`only ${text.length} chars of text`)
-  if (html.includes('Loading…')) problems.push('stuck on the Suspense "Loading…" fallback')
+  if (text.length < MIN_TEXT_CHARS && !route.short) problems.push(`only ${text.length} chars of text`)
+  if (html.includes('aria-busy="true"')) problems.push('stuck on the Suspense fallback')
   if (!route.unlisted) {
     const want = `${ORIGIN}${route.path}`
     const link = helmet?.link?.toString() ?? ''
@@ -82,7 +82,13 @@ async function main() {
   const template = prepareTemplate(await readFile(join(DIST, 'index.html'), 'utf8'))
   if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty #root to fill')
 
-  const routes = ROUTES.filter((r) => !NO_PRERENDER.has(r.path) && !r.unlisted)
+  // Unlisted pages are written too (they carry noindex), so a direct link gets
+  // the right page rather than the home page. 404.html is what Vercel serves,
+  // with a real 404 status, for any URL that does not exist.
+  const routes = [
+    ...ROUTES.filter((r) => !NO_PRERENDER.has(r.path)),
+    { path: '/404', label: 'Not found', unlisted: true, file: '404.html', short: true },
+  ]
   const failures = []
   const sections = []
 
@@ -94,8 +100,8 @@ async function main() {
 
       const page = template
         .replace('</head>', `  ${headFrom(helmet)}\n</head>`)
-        .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
-      const file = outputFile(route.path)
+        .replace('<div id="root"></div>', () => `<div id="root" data-path="${route.path}">${html}</div>`)
+      const file = route.file ? join(DIST, route.file) : outputFile(route.path)
       await mkdir(dirname(file), { recursive: true })
       await writeFile(file, page)
 

@@ -26,13 +26,13 @@ const RESULTS_STYLES = `
 const C = {
   bg: 'var(--bg)',
   fg: 'var(--text)',
-  card: 'var(--surface)',
+  card: 'var(--surface-2)',
   primary: 'var(--teal)',
   primaryFg: 'var(--btn-text)',
-  secondary: 'var(--surface-2)',
+  secondary: 'var(--sky)',
   border: 'var(--line)',
   muted: 'var(--text-soft)',
-  heroCenter: 'var(--navy)',
+  heroCenter: 'var(--navy-fill)',
   heroEdge: 'var(--band-bg)',
   heroText: '#ffffff', // hero + final-CTA bands are always dark; text stays light in both themes
 };
@@ -79,7 +79,7 @@ export default function QuizResults({
             padding: '1rem 1.5rem',
             textAlign: 'center',
             fontFamily: 'var(--f-body)',
-            fontSize: '0.9rem',
+            fontSize: '0.9375rem',
             color: C.fg,
           }}
         >
@@ -93,14 +93,12 @@ export default function QuizResults({
               borderRadius: '0.5rem',
               padding: '0.4rem 1rem',
               fontFamily: 'var(--f-display)',
-              textTransform: 'uppercase',
-              fontSize: '0.75rem',
-              letterSpacing: '0.05em',
+              fontSize: '0.9375rem',
               cursor: 'pointer',
               marginLeft: '0.75rem',
             }}
           >
-            TAKE THE QUIZ
+            Take the quiz
           </button>
         </div>
       )}
@@ -135,15 +133,13 @@ export default function QuizResults({
             className="results-animate-1"
             style={{
               fontFamily: 'var(--f-display)',
-              textTransform: 'uppercase',
-              letterSpacing: '0.15em',
-              fontSize: '0.8rem',
+              fontSize: '0.9375rem',
               color: C.heroText,
               opacity: 0,
               marginBottom: '1.5rem',
             }}
           >
-            <span style={{ opacity: 0.6 }}>YOUR {quizName.toUpperCase()} RESULT</span>
+            <span style={{ opacity: 0.85 }}>Your {quizName} result</span>
           </p>
 
           {/* Emoji / icon */}
@@ -163,17 +159,14 @@ export default function QuizResults({
             className="results-animate-3"
             style={{
               fontFamily: 'var(--f-display)',
-              textTransform: 'uppercase',
               fontWeight: 700,
               fontSize: 'clamp(2.5rem, 7vw, 5rem)',
               color: C.heroText,
               lineHeight: 1.1,
               marginBottom: '0.75rem',
-              letterSpacing: '0.02em',
             }}
           >
-            YOU'RE {archetype.name.toUpperCase().startsWith('THE ') ? '' : 'A '}
-            {archetype.name.toUpperCase()}
+            {`You're ${/^the /i.test(archetype.name) ? archetype.name.replace(/^The /, 'the ') : `a ${archetype.name}`}`}
           </h1>
 
           {/* Subtitle */}
@@ -214,7 +207,7 @@ export default function QuizResults({
               className="results-animate-5"
               style={{
                 fontFamily: 'var(--f-body)',
-                fontSize: '0.9rem',
+                fontSize: '0.9375rem',
                 color: C.heroText,
                 opacity: 0.6,
                 marginTop: '1rem',
@@ -314,7 +307,7 @@ export default function QuizResults({
                       width: '40px',
                       height: '40px',
                       borderRadius: '0.5rem',
-                      background: 'rgba(28,232,240,.12)',
+                      background: 'var(--tint-teal)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -326,9 +319,7 @@ export default function QuizResults({
                   <p
                     style={{
                       fontFamily: 'var(--f-display)',
-                      textTransform: 'uppercase',
-                      fontSize: '0.875rem',
-                      letterSpacing: '0.05em',
+                      fontSize: '0.9375rem',
                       color: C.fg,
                       marginBottom: '0.25rem',
                     }}
@@ -338,7 +329,7 @@ export default function QuizResults({
                   <p
                     style={{
                       fontFamily: 'var(--f-body)',
-                      fontSize: '0.875rem',
+                      fontSize: '0.9375rem',
                       color: C.muted,
                       lineHeight: 1.5,
                       margin: 0,
@@ -360,14 +351,12 @@ export default function QuizResults({
             <h2
               style={{
                 fontFamily: 'var(--f-display)',
-                textTransform: 'uppercase',
                 fontSize: '1.5rem',
-                letterSpacing: '0.02em',
                 color: C.fg,
                 marginBottom: '2rem',
               }}
             >
-              WHAT TO TRY NEXT
+              What to try next
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
               {archetype.tips.map((tip, i) => (
@@ -395,11 +384,9 @@ export default function QuizResults({
                     <p
                       style={{
                         fontFamily: 'var(--f-display)',
-                        textTransform: 'uppercase',
                         fontSize: '1rem',
                         color: C.fg,
                         marginBottom: '0.25rem',
-                        letterSpacing: '0.02em',
                       }}
                     >
                       {tip.headline}
@@ -407,7 +394,7 @@ export default function QuizResults({
                     <p
                       style={{
                         fontFamily: 'var(--f-body)',
-                        fontSize: '0.9rem',
+                        fontSize: '0.9375rem',
                         color: C.muted,
                         lineHeight: 1.6,
                         margin: 0,
@@ -429,19 +416,17 @@ export default function QuizResults({
           <h2
             style={{
               fontFamily: 'var(--f-display)',
-              textTransform: 'uppercase',
               fontSize: '1.25rem',
-              letterSpacing: '0.02em',
               color: C.fg,
               marginBottom: '0.75rem',
             }}
           >
-            YOUR SCORE BREAKDOWN
+            Your score breakdown
           </h2>
           <p
             style={{
               fontFamily: 'var(--f-body)',
-              fontSize: '0.9rem',
+              fontSize: '0.9375rem',
               color: C.muted,
               fontStyle: 'italic',
               marginBottom: '1.5rem',
@@ -463,9 +448,7 @@ export default function QuizResults({
                   <span
                     style={{
                       fontFamily: 'var(--f-display)',
-                      textTransform: 'uppercase',
-                      fontSize: '0.85rem',
-                      letterSpacing: '0.04em',
+                      fontSize: '0.9375rem',
                       color: C.fg,
                     }}
                   >
@@ -475,7 +458,7 @@ export default function QuizResults({
                     <span
                       style={{
                         fontFamily: 'var(--f-body)',
-                        fontSize: '0.85rem',
+                        fontSize: '0.9375rem',
                         color: C.muted,
                       }}
                     >
@@ -484,14 +467,12 @@ export default function QuizResults({
                     {isPrimary && (
                       <span
                         style={{
-                          background: 'rgba(28,232,240,.12)',
+                          background: 'var(--tint-teal)',
                           color: C.primary,
                           fontFamily: 'var(--f-display)',
-                          textTransform: 'uppercase',
-                          fontSize: '0.7rem',
+                          fontSize: '0.9375rem',
                           padding: '0.15rem 0.5rem',
                           borderRadius: '100px',
-                          letterSpacing: '0.04em',
                         }}
                       >
                         Your type
@@ -512,7 +493,7 @@ export default function QuizResults({
                     style={{
                       height: '100%',
                       borderRadius: '4px',
-                      background: isPrimary ? C.primary : 'rgba(28,232,240,.4)',
+                      background: isPrimary ? C.primary : 'var(--hair)',
                       width: `${pct}%`,
                       transition: 'width 0.7s ease-out',
                     }}
@@ -551,11 +532,9 @@ export default function QuizResults({
           <h2
             style={{
               fontFamily: 'var(--f-display)',
-              textTransform: 'uppercase',
               fontSize: '1.5rem',
               color: '#fff',
               marginBottom: '0.75rem',
-              letterSpacing: '0.02em',
             }}
           >
             {archetype.nextResource?.title || 'Ready to take the next step?'}
@@ -584,11 +563,9 @@ export default function QuizResults({
               borderRadius: '999px',
               border: '3px solid var(--line)',
               fontFamily: 'var(--f-display)',
-              textTransform: 'uppercase',
               fontSize: '0.95rem',
               fontWeight: 600,
               textDecoration: 'none',
-              letterSpacing: '0.03em',
               transition: 'transform 0.15s',
             }}
           >
@@ -612,7 +589,7 @@ export default function QuizResults({
             border: 'none',
             color: C.muted,
             cursor: 'pointer',
-            fontSize: '0.9rem',
+            fontSize: '0.9375rem',
             fontFamily: 'var(--f-body)',
             textDecoration: 'underline',
           }}

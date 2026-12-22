@@ -88,7 +88,7 @@ export default function SecondBrain() {
       <PageHero eyebrow="Free Guide" title="Build a Second Brain in Discord"
         sub="A private place to put everything down, so your actual brain can stop holding it all." decor={false} />
 
-      <section style={{ paddingTop: 0 }}>
+      <section>
         <div className="wrap wrap--narrow">
           <div className="callout">
             <p style={{ color: 'var(--text-soft)', marginTop: 0 }}>You probably already have Discord open. That is exactly why it works. A second brain only helps if it is somewhere you already are, on every device, one tap away.</p>
@@ -112,7 +112,7 @@ export default function SecondBrain() {
                   <span aria-hidden="true" style={{ width: 22, height: 22, flex: '0 0 auto', borderRadius: 6, border: '3px solid var(--line)', background: on ? 'var(--teal)' : 'transparent', color: '#07121a', display: 'grid', placeItems: 'center', fontWeight: 700 }}>{on ? '✓' : ''}</span>
                   <span>
                     <strong style={{ color: 'var(--heading)', textDecoration: on ? 'line-through' : 'none' }}>{st.b}</strong>
-                    <span style={{ display: 'block', color: 'var(--text-soft)', fontSize: '.92rem', marginTop: 2 }}>{st.s}</span>
+                    <span style={{ display: 'block', color: 'var(--text-soft)', fontSize: '0.9375rem', marginTop: 2 }}>{st.s}</span>
                   </span>
                 </button>
               )
@@ -130,11 +130,11 @@ export default function SecondBrain() {
           <div className="card card--static" style={{ marginTop: 20 }}>
             {CHANNELS.map((c) => (
               <div key={c.cat} style={{ marginBottom: 14 }}>
-                <div style={{ fontFamily: 'var(--f-display)', fontSize: '.66rem', textTransform: 'uppercase', letterSpacing: '.6px', color: 'var(--teal)', borderBottom: '1px solid var(--line)', paddingBottom: 4, marginBottom: 6 }}>{c.cat}</div>
+                <div style={{ fontFamily: 'var(--f-display)', fontSize: '0.9375rem', color: 'var(--teal)', borderBottom: '1px solid var(--line)', paddingBottom: 4, marginBottom: 6 }}>{c.cat}</div>
                 {c.items.map((it) => (
                   <div key={it[0]} style={{ display: 'flex', gap: 10, padding: '3px 0 3px 8px', flexWrap: 'wrap' }}>
                     <span style={{ color: 'var(--mauve)', fontWeight: 700 }}># {it[0]}</span>
-                    <span style={{ color: 'var(--text-soft)', fontSize: '.9rem' }}>{it[1]}</span>
+                    <span style={{ color: 'var(--text-soft)', fontSize: '0.9375rem' }}>{it[1]}</span>
                   </div>
                 ))}
               </div>
@@ -149,7 +149,7 @@ export default function SecondBrain() {
         <div className="wrap wrap--narrow">
           <span className="eyebrow">Step 3 · Pin your one rule</span>
           <p className="lead" style={{ marginTop: 12 }}>Post this in #brain-dump and pin it. It is your instructions to future you, for the days your brain is foggy.</p>
-          <pre className="card card--static" style={{ marginTop: 18, whiteSpace: 'pre-wrap', fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: '.9rem', color: 'var(--text)' }}>{PIN}</pre>
+          <pre className="card card--static" style={{ marginTop: 18, whiteSpace: 'pre-wrap', fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: '0.9375rem', color: 'var(--text)' }}>{PIN}</pre>
           <p style={{ marginTop: 14 }}><button className="btn btn--alt" onClick={() => copy(PIN, 'Pinned message copied')}>Copy pinned message</button></p>
         </div>
       </section>
@@ -173,8 +173,8 @@ export default function SecondBrain() {
           <div className="callout">
             <p style={{ fontStyle: 'italic', color: 'var(--text)', marginTop: 0 }}>If your brain works like this, you are not disorganised. You are running a lot of windows with no native close button. A second brain gives you somewhere to put them down. That is what we help with.</p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <Btn to="/resources/open-loops" variant="btn--ghost">Try Open Loops ▸</Btn>
-              <Btn to="/contact" variant="btn--ghost">Work with us ▸</Btn>
+              <Btn to="/resources/open-loops" variant="btn--ghost">Try Open Loops</Btn>
+              <Btn to="/contact" variant="btn--ghost">Work with us</Btn>
             </div>
           </div>
         </div>

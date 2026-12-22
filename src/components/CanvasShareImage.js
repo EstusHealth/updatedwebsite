@@ -1,22 +1,17 @@
-// Renders a shareable quiz result card in the Estus brand: bone card, black
-// masthead with the four-colour stripe, Oswald headline, Barlow body.
-// Fonts are loaded globally via Google Fonts in index.html; we await them so
-// the canvas draws with the real brand type rather than a system fallback.
+// Renders a shareable quiz result card in the Estus look: white card, navy
+// ground, the four-colour bar, Gabarito headline, Atkinson body. We wait for
+// the fonts so the canvas does not draw in a system fallback.
 
-const BLACK = '#090909';
-const BONE = '#FBFAF8';
-const SOFT = '#3F434B';
+const INK = '#1D2550';
+const SOFT = '#475073';
 const STRIPE = ['#344982', '#2F6F9E', '#2CA5B8', '#AB5C95'];
+const HEAD = '"Gabarito Variable"';
+const BODY = '"Atkinson Hyperlegible Next Variable"';
 
 async function ensureFonts() {
   if (!document.fonts || !document.fonts.load) return;
   try {
-    await Promise.all([
-      document.fonts.load('700 52px "Oswald"'),
-      document.fonts.load('500 26px "Oswald"'),
-      document.fonts.load('italic 500 24px "Barlow"'),
-      document.fonts.load('700 16px "Barlow Semi Condensed"'),
-    ]);
+    await Promise.all([document.fonts.load(`700 52px ${HEAD}`), document.fonts.load(`500 26px ${BODY}`)]);
   } catch (e) {
     /* fall through to whatever is available */
   }
@@ -48,59 +43,42 @@ export async function generateShareImage({
   canvas.height = 630;
   const ctx = canvas.getContext('2d');
 
-  // Bone ground inside a black rule.
-  ctx.fillStyle = BONE;
+  // Colour bar, then a white card on sky.
+  ctx.fillStyle = '#DCE8F1';
   ctx.fillRect(0, 0, 1200, 630);
-  ctx.strokeStyle = BLACK;
-  ctx.lineWidth = 8;
-  ctx.strokeRect(4, 4, 1192, 622);
+  STRIPE.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * 300, 0, 300, 18); });
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(56, 66, 1088, 440, 32); else ctx.rect(56, 66, 1088, 440);
+  ctx.fill();
 
-  // Black masthead with stripe and wordmark.
-  ctx.fillStyle = BLACK;
-  ctx.fillRect(0, 0, 1200, 110);
-  STRIPE.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(60 + i * 40, 34, 40, 7); });
   ctx.textBaseline = 'alphabetic';
-  ctx.textAlign = 'left';
-  ctx.font = '700 26px "Oswald"';
-  ctx.fillStyle = BONE;
-  const est = 'ESTUS ';
-  ctx.fillText(est, 60, 80);
-  const w = ctx.measureText(est).width;
-  ctx.font = '500 26px "Oswald"';
-  ctx.fillText('HEALTH', 60 + w, 80);
-  ctx.textAlign = 'right';
-  ctx.font = '700 18px "Barlow Semi Condensed"';
-  ctx.fillStyle = '#7FD3E0';
-  ctx.fillText(quizName.toUpperCase(), 1140, 80);
-
-  // Centre: archetype emoji.
   ctx.textAlign = 'center';
+  ctx.fillStyle = INK;
   ctx.font = '110px serif';
-  ctx.fillText(archetypeEmoji, 600, 290);
+  ctx.fillText(archetypeEmoji, 600, 214);
 
-  // Archetype name (auto-fit), Oswald.
-  const namePrefix = archetypeName.toUpperCase().startsWith('THE ') ? '' : 'A ';
-  const nameText = `YOU'RE ${namePrefix}${archetypeName.toUpperCase()}`;
-  const nameSize = fitFont(ctx, nameText, 700, '"Oswald"', 64, 1040);
-  ctx.font = `700 ${nameSize}px "Oswald"`;
-  ctx.fillStyle = BLACK;
-  ctx.fillText(nameText, 600, 395);
+  ctx.font = `600 26px ${BODY}`;
+  ctx.fillStyle = '#176875';
+  ctx.fillText(quizName, 600, 282);
 
-  // Subtitle, italic Barlow.
-  ctx.font = 'italic 500 26px "Barlow"';
+  const nameText = `You're ${/^the /i.test(archetypeName) ? archetypeName.replace(/^The /, 'the ') : `a ${archetypeName}`}`;
+  const nameSize = fitFont(ctx, nameText, 700, HEAD, 72, 1000);
+  ctx.font = `700 ${nameSize}px ${HEAD}`;
+  ctx.fillStyle = INK;
+  ctx.fillText(nameText, 600, 370);
+
+  fitFont(ctx, archetypeSubtitle, 500, BODY, 30, 1000);
   ctx.fillStyle = SOFT;
-  ctx.fillText(archetypeSubtitle, 600, 448);
+  ctx.fillText(archetypeSubtitle, 600, 430);
 
-  // Footer rule and URL.
-  ctx.fillStyle = BLACK;
-  ctx.fillRect(60, 548, 1080, 2);
-  ctx.font = '700 18px "Barlow Semi Condensed"';
+  ctx.fillStyle = INK;
   ctx.textAlign = 'left';
-  ctx.fillStyle = BLACK;
-  ctx.fillText('WWW.ESTUSHEALTH.COM', 60, 590);
+  ctx.font = `700 30px ${HEAD}`;
+  ctx.fillText('Estus Health', 60, 572);
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#344982';
-  ctx.fillText('NEUROAFFIRMING OT · PERTH + TELEHEALTH', 1140, 590);
+  ctx.font = `600 24px ${BODY}`;
+  ctx.fillText('estushealth.com.au', 1140, 572);
 
   // Trigger download.
   canvas.toBlob((blob) => {

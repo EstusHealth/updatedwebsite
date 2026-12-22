@@ -45,18 +45,18 @@ export default function CommCard() {
       />
       <PageHero eyebrow="Augmented Communication App" title="Words When You Have None" sub2="A free communication tool for moments when speaking is hard."
         sub="CommCard gives you ready-made phrases and custom cards you can show on screen or speak aloud. No signup. No data collected. Works on any device with a browser.">
-        <Btn href={COMMCARD_APP} big>Open CommCard ↗</Btn>
+        <Btn href={COMMCARD_APP} big>Open CommCard</Btn>
         <Btn href="#features" variant="btn--alt" big>Learn More Below</Btn>
       </PageHero>
 
       {/* Features */}
-      <section id="features" style={{ paddingTop: 0 }}>
+      <section id="features">
         <div className="wrap">
           <span className="eyebrow">Designed for How Your Brain Works</span>
           <p className="lead" style={{ marginTop: 14 }}>Practical features that stay out of your way when you need them most.</p>
           <div className="grid grid-2" style={{ marginTop: 32 }}>
             {FEATURES.map(([h, p]) => (
-              <article className="card" key={h}><h3 style={{ color: 'var(--heading)', textTransform: 'uppercase', fontSize: '1.05rem', marginBottom: 8 }}>{h}</h3><p style={{ color: 'var(--text-soft)', margin: 0 }}>{p}</p></article>
+              <article className="card" key={h}><h3 style={{ color: 'var(--heading)', fontSize: '1.05rem', marginBottom: 8 }}>{h}</h3><p style={{ color: 'var(--text-soft)', margin: 0 }}>{p}</p></article>
             ))}
           </div>
         </div>
@@ -85,7 +85,7 @@ export default function CommCard() {
             {USES.map((u) => <li key={u}>{u}</li>)}
           </ul>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 20 }}>
-            <Btn href={COMMCARD_APP}>Share CommCard ↗</Btn>
+            <Btn href={COMMCARD_APP}>Share CommCard</Btn>
             <Btn href={`mailto:${EMAIL}`} variant="btn--ghost">Suggest a Phrase</Btn>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function CommCard() {
       <CTABand
         title="Try CommCard now."
         body="Free. Private. No signup needed. Works on any device."
-        buttons={<><Btn href={COMMCARD_APP} big>Open CommCard ↗</Btn><Btn href={`mailto:${EMAIL}`} variant="btn--alt" big>Suggest a Phrase</Btn></>}
+        buttons={<><Btn href={COMMCARD_APP} big>Open CommCard</Btn><Btn href={`mailto:${EMAIL}`} variant="btn--alt" big>Suggest a Phrase</Btn></>}
       />
     </>
   )

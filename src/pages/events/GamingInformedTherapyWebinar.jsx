@@ -214,7 +214,7 @@ function Workshop() {
           allowFullScreen
         />
       </div>
-      <p style={{ color: 'var(--text-soft)', fontSize: '.9rem', margin: '16px 0 0' }}>
+      <p style={{ color: 'var(--text-soft)', fontSize: '0.9375rem', margin: '16px 0 0' }}>
         <strong style={{ color: 'var(--heading)' }}>Jump to a chapter.</strong> Tap any marker to start the video there.
       </p>
       <div className="chapters" role="group" aria-label="Video chapters">
@@ -239,7 +239,7 @@ function Accordion({ items, color, numbered = false }) {
         <details key={title} className="card card--static" style={{ padding: '18px 22px', borderLeft: `8px solid ${color}` }}>
           <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--heading)', fontSize: '1.02rem' }}>
             {numbered && (
-              <span style={{ fontFamily: 'var(--f-display)', fontSize: '.78rem', color, marginRight: 10 }}>{String(i + 1).padStart(2, '0')}</span>
+              <span style={{ fontFamily: 'var(--f-display)', fontSize: '0.9375rem', color, marginRight: 10 }}>{String(i + 1).padStart(2, '0')}</span>
             )}
             {title}
           </summary>
@@ -331,7 +331,7 @@ export default function GamingInformedTherapyWebinar() {
         <Btn href="#game-library" variant="btn--alt">Browse the game library</Btn>
       </PageHero>
 
-      <div className="wrap" style={{ paddingBottom: 6 }}>
+      <div className="wrap jump-wrap">
         <JumpNav sections={SECTIONS} active={active} />
       </div>
       <StickyJumpNav sections={SECTIONS} active={active} show={showSticky} />
@@ -368,7 +368,7 @@ export default function GamingInformedTherapyWebinar() {
               </div>
             ))}
           </div>
-          <p style={{ color: 'var(--text-soft)', fontSize: '.86rem', marginTop: 16, fontStyle: 'italic' }}>Figures describe practice experience, not efficacy claims.</p>
+          <p style={{ color: 'var(--text-soft)', fontSize: '0.9375rem', marginTop: 16, fontStyle: 'italic' }}>Figures describe practice experience, not efficacy claims.</p>
         </div>
       </section>
 
@@ -380,7 +380,7 @@ export default function GamingInformedTherapyWebinar() {
           <p className="lead" style={{ margin: '14px 0 28px' }}>We gravitate to those who are like us, or who we aspire to be. Build genuine connection and the client becomes receptive to goal-setting; miss it and every technique falls flat. With gamers, shared culture lets you build that connection remarkably fast. Tap a technique to open it.</p>
           <Accordion items={RAPPORT} color="var(--teal)" numbered />
           <div className="callout" style={{ marginTop: 24 }}>
-            <strong style={{ color: 'var(--mauve)', textTransform: 'uppercase', fontSize: '.72rem', letterSpacing: '.5px', display: 'block', marginBottom: 6 }}>On content boundaries</strong>
+            <strong style={{ color: 'var(--mauve)', fontSize: '0.9375rem', display: 'block', marginBottom: 6 }}>On content boundaries</strong>
             <span style={{ color: 'var(--text-soft)' }}>When a client plays something age-inappropriate, role-model rather than police it: "I do not play that one, it is too violent for me," or "it makes me motion sick. Here are the games I do play, which do you want to try?" Being clear and authentic about your own boundaries teaches more than a rule ever will.</span>
           </div>
         </div>
@@ -420,7 +420,7 @@ export default function GamingInformedTherapyWebinar() {
               </div>
             ))}
           </div>
-          <p style={{ color: 'var(--text-soft)', fontSize: '.9rem', marginTop: 14, fontStyle: 'italic' }}>An illustration, not a fixed sequence. Borrow the return-to-work playbook: a graded return with work-hardening periods, rather than "they are 12, they should be back at school this term".</p>
+          <p style={{ color: 'var(--text-soft)', fontSize: '0.9375rem', marginTop: 14, fontStyle: 'italic' }}>An illustration, not a fixed sequence. Borrow the return-to-work playbook: a graded return with work-hardening periods, rather than "they are 12, they should be back at school this term".</p>
         </div>
       </section>
 
@@ -471,7 +471,7 @@ export default function GamingInformedTherapyWebinar() {
               ))}
             </div>
             <div>
-              <p style={{ fontFamily: 'var(--f-display)', fontSize: '.7rem', textTransform: 'uppercase', letterSpacing: '.5px', color: 'var(--text-soft)', margin: '0 0 12px' }}>Curated picks · tap to filter the library</p>
+              <p style={{ fontFamily: 'var(--f-display)', fontSize: '0.9375rem', color: 'var(--text-soft)', margin: '0 0 12px' }}>Curated picks · tap to filter the library</p>
               <div style={{ display: 'grid', gap: 12 }}>
                 {PICKS.map(([title, blurb, pick]) => (
                   <button
@@ -480,9 +480,9 @@ export default function GamingInformedTherapyWebinar() {
                     className="card"
                     style={{ textAlign: 'left', cursor: 'pointer', font: 'inherit', display: 'flex', flexDirection: 'column', gap: 6, padding: '16px 20px' }}
                   >
-                    <span style={{ fontFamily: 'var(--f-head)', fontSize: '.98rem', textTransform: 'uppercase', color: 'var(--heading)', letterSpacing: '-.3px' }}>{title}</span>
-                    <span style={{ color: 'var(--text-soft)', fontSize: '.92rem' }}>{blurb}</span>
-                    <span className="profile-link" aria-hidden="true">Filter the library ▸</span>
+                    <span style={{ fontFamily: 'var(--f-head)', fontSize: '.98rem', color: 'var(--heading)' }}>{title}</span>
+                    <span style={{ color: 'var(--text-soft)', fontSize: '0.9375rem' }}>{blurb}</span>
+                    <span className="profile-link" aria-hidden="true">Filter the library</span>
                   </button>
                 ))}
               </div>
@@ -499,7 +499,7 @@ export default function GamingInformedTherapyWebinar() {
           <p className="lead" style={{ marginTop: 14 }}>Cooperative games Liam uses in practice, grouped by what they are good for. He demonstrates around 40 in the workshop; treat this as the expandable starting set. Filter by platform, setting, players, age or skill focus, or search by name.</p>
 
           <div className="callout" style={{ marginTop: 22 }}>
-            <strong style={{ color: 'var(--mauve)', textTransform: 'uppercase', fontSize: '.72rem', letterSpacing: '.5px', display: 'block', marginBottom: 6 }}>A note on Roblox</strong>
+            <strong style={{ color: 'var(--mauve)', fontSize: '0.9375rem', display: 'block', marginBottom: 6 }}>A note on Roblox</strong>
             <span style={{ color: 'var(--text-soft)' }}>Liam is candid that Roblox carries real, warranted concerns: gambling-like mechanics and monetisation designed to hook players. He would not choose it in an ideal world. But because it runs on phones, tablets and low-end devices, it is often the easiest possible entry for telehealth, and a natural place to teach digital citizenship. Use with awareness. VR is powerful too, but the hardest to run reliably, so it is best with prior experience and a controlled space.</span>
           </div>
 
@@ -531,7 +531,7 @@ export default function GamingInformedTherapyWebinar() {
             />
             {activeCount > 0 && <button className="btn btn--ghost" onClick={clearAll}>Clear ({activeCount})</button>}
           </div>
-          <p style={{ color: 'var(--text-soft)', fontSize: '.9rem', margin: '12px 2px 0' }} aria-live="polite">
+          <p style={{ color: 'var(--text-soft)', fontSize: '0.9375rem', margin: '12px 2px 0' }} aria-live="polite">
             Showing {visible.length} of {GAMES.length} games
           </p>
 
@@ -545,10 +545,10 @@ export default function GamingInformedTherapyWebinar() {
               {visible.map((g) => (
                 <article className="card game-card" key={g.name}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
-                    <h3 style={{ color: 'var(--heading)', fontSize: '1rem', textTransform: 'uppercase', margin: 0, letterSpacing: '-.3px' }}>{g.name}</h3>
+                    <h3 style={{ color: 'var(--heading)', fontSize: '1rem', margin: 0 }}>{g.name}</h3>
                     <span className={ageBadgeClass(g.age)} style={{ flex: 'none' }}>{g.age}</span>
                   </div>
-                  <p style={{ color: 'var(--text-soft)', margin: 0, fontSize: '.92rem' }}>
+                  <p style={{ color: 'var(--text-soft)', margin: 0, fontSize: '0.9375rem' }}>
                     <strong style={{ color: 'var(--text)' }}>{g.type}.</strong> {g.great}
                   </p>
                   <div className="tags">
@@ -575,12 +575,12 @@ export default function GamingInformedTherapyWebinar() {
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 22 }}>
             <Btn href="#workshop" variant="btn--ghost"><PlayIcon size={16} /> Watch the workshop</Btn>
             <Btn href="#game-library" variant="btn--ghost">Explore the game library</Btn>
-            <Btn href={PODCASTS.performanceLab.url} variant="btn--ghost">Performance Lab podcast ↗</Btn>
-            <Btn href={YOUTUBE} variant="btn--ghost">YouTube ↗</Btn>
-            <Btn href={LINKEDIN} variant="btn--ghost">LinkedIn ↗</Btn>
+            <Btn href={PODCASTS.performanceLab.url} variant="btn--ghost">Performance Lab podcast</Btn>
+            <Btn href={YOUTUBE} variant="btn--ghost">YouTube</Btn>
+            <Btn href={LINKEDIN} variant="btn--ghost">LinkedIn</Btn>
           </div>
           <div className="callout" style={{ marginTop: 26 }}>
-            <p style={{ color: 'var(--text-soft)', margin: 0, fontSize: '.92rem' }}>This page is a free educational resource. It shares one occupational therapist's clinical approach and general information. It is not individual medical, psychological or therapeutic advice, and it is not a substitute for assessment by a qualified professional who knows the specific person. Game titles carry their own age ratings and content, so parental discretion is advised.</p>
+            <p style={{ color: 'var(--text-soft)', margin: 0, fontSize: '0.9375rem' }}>This page is a free educational resource. It shares one occupational therapist's clinical approach and general information. It is not individual medical, psychological or therapeutic advice, and it is not a substitute for assessment by a qualified professional who knows the specific person. Game titles carry their own age ratings and content, so parental discretion is advised.</p>
           </div>
         </div>
       </section>

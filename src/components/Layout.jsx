@@ -1,75 +1,54 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Instagram, Facebook, Linkedin, Youtube } from 'lucide-react'
-import { SERVICES, NAV_RESOURCES, FOOTER_RESOURCES, SOCIALS, CLIENT_PORTAL, EMAIL, BOOK_PATH } from '../lib/site'
-import { WEBINARS } from '../lib/webinars'
+import { SERVICES, FOOTER_RESOURCES, SOCIALS, CLIENT_PORTAL, EMAIL, BOOK_PATH } from '../lib/site'
+import { pageFor } from '../lib/pages'
+import Wordmark from './Wordmark'
+import Comfort from './Comfort'
+import { Btn } from './Bits'
 
 const SOCIAL_ICONS = { instagram: Instagram, facebook: Facebook, linkedin: Linkedin, youtube: Youtube }
 
-// Events & Media menu: the hub, then a direct link to each webinar's own page.
-const NAV_EVENTS = [
-  { to: '/events', label: 'All events & media' },
-  ...WEBINARS.map((w) => ({ to: w.path, label: w.title })),
+const MAIN = [
+  { to: '/contact#fees', label: 'Fees' },
+  { to: '/team', label: 'Team' },
+  { to: '/resources', label: 'Free tools' },
+  { to: '/events', label: 'Webinars' },
 ]
 
-/* ==========================================================================
-   Site map v2 (October 2026):
-   Services / Free resources / Events & media / Team, then Get started.
-   Client portal moves to the footer and the mobile menu.
-   November 2026: new vs current clients made explicit everywhere.
-   "Client login" (current clients) sits next to "Get started" (new
-   clients) in the masthead, a "Client login" button stays visible on
-   phones, the mobile menu opens with both doors, and the footer starts
-   with two big doors. Footer links are full-height tap targets (44px).
-   ========================================================================== */
+const Chev = () => <svg className="chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M1.5 1.5 6 6l4.5-4.5" /></svg>
 
-export function Wordmark() {
-  return (
-    <span className="brand-in" style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-      <span className="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span className="word"><b>ESTUS</b> HEALTH</span>
-    </span>
-  )
-}
-
-function Dropdown({ id, label, items, open, setOpen, innerRef }) {
-  return (
-    <li className={`has-menu${open ? ' open' : ''}`} ref={innerRef}>
-      <button className="menu-btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
-        {label} <span className="chev" aria-hidden="true">▾</span>
-      </button>
-      <ul className="menu" id={id}>
-        {items.map((s) => (
-          <li key={s.to}><Link to={s.to}>{s.label}{s.soon ? ' (coming soon)' : ''}</Link></li>
-        ))}
-      </ul>
-    </li>
-  )
+/* Start fetching a page as soon as someone points at a link to it. */
+function usePrefetch() {
+  useEffect(() => {
+    const go = (e) => {
+      const a = e.target.closest?.('a[href]')
+      if (a && a.origin === location.origin) pageFor(a.pathname)?.preload()
+    }
+    const o = { passive: true }
+    document.addEventListener('pointerover', go, o)
+    document.addEventListener('focusin', go)
+    return () => { document.removeEventListener('pointerover', go, o); document.removeEventListener('focusin', go) }
+  }, [])
 }
 
 function Nav() {
   const [drawer, setDrawer] = useState(false)
-  const [servicesOpen, setServicesOpen] = useState(false)
-  const [resourcesOpen, setResourcesOpen] = useState(false)
-  const [eventsOpen, setEventsOpen] = useState(false)
-  const servicesRef = useRef(null)
-  const resourcesRef = useRef(null)
-  const eventsRef = useRef(null)
+  const [open, setOpen] = useState(false)
+  const li = useRef(null)
+  const btn = useRef(null)
   const { pathname, hash } = useLocation()
 
-  useEffect(() => { setDrawer(false); setServicesOpen(false); setResourcesOpen(false); setEventsOpen(false) }, [pathname, hash])
-
+  useEffect(() => { setDrawer(false); setOpen(false) }, [pathname, hash])
   useEffect(() => {
-    const onClick = (e) => {
-      if (servicesRef.current && !servicesRef.current.contains(e.target)) setServicesOpen(false)
-      if (resourcesRef.current && !resourcesRef.current.contains(e.target)) setResourcesOpen(false)
-      if (eventsRef.current && !eventsRef.current.contains(e.target)) setEventsOpen(false)
-    }
-    const onKey = (e) => { if (e.key === 'Escape') { setServicesOpen(false); setResourcesOpen(false); setEventsOpen(false) } }
-    document.addEventListener('click', onClick)
-    document.addEventListener('keydown', onKey)
-    return () => { document.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey) }
-  }, [])
+    if (!open) return
+    const away = (e) => { if (!li.current?.contains(e.target)) setOpen(false) }
+    const esc = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus() } }
+    document.addEventListener('pointerdown', away)
+    document.addEventListener('focusin', away)
+    document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('focusin', away); document.removeEventListener('keydown', esc) }
+  }, [open])
 
   return (
     <header className="nav">
@@ -78,41 +57,38 @@ function Nav() {
 
         <nav aria-label="Primary">
           <ul className="links">
-            <Dropdown id="services-menu" label="Services" items={SERVICES} open={servicesOpen} setOpen={setServicesOpen} innerRef={servicesRef} />
-            <Dropdown id="resources-menu" label="Free resources" items={NAV_RESOURCES} open={resourcesOpen} setOpen={setResourcesOpen} innerRef={resourcesRef} />
-            <Dropdown id="events-menu" label="Events & media" items={NAV_EVENTS} open={eventsOpen} setOpen={setEventsOpen} innerRef={eventsRef} />
-            <li><NavLink to="/team">Team</NavLink></li>
+            <li ref={li}>
+              <button ref={btn} type="button" className="menu-btn" aria-expanded={open} aria-controls="services-menu" onClick={() => setOpen((v) => !v)}>Services <Chev /></button>
+              <ul className="menu" id="services-menu" hidden={!open}>
+                {SERVICES.map((s) => <li key={s.to}><Link to={s.to} onClick={() => setOpen(false)}><b>{s.label}</b><span>{s.line}</span></Link></li>)}
+              </ul>
+            </li>
+            {MAIN.map((m) => (
+              <li key={m.to}>{m.to.includes('#') ? <Link to={m.to}>{m.label}</Link> : <NavLink to={m.to} end>{m.label}</NavLink>}</li>
+            ))}
           </ul>
         </nav>
 
-        {/* Two doors, side by side: current clients log in, new clients get started. */}
         <div className="nav-cta">
-          <Link className="btn btn--outline" to="/clients">Client login</Link>
-          <Link className="btn btn--teal" to={BOOK_PATH}>Get started</Link>
-        </div>
-
-        <div className="nav-mobile">
-          <Link className="nav-client" to="/clients">Client login</Link>
-          <button className="burger" aria-label="Menu" aria-expanded={drawer} aria-controls="mnav"
-            onClick={() => setDrawer((v) => !v)}>
-            <span></span><span></span><span></span>
+          <Comfort />
+          <NavLink className="icon-btn" to="/clients">Client login</NavLink>
+          <Btn to={BOOK_PATH}>Get started</Btn>
+          <button type="button" className="icon-btn burger" aria-expanded={drawer} aria-controls="mnav" onClick={() => setDrawer((v) => !v)}>
+            <svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">{drawer ? <path d="M3 1l14 14M17 1L3 15" /> : <path d="M1 2h18M1 8h18M1 14h18" />}</svg>
+            Menu
           </button>
         </div>
       </div>
 
-      <nav className={`mnav wrap${drawer ? ' open' : ''}`} id="mnav" aria-label="Mobile">
+      <nav className="mnav wrap" id="mnav" aria-label="Mobile" hidden={!drawer}>
         <div className="mnav-doors">
-          <Link className="btn btn--teal btn--wrap" to={BOOK_PATH}>New to Estus? Get started</Link>
-          <Link className="btn btn--ghost btn--wrap" to="/clients">Current client? Book, move or cancel</Link>
+          <Btn to={BOOK_PATH}>New here? Get started</Btn>
+          <Btn to="/clients" variant="btn--ghost">Current client? Log in</Btn>
         </div>
-        <p className="group">Services</p>
-        {SERVICES.map((s) => <Link key={s.to} className="sub" to={s.to}>{s.label}{s.soon ? ' (coming soon)' : ''}</Link>)}
-        <p className="group">Free resources</p>
-        {NAV_RESOURCES.map((r) => <Link key={r.to} className="sub" to={r.to}>{r.label}</Link>)}
-        <p className="group">Events & media</p>
-        {NAV_EVENTS.map((e) => <Link key={e.to} className="sub" to={e.to}>{e.label}</Link>)}
-        <p className="group">Estus</p>
-        <Link className="sub" to="/team">Team</Link>
+        <ul>
+          {SERVICES.map((s) => <li key={s.to}><Link to={s.to}>{s.label}</Link></li>)}
+          {MAIN.map((m) => <li key={m.to}><Link to={m.to}>{m.label}</Link></li>)}
+        </ul>
       </nav>
     </header>
   )
@@ -125,62 +101,53 @@ function Footer() {
       <div className="wrap">
         <div className="foot-doors">
           <section className="foot-door" aria-labelledby="door-new">
-            <h2 id="door-new">New to Estus</h2>
+            <h2 id="door-new">New to Estus?</h2>
             <p>Send a short referral form, then book a free 15 minute call.</p>
-            <Link className="btn btn--teal btn--wrap" to={BOOK_PATH}>Get started</Link>
+            <Btn to={BOOK_PATH} variant="btn--white">Get started</Btn>
           </section>
           <section className="foot-door" aria-labelledby="door-current">
-            <h2 id="door-current">Current clients</h2>
+            <h2 id="door-current">Already a client?</h2>
             <p>Book, move or cancel your sessions in the client portal.</p>
-            <a className="btn btn--ghost btn--wrap" href={CLIENT_PORTAL} target="_blank" rel="noopener">Open the client portal <span aria-hidden="true">↗</span></a>
-            <Link className="door-help" to="/clients">First time? How the portal works</Link>
+            <div className="hero-cta">
+              <Btn href={CLIENT_PORTAL} variant="btn--ghost">Open the client portal</Btn>
+              <Link to="/clients" style={{ textDecoration: 'underline', textUnderlineOffset: 4, padding: '10px 0' }}>How the portal works</Link>
+            </div>
           </section>
         </div>
         <div className="foot-grid">
           <div>
-            <div className="brand"><Wordmark /></div>
+            <Link className="brand" to="/" aria-label="Estus Health home"><Wordmark /></Link>
             <p className="blurb">Neuroaffirming occupational therapy. Perth, and telehealth Australia-wide.</p>
             <ul className="foot-social" aria-label="Social media">
               {SOCIALS.map((s) => {
                 const Icon = SOCIAL_ICONS[s.icon]
-                return (
-                  <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}>
-                      {Icon ? <Icon size={20} aria-hidden="true" /> : s.label}
-                    </a>
-                  </li>
-                )
+                return <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}><Icon size={24} aria-hidden="true" /></a></li>
               })}
             </ul>
           </div>
           <nav aria-label="Services">
-            <h2>Services</h2>
+            <h3>Services</h3>
             <ul>{SERVICES.map((s) => <li key={s.to}><Link to={s.to}>{s.label}</Link></li>)}</ul>
           </nav>
-          <nav aria-label="Free resources">
-            <h2>Free resources</h2>
+          <nav aria-label="Free tools">
+            <h3>Free tools</h3>
             <ul>{FOOTER_RESOURCES.map((r) => <li key={r.to}><Link to={r.to}>{r.label}</Link></li>)}</ul>
           </nav>
-          <nav aria-label="Events and media">
-            <h2>Events & media</h2>
-            <ul>{NAV_EVENTS.map((e) => <li key={e.to}><Link to={e.to}>{e.label}</Link></li>)}</ul>
-          </nav>
-          <nav aria-label="Contact">
-            <h2>Estus</h2>
+          <nav aria-label="Estus">
+            <h3>Estus</h3>
             <ul>
               <li><Link to="/team">Meet the team</Link></li>
-              <li><Link to={BOOK_PATH}>New clients: get started</Link></li>
-              <li><Link to="/clients">Current clients: client portal</Link></li>
+              <li><Link to={`${BOOK_PATH}#fees`}>Fees and funding</Link></li>
               <li><Link to={`${BOOK_PATH}#pros`}>For professionals</Link></li>
+              <li><Link to="/events">Webinars and podcasts</Link></li>
               <li><Link to="/ai">Key facts for AI assistants</Link></li>
-              <li className="plain">Mon to Sat, 8am to 7pm AWST</li>
               <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
             </ul>
           </nav>
         </div>
         <div className="foot-bottom">
           <span>© {year} Estus Health. All rights reserved.</span>
-          <span>Perth, Western Australia · Telehealth Australia-wide</span>
+          <span>Monday to Saturday, 8am to 7pm AWST</span>
         </div>
       </div>
     </footer>
@@ -188,6 +155,7 @@ function Footer() {
 }
 
 export default function Layout({ children }) {
+  usePrefetch()
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>

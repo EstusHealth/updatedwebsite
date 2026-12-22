@@ -33,7 +33,7 @@ const archetypes = {
     emoji: "🌊",
     tagline: "Ride the wave. Adapt in the moment.",
     color: "var(--mauve)",
-    lightColor: "rgba(255,46,154,.14)",
+    lightColor: "var(--tint-plum)",
     description: [
       "You've learned that rigidity breaks you faster than any flare does. Your approach to managing EDS or HSD is fluid: you read your body in the moment and adjust on the fly. Good energy day? You'll ride it. Crash day? You'll lower the bar and get through. You don't fight the waves. You surf them.",
       "This flexibility is genuinely adaptive, especially for neurodivergent people whose energy and capacity fluctuate unpredictably. You're less likely to trigger the boom-bust cycle that catches rigid planners, because you don't have a fixed expectation to crash against.",
@@ -81,7 +81,7 @@ const archetypes = {
     emoji: "⚗️",
     tagline: "Transform the raw material. Find meaning in it.",
     color: "var(--mauve)",
-    lightColor: "rgba(255,46,154,.14)",
+    lightColor: "var(--tint-plum)",
     description: [
       "You don't just manage your condition. You've woven it into your identity, your work, your relationships, and your understanding of yourself. You might advocate for others with EDS or HSD, create content about your experience, mentor newly diagnosed people, or simply hold a philosophical stance that this is part of who you are, not something separate to be conquered.",
       "This meaning-making approach has genuine psychological benefits. Research consistently shows that people who integrate chronic conditions into their sense of self (rather than fighting against them) report better quality of life and lower distress. Your approach is sophisticated and mature.",
@@ -249,7 +249,7 @@ function getResult(scores) {
 const t = {
   primary: "var(--teal)",
   dark: "var(--text)",
-  cream: "#fff",
+  cream: "var(--btn-text)",
   creamDark: "var(--surface-2)",
   accent: "var(--mauve)",
   bg: "var(--surface-2)",
@@ -338,10 +338,8 @@ export default function EDSQuiz() {
         >
           <p
             style={{
-              fontSize: "0.8rem",
+              fontSize: "0.9375rem",
               fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: "0.15em",
               color: t.primary,
               marginBottom: "1.5rem",
             }}
@@ -411,7 +409,7 @@ export default function EDSQuiz() {
                 }}
               >
                 <div style={{ fontWeight: 700, fontSize: "1rem" }}>{item.label}</div>
-                <div style={{ fontSize: "0.8rem", color: t.muted }}>{item.sub}</div>
+                <div style={{ fontSize: "0.9375rem", color: t.muted }}>{item.sub}</div>
               </div>
             ))}
           </div>
@@ -434,7 +432,7 @@ export default function EDSQuiz() {
               fontFamily: 'var(--f-body)',
             }}
           >
-            Start the Quiz →
+            Start the Quiz
           </button>
         </div>
       )}
@@ -462,16 +460,14 @@ export default function EDSQuiz() {
             >
               <span
                 style={{
-                  fontSize: "0.8rem",
+                  fontSize: "0.9375rem",
                   fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.1em",
                   color: t.primary,
                 }}
               >
                 {currentSectionTitle}
               </span>
-              <span style={{ fontSize: "0.8rem", color: t.muted }}>
+              <span style={{ fontSize: "0.9375rem", color: t.muted }}>
                 Section {currentSection} of {sectionCount}
               </span>
             </div>
@@ -535,7 +531,7 @@ export default function EDSQuiz() {
                         margin: "0.4rem 0",
                         border: `2px solid ${selected ? t.primary : t.creamDark}`,
                         borderRadius: "8px",
-                        backgroundColor: selected ? 'rgba(28,232,240,.10)' : t.bg,
+                        backgroundColor: selected ? 'var(--tint-teal)' : t.bg,
                         cursor: "pointer",
                         transition: "all 0.2s ease",
                         fontFamily: 'var(--f-body)',
@@ -571,7 +567,7 @@ export default function EDSQuiz() {
                 fontFamily: 'var(--f-body)',
               }}
             >
-              {currentSection < sectionCount ? "Next Section →" : "See My Results →"}
+              {currentSection < sectionCount ? "Next Section" : "See My Results"}
             </button>
           </div>
         </div>
@@ -596,10 +592,8 @@ export default function EDSQuiz() {
             </div>
             <p
               style={{
-                fontSize: "0.75rem",
+                fontSize: "0.9375rem",
                 fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.15em",
                 opacity: 0.8,
                 marginBottom: "0.5rem",
               }}
@@ -687,7 +681,7 @@ export default function EDSQuiz() {
                     backgroundColor: result.primary.lightColor,
                     color: result.primary.color,
                     fontWeight: 700,
-                    fontSize: "0.8rem",
+                    fontSize: "0.9375rem",
                     flexShrink: 0,
                     marginTop: "2px",
                   }}
@@ -711,7 +705,7 @@ export default function EDSQuiz() {
                 marginBottom: "2.5rem",
               }}
             >
-              <p style={{ fontSize: "0.8rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: result.secondary.color, marginBottom: "0.5rem" }}>
+              <p style={{ fontSize: "0.9375rem", fontWeight: 700, color: result.secondary.color, marginBottom: "0.5rem" }}>
                 You also show traits of...
               </p>
               <h3
@@ -775,10 +769,8 @@ export default function EDSQuiz() {
           >
             <p
               style={{
-                fontSize: "0.75rem",
+                fontSize: "0.9375rem",
                 fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.15em",
                 opacity: 0.7,
                 marginBottom: "0.5rem",
               }}
@@ -838,16 +830,16 @@ export default function EDSQuiz() {
                   color: t.primary,
                   border: "none",
                   fontWeight: 700,
-                  fontSize: "0.9rem",
+                  fontSize: "0.9375rem",
                   cursor: "pointer",
                   fontFamily: 'var(--f-body)',
                   whiteSpace: "nowrap",
                 }}
               >
-                Send It →
+                Send It
               </button>
             </div>
-            <p style={{ fontSize: "0.75rem", opacity: 0.5, marginTop: "0.75rem" }}>
+            <p style={{ fontSize: "0.9375rem", opacity: 0.5, marginTop: "0.75rem" }}>
               We respect your inbox. Unsubscribe anytime.
             </p>
           </div>
@@ -880,7 +872,7 @@ export default function EDSQuiz() {
                 fontFamily: 'var(--f-body)',
               }}
             >
-              Talk to Estus Health →
+              Talk to Estus Health
             </a>
           </div>
 
@@ -892,7 +884,7 @@ export default function EDSQuiz() {
                 background: "none",
                 border: "none",
                 color: t.muted,
-                fontSize: "0.9rem",
+                fontSize: "0.9375rem",
                 cursor: "pointer",
                 textDecoration: "underline",
                 fontFamily: 'var(--f-body)',

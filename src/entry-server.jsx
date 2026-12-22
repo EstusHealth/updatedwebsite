@@ -10,7 +10,7 @@
 
   renderToPipeableStream + onAllReady waits for every React.lazy chunk (the
   quizzes and webinar pages) to resolve, so the output is the finished page,
-  never the Suspense "Loading..." fallback.
+  never the Suspense fallback.
 */
 import { Writable } from 'node:stream'
 import { renderToPipeableStream } from 'react-dom/server'

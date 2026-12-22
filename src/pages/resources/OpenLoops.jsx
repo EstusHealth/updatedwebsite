@@ -189,7 +189,7 @@ export default function OpenLoops() {
       <PageHero eyebrow="Journaling Tool" title="Open Loops"
         sub="Your brain is holding too many windows open. Let's get them onto one screen." decor={false} />
 
-      <section style={{ paddingTop: 0 }}>
+      <section>
         <div className="wrap wrap--narrow">
           <div className="callout">
             <p style={{ color: 'var(--text-soft)', marginTop: 0 }}>An open loop is anything unfinished your brain keeps quietly running in the background. A text you have not sent. A form you have not filled. A feeling you have not named. Hold enough of them and everything feels loud.</p>
@@ -213,7 +213,7 @@ export default function OpenLoops() {
           <div style={{ marginTop: 20, display: 'grid', gap: 18 }}>
             {CATS.map((cat) => (
               <div key={cat.id}>
-                <h3 style={{ fontFamily: 'var(--f-display)', fontSize: '.75rem', textTransform: 'uppercase', color: cat.c, letterSpacing: '.5px', display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+                <h3 style={{ fontFamily: 'var(--f-display)', fontSize: '0.9375rem', color: cat.c, display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
                   <span style={{ width: 12, height: 12, background: cat.c, borderRadius: 3, display: 'inline-block' }} aria-hidden="true" />{cat.label}
                 </h3>
                 <div style={{ display: 'grid', gap: 6 }}>
@@ -262,7 +262,7 @@ export default function OpenLoops() {
                 <article key={l.id} className="card card--static" style={{ borderLeft: `6px solid ${c.c}` }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'flex-start' }}>
                     <div>
-                      <div style={{ fontFamily: 'var(--f-display)', fontSize: '.62rem', textTransform: 'uppercase', color: c.c, letterSpacing: '.5px' }}>{c.label}</div>
+                      <div style={{ fontFamily: 'var(--f-display)', fontSize: '0.9375rem', color: c.c }}>{c.label}</div>
                       <div style={{ marginTop: 4, color: 'var(--text)', textDecoration: l.state === 'close' ? 'line-through' : 'none', opacity: l.state === 'close' ? 0.6 : 1 }}>{l.text}</div>
                     </div>
                     <button onClick={() => removeLoop(l.id)} aria-label="Remove" className="badge badge--ghost" style={{ cursor: 'pointer', border: '2px solid var(--line)' }}>✕</button>
@@ -291,7 +291,7 @@ export default function OpenLoops() {
               )
             })}
           </div>
-          <div style={{ display: 'flex', gap: 14, marginTop: 18, color: 'var(--text-soft)', fontSize: '.9rem' }}>
+          <div style={{ display: 'flex', gap: 14, marginTop: 18, color: 'var(--text-soft)', fontSize: '0.9375rem' }}>
             <span>{loops.length} {loops.length === 1 ? 'loop' : 'loops'} in your entry</span>
             <span>·</span>
             <span>{closed} closed</span>
@@ -312,7 +312,7 @@ export default function OpenLoops() {
           <p style={{ color: 'var(--text-soft)', fontStyle: 'italic', marginTop: 12 }}>No streaks here. No guilt. Do this once a month or once a year and it still works. The point is the unload, not the habit.</p>
           <div className="callout" style={{ marginTop: 24 }}>
             <p style={{ fontStyle: 'italic', color: 'var(--text)', marginTop: 0 }}>If your brain works like this, you are not disorganised. You are running a lot of windows with no native close button. That is what we help with.</p>
-            <p style={{ margin: 0 }}><Btn to="/contact" variant="btn--ghost">Work with us ▸</Btn></p>
+            <p style={{ margin: 0 }}><Btn to="/contact" variant="btn--ghost">Work with us</Btn></p>
           </div>
         </div>
       </section>

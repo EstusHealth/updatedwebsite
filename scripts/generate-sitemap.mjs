@@ -19,31 +19,10 @@ import { ORIGIN } from '../src/lib/origin.js'
 
 const problems = []
 
-/* Routes React actually serves. Excludes the legacy <Navigate> redirects (now
-   handled as real 308s in vercel.json), the /learn/:slug param route, and the
-   catch-all. */
+/* Routes React actually serves, read from the page list. */
 async function appRoutes() {
-  const src = await readFile(join(ROOT, 'src/App.jsx'), 'utf8')
-  const found = new Set()
-  for (const m of src.matchAll(/<Route\s+path="([^"]+)"([^>]*)>/g)) {
-    const [, path, rest] = m
-    if (path === '*' || path.includes(':')) continue
-    if (rest.includes('<Navigate') || rest.includes('Redirect')) continue
-    found.add(path)
-  }
-  return found
-}
-
-/* <Navigate> lives on its own line as `element={<Navigate ... />}`, which the
-   regex above catches via `rest`. LearnRedirect is a named component, so match
-   the element attribute text instead of assuming a shape. */
-async function redirectRoutes() {
-  const src = await readFile(join(ROOT, 'src/App.jsx'), 'utf8')
-  const found = new Set()
-  for (const m of src.matchAll(/<Route\s+path="([^"]+)"\s+element=\{<(Navigate|LearnRedirect)/g)) {
-    found.add(m[1])
-  }
-  return found
+  const src = await readFile(join(ROOT, 'src/lib/pages.js'), 'utf8')
+  return new Set([...src.matchAll(/^\s*'(\/[^']*)':\s*page\(/gm)].map((m) => m[1]))
 }
 
 function diff(label, expected, actual) {
@@ -59,17 +38,14 @@ async function main() {
 
   // 1. Every React route is in the manifest, and vice versa.
   const declared = await appRoutes()
-  const redirects = await redirectRoutes()
-  for (const p of redirects) declared.delete(p)
-  diff('src/App.jsx vs routes.js', declared, spaRoutes)
+  diff('src/lib/pages.js vs routes.js', declared, spaRoutes)
 
-  // 2. Legacy redirects have a server-side 308, not just a client <Navigate>.
+  // 2. No redirect hides a live page.
   const vercel = JSON.parse(await readFile(join(ROOT, 'vercel.json'), 'utf8'))
-  const redirected = new Set((vercel.redirects ?? []).map((r) => r.source))
-  for (const p of redirects) {
-    if (!redirected.has(p)) {
-      problems.push(`vercel.json: no redirect for legacy route ${p} (crawlers would get 200 + empty shell)`)
-    }
+  for (const r of vercel.redirects ?? []) {
+    if (!r.has && declared.has(r.source)) problems.push(`vercel.json: ${r.source} is a live page and a redirect`)
+    const to = r.destination.split('#')[0]
+    if (!r.has && !to.includes(':') && !declared.has(to)) problems.push(`vercel.json: ${r.source} redirects to ${to}, which does not exist`)
   }
 
   // 3. llms.txt links every page. It carries hand-written per-link blurbs, so

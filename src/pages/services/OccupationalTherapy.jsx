@@ -1,5 +1,6 @@
 import SEO, { breadcrumb, service } from '../../components/SEO'
-import { PageHero, CTABand, Btn, ReferralButton } from '../../components/Bits'
+import { PageHero, CTABand, Btn, BookButton, SecIntro, Ticks } from '../../components/Bits'
+import { RATE } from '../../lib/facts'
 
 const WHO = [
   'Autistic adults and teens seeking neuroaffirming support',
@@ -10,12 +11,12 @@ const WHO = [
 ]
 
 const WORK = [
-  ['Daily Living Skills', 'Morning routines, meal preparation, household management, and personal care. Building systems that work for your brain.'],
-  ['Executive Function', 'Task initiation, planning, prioritising, time management, and bridging the gap between knowing and doing.'],
-  ['Sensory Regulation', 'Understanding your sensory profile, identifying triggers, and building environments and routines that support regulation.'],
-  ['Work & Study Support', 'Accommodations, workspace setup, managing workload, and strategies for sustainable productivity.'],
-  ['Emotional Regulation', 'Understanding emotional responses, building coping strategies, and creating conditions that support stability.'],
-  ['Life Transitions', 'Moving out, starting work, navigating diagnosis, or any major change. Support through transitions.'],
+  ['Daily living', 'Morning routines, meals, running a house and personal care. Building systems that work for your brain.'],
+  ['Executive function', 'Starting, planning, prioritising and managing time. Closing the gap between knowing and doing.'],
+  ['Sensory regulation', 'Learning your sensory profile, spotting triggers, and building spaces and routines that support you.'],
+  ['Work and study', 'Accommodations, workspace set-up, managing workload, and getting things done without burning out.'],
+  ['Emotional regulation', 'Understanding emotional responses, building coping strategies, and setting up the conditions for stability.'],
+  ['Life transitions', 'Moving out, starting work, a new diagnosis, or any major change.'],
 ]
 
 export default function OccupationalTherapy() {
@@ -31,64 +32,53 @@ export default function OccupationalTherapy() {
             description: 'Neuroaffirming occupational therapy for autistic adults and teens, PDA profiles, and ADHD. Executive function, sensory regulation, daily living skills, and work or study support.',
             path: '/services/occupational-therapy',
           }),
-          breadcrumb([
-            { name: 'Home', path: '/' },
-            { name: 'Occupational Therapy', path: '/services/occupational-therapy' },
-          ]),
+          breadcrumb([{ name: 'Home', path: '/' }, { name: 'Occupational Therapy', path: '/services/occupational-therapy' }]),
         ]}
       />
-      <PageHero eyebrow="Services" title="Occupational Therapy" sub2="Functional support that respects who you are"
-        sub="Occupational therapy is about helping people do the things they need and want to do in their daily lives. For neurodivergent people, that means therapy that works with your brain, not against it.">
-        <ReferralButton big />
+      <PageHero title="Ongoing OT that works with your brain"
+        sub="Occupational therapy helps you do the things you need and want to do each day. For neurodivergent people, that means working with your brain, not against it."
+        photo={{ src: '/clips/headphones.webp', alt: 'A woman at her desk wearing noise-cancelling headphones', w: 540, h: 720, style: { maxHeight: 520, objectPosition: '50% 20%' } }}>
+        <BookButton big />
+        <Btn to="/contact#fees" variant="btn--ghost" big>See fees</Btn>
       </PageHero>
 
-      <section style={{ paddingTop: 0 }}>
-        <div className="wrap wrap--narrow">
-          <div className="prose">
-            <h2>What is OT?</h2>
-            <p>Occupational therapy (OT) focuses on function: your ability to do the activities that matter to you, from self-care and household tasks to work, study, and leisure. "Occupation" in this context means anything that occupies your time and has meaning to you.</p>
-            <p>For autistic people and those with other neurodivergent profiles, OT can address challenges with sensory processing, executive function, daily routines, emotional regulation, and participation in life activities, all while respecting who you are.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="tint-section">
-        <div className="wrap wrap--narrow">
-          <span className="eyebrow eyebrow--mauve">Who this is for</span>
-          <ul style={{ listStyle: 'none', padding: 0, marginTop: 22, display: 'grid', gap: 12 }}>
-            {WHO.map((w) => (
-              <li key={w} className="card card--static" style={{ padding: '16px 20px', color: 'var(--text-soft)' }}>{w}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section>
+      <section aria-labelledby="work-title">
         <div className="wrap">
-          <span className="eyebrow">What we can work on together</span>
-          <div className="grid grid-3" style={{ marginTop: 32 }}>
-            {WORK.map(([h, p]) => (
-              <article className="card" key={h}><h3 style={{ color: 'var(--heading)', textTransform: 'uppercase', fontSize: '1.05rem', marginBottom: 8 }}>{h}</h3><p style={{ color: 'var(--text-soft)', margin: 0 }}>{p}</p></article>
-            ))}
+          <SecIntro title="What we can work on together" id="work-title" />
+          <div className="grid grid-3" style={{ gap: '44px 48px' }}>
+            {WORK.map(([h, p]) => <div key={h}><h3 style={{ fontSize: '1.5rem', marginBottom: 8 }}>{h}</h3><p style={{ color: 'var(--text-soft)', margin: 0 }}>{p}</p></div>)}
           </div>
         </div>
       </section>
 
-      <section className="tint-section">
-        <div className="wrap wrap--narrow">
-          <span className="eyebrow eyebrow--mauve">Funding & Fees</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Occupational Therapy: $193.99/hr</h2>
-          <div className="prose" style={{ marginTop: 14 }}>
-            <p>This rate applies to NDIS participants (Capacity Building: Improved Daily Living), self-managed, and private pay clients.</p>
-            <p>Sessions are typically 1 hour. We offer both in-person sessions (Perth metro) and telehealth Australia-wide.</p>
+      <section className="tint-teal" aria-labelledby="who-title">
+        <div className="wrap hero-split">
+          <div>
+            <h2 className="sec-head" id="who-title">Who this is for</h2>
+            <div style={{ marginTop: 28 }}><Ticks items={WHO} /></div>
+          </div>
+          <div>
+            <h2 className="sec-head">So what is OT?</h2>
+            <p style={{ margin: '28px 0 0' }}>OT is about function: your ability to do the activities that matter to you, from self-care and housework to work, study and fun. An "occupation" is anything that fills your time and means something to you.</p>
+            <p style={{ margin: '18px 0 0' }}>For autistic people and others with neurodivergent profiles, OT can help with sensory processing, executive function, daily routines, emotional regulation and taking part in life, all while respecting who you are.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="fee-title" style={{ paddingBottom: 0 }}>
+        <div className="wrap hero-split" style={{ alignItems: 'center' }}>
+          <h2 className="sec-head" id="fee-title">{RATE} an hour. Same rate for everyone.</h2>
+          <div>
+            <p style={{ margin: 0 }}>NDIS participants (Capacity Building: Improved Daily Living), self-managed, plan-managed and private clients all pay the same. Sessions are usually 1 hour, by telehealth, Australia-wide.</p>
+            <Btn to="/contact#fees" variant="btn--ghost" style={{ marginTop: 22 }}>Work out your cost</Btn>
           </div>
         </div>
       </section>
 
       <CTABand
         title="Ready to get started?"
-        body="We'd love to hear from you. Whether you're self-referring or coming through a support coordinator, the first step is the same."
-        buttons={<><ReferralButton big /><Btn to="/contact" variant="btn--alt" big>For Support Coordinators</Btn></>}
+        body="Whether you're referring yourself or coming through a support coordinator, the first step is the same."
+        buttons={<><BookButton big /><Btn to="/contact#pros" variant="btn--ghost" big>I'm referring a client</Btn></>}
       />
     </>
   )

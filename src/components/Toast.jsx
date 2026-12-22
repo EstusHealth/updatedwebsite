@@ -44,7 +44,7 @@ export function ToastProvider({ children }) {
             padding: '0.75rem 1.25rem',
             boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)',
             fontFamily: 'var(--f-body)',
-            fontSize: '0.875rem',
+            fontSize: '0.9375rem',
             opacity: visible ? 1 : 0,
             transition: 'opacity 150ms ease, transform 150ms ease',
             pointerEvents: 'none',

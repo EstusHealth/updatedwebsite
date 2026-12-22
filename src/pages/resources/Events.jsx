@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import SEO, { breadcrumb } from '../../components/SEO'
-import { PageHero, CTABand, Btn, PlayIcon } from '../../components/Bits'
-import { PODCASTS } from '../../lib/site'
-import { WEBINARS, ytThumb } from '../../lib/webinars'
+import { PageHero, CTABand, Btn, SecIntro } from '../../components/Bits'
+import { Thumb } from '../../components/LatestWebinars'
+import { PODCASTS, INSTAGRAM } from '../../lib/site'
+import { WEBINARS } from '../../lib/webinars'
 
 const EVENTBRITE = 'https://www.eventbrite.com.au/o/estus-health'
-const INSTAGRAM = 'https://www.instagram.com/estus_health/'
 
 export default function Events() {
   return (
@@ -19,104 +19,61 @@ export default function Events() {
           { name: 'Events & Webinars', path: '/events' },
         ])}
       />
-      <PageHero eyebrow="Events & Media" title="Come along," accent="or catch up."
-        sub="Live events, a permanent archive of recordings, our podcasts, and the weekly Journal Club. Everything in one place, so nothing disappears after the live date." />
+      <PageHero title="Come along, or catch up."
+        sub="Live events, full recordings, two podcasts and a weekly Journal Club. Nothing disappears after the live date.">
+        <Btn href={EVENTBRITE} big>See what's coming up</Btn>
+      </PageHero>
 
-      {/* Archive */}
-      <section className="tint-section">
-        <div className="wrap wrap--narrow">
-          <span className="eyebrow eyebrow--mauve">Event archive</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Missed one? Watch it back.</h2>
-          <p className="lead" style={{ marginTop: 14 }}>Every past event gets its own page here, with the full recording, chapter markers and interactive resources. It stays a usable resource long after the live date. We run new events every couple of months, so check Eventbrite for what's coming up.</p>
-          <p style={{ marginTop: 18, marginBottom: 0 }}><Btn href={EVENTBRITE} variant="btn--ghost">See upcoming events on Eventbrite ↗</Btn></p>
-          <div style={{ display: 'grid', gap: 20, marginTop: 28 }}>
-            {WEBINARS.map((w) => {
-              const hasVideo = !!w.videoId
-              return (
-                <Link key={w.slug} to={w.path} className="card media-card media-card--wide" aria-label={`${hasVideo ? 'Watch' : 'Open'}: ${w.title}`}>
-                  <div className="media-thumb">
-                    {hasVideo ? (
-                      <>
-                        <img
-                          src={ytThumb(w.videoId)}
-                          alt={`${w.title} workshop`}
-                          loading="lazy"
-                          width="1280" height="720"
-                          onError={(e) => {
-                            if (!e.currentTarget.dataset.fallback) {
-                              e.currentTarget.dataset.fallback = '1'
-                              e.currentTarget.src = ytThumb(w.videoId, 'hqdefault')
-                            }
-                          }}
-                        />
-                        <span className="play-badge"><PlayIcon /></span>
-                      </>
-                    ) : (
-                      <div style={{ textAlign: 'center', padding: '18px', color: 'var(--text-soft)' }}>
-                        <span className="badge badge--ghost">Recording coming soon</span>
-                        <p style={{ margin: '12px 0 0', fontSize: '.86rem', fontWeight: 600 }}>Interactive resource hub is live now</p>
-                      </div>
-                    )}
-                  </div>
-                  <div className="media-body">
-                    <span className="badge badge--mauve" style={{ alignSelf: 'flex-start' }}>{w.tag}</span>
-                    <h3 style={{ color: 'var(--heading)', textTransform: 'uppercase', fontSize: '1.2rem', margin: '2px 0 0', letterSpacing: '-.3px' }}>{w.title}</h3>
-                    <p style={{ color: 'var(--text)', fontWeight: 600, margin: 0 }}>{w.subtitle}</p>
-                    <div className="media-meta">
-                      <span>{w.presenter}</span><span aria-hidden="true">·</span>
-                      <span>{w.dateLabel}</span><span aria-hidden="true">·</span>
-                      <span>{w.duration}</span>
-                    </div>
-                    <p style={{ color: 'var(--text-soft)', margin: '4px 0 0', fontSize: '.94rem' }}>{w.blurb}</p>
-                    <span className="profile-link" aria-hidden="true" style={{ marginTop: 6 }}>{hasVideo ? 'Watch the workshop ▸' : 'Explore the resource hub ▸'}</span>
-                  </div>
-                </Link>
-              )
-            })}
+      <section aria-labelledby="archive-title">
+        <div className="wrap">
+          <SecIntro title="Watch it back" id="archive-title">Every past event keeps its own page, with the full recording, chapters and tools you can use.</SecIntro>
+          <div className="watch">
+            {WEBINARS.map((w) => (
+              <Link key={w.slug} to={w.path}>
+                <Thumb w={w} />
+                <h3>{w.title}</h3>
+                <p><b style={{ color: 'var(--text)' }}>{w.subtitle}</b></p>
+                <p style={{ margin: '6px 0 12px' }}>With {w.presenter}. {w.dateLabel}. {w.duration.replace('~', 'About ')}.</p>
+                <p>{w.blurb}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Podcasts */}
-      <section>
-        <div className="wrap wrap--narrow">
-          <span className="eyebrow">Podcasts</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Two shows, one team.</h2>
-          <div className="grid grid-2" style={{ marginTop: 24 }}>
-            <div className="card card--static">
-              <span className="badge">{PODCASTS.performanceLab.name}</span>
-              <p style={{ color: 'var(--text-soft)', margin: '14px 0 0' }}>Conversations at the intersection of allied health, gaming, AI, and behavioural science. Leadership, retention, burnout, chronic pain, tech in therapy. With clinicians who are actually doing the work.</p>
-              <p style={{ color: 'var(--text-soft)', margin: '10px 0 0', fontSize: '.9rem' }}>Hosted by Liam.</p>
-              <p style={{ marginTop: 18, marginBottom: 0 }}><Btn href={PODCASTS.performanceLab.url}>Listen on Spotify ↗</Btn></p>
+      <section className="tint-plum" aria-labelledby="pods-title">
+        <div className="wrap">
+          <SecIntro title="Two podcasts, one team" id="pods-title" />
+          <div className="grid grid-2" style={{ gap: '48px 64px' }}>
+            <div>
+              <h3 style={{ fontSize: '1.75rem' }}>{PODCASTS.performanceLab.name}</h3>
+              <p>Conversations at the intersection of allied health, gaming, AI and behavioural science. Leadership, retention, burnout, chronic pain, tech in therapy. With clinicians who are actually doing the work. Hosted by Liam.</p>
+              <Btn href={PODCASTS.performanceLab.url}>Listen on Spotify</Btn>
             </div>
-            <div className="card card--static">
-              <span className="badge">{PODCASTS.otAndYap.name}</span>
-              <p style={{ color: 'var(--text-soft)', margin: '14px 0 0' }}>Nik's own show: honest, curious conversations about occupational therapy, neurodivergence, and everything in between. Less lecture, more yap.</p>
-              <p style={{ color: 'var(--text-soft)', margin: '10px 0 0', fontSize: '.9rem' }}>Hosted by Nik.</p>
-              <p style={{ marginTop: 18, marginBottom: 0 }}><Btn href={PODCASTS.otAndYap.url}>Listen on Spotify ↗</Btn></p>
+            <div>
+              <h3 style={{ fontSize: '1.75rem' }}>{PODCASTS.otAndYap.name}</h3>
+              <p>Honest, curious conversations about occupational therapy, neurodivergence, and everything in between. Less lecture, more yap. Hosted by Nik.</p>
+              <Btn href={PODCASTS.otAndYap.url}>Listen on Spotify</Btn>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Instagram / Journal Club */}
-      <section className="tint-section">
-        <div className="wrap wrap--narrow">
-          <span className="eyebrow eyebrow--mauve">Instagram</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Journal Club, every week.</h2>
-          <p className="lead" style={{ marginTop: 14 }}>Our weekly Journal Club lives on Instagram. It runs on Open Loops, our free journaling tool. Read the week's prompt, then work through your own loops in the tool.</p>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 20 }}>
-            <Btn href={INSTAGRAM}>Follow on Instagram ↗</Btn>
-            <Btn to="/resources/open-loops" variant="btn--ghost">Open Loops ▸</Btn>
+      <section aria-labelledby="journal-title" style={{ paddingBottom: 0 }}>
+        <div className="wrap hero-split" style={{ alignItems: 'center' }}>
+          <h2 className="sec-head" id="journal-title">Journal Club, every week on Instagram</h2>
+          <div>
+            <p style={{ margin: 0 }}>It runs on Open Loops, our free journaling tool. Read the week's prompt, then work through your own loops.</p>
+            <div className="hero-cta">
+              <Btn href={INSTAGRAM}>Follow on Instagram</Btn>
+              <Btn to="/resources/open-loops" variant="btn--ghost">Try Open Loops</Btn>
+            </div>
           </div>
         </div>
       </section>
 
-      <CTABand
-        title="Want support, not just resources?"
-        body="Our events and media are free and open to everyone. When you're ready for one-on-one support, we're here."
-        buttons={<Btn to="/contact" big>Make a Referral ▸</Btn>}
-      />
+      <CTABand title="Want support, not just resources?" body="Our events are free and open to everyone. When you're ready for one-on-one support, we're here."
+        buttons={<Btn to="/contact" big>Get started</Btn>} />
     </>
   )
 }

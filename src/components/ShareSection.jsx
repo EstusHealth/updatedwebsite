@@ -12,9 +12,7 @@ const btnBase = {
   borderRadius: '0.5rem',
   padding: '0.6rem 1.25rem',
   fontFamily: 'var(--f-display)',
-  textTransform: 'uppercase',
-  fontSize: '0.8rem',
-  letterSpacing: '0.05em',
+  fontSize: '0.9375rem',
   color: 'var(--text)',
   cursor: 'pointer',
   transition: 'all 0.2s',
@@ -28,7 +26,7 @@ function ShareButton({ children, onClick }) {
       onMouseEnter={(e) => {
         e.currentTarget.style.borderColor = 'var(--teal)';
         e.currentTarget.style.color = 'var(--teal)';
-        e.currentTarget.style.background = 'rgba(28,232,240,.12)';
+        e.currentTarget.style.background = 'var(--tint-teal)';
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.borderColor = 'var(--line)';
@@ -108,19 +106,17 @@ export default function ShareSection({
       <h3
         style={{
           fontFamily: 'var(--f-display)',
-          textTransform: 'uppercase',
           fontSize: '1.25rem',
           color: 'var(--heading)',
           marginBottom: '0.5rem',
-          letterSpacing: '0.02em',
         }}
       >
-        SHARE YOUR RESULT
+        Share your result
       </h3>
       <p
         style={{
           fontFamily: 'var(--f-body)',
-          fontSize: '0.875rem',
+          fontSize: '0.9375rem',
           color: 'var(--text-soft)',
           marginBottom: '1.5rem',
         }}
@@ -139,13 +135,13 @@ export default function ShareSection({
       >
         <ShareButton onClick={handleCopyLink}>
           {linkCopied ? <CheckCircle size={16} /> : <LinkIcon size={16} />}
-          {linkCopied ? 'COPIED!' : 'COPY LINK'}
+          {linkCopied ? 'Copied' : 'Copy link'}
         </ShareButton>
         <ShareButton onClick={handleShareImage}>
-          <Download size={16} /> SHARE IMAGE
+          <Download size={16} /> Save image
         </ShareButton>
-        <ShareButton onClick={handleFacebook}>FACEBOOK</ShareButton>
-        <ShareButton onClick={handleLinkedIn}>LINKEDIN</ShareButton>
+        <ShareButton onClick={handleFacebook}>Facebook</ShareButton>
+        <ShareButton onClick={handleLinkedIn}>LinkedIn</ShareButton>
       </div>
 
       {/* Pre-written caption */}
@@ -153,11 +149,9 @@ export default function ShareSection({
         <p
           style={{
             fontFamily: 'var(--f-display)',
-            fontSize: '0.7rem',
+            fontSize: '0.9375rem',
             color: 'var(--text-soft)',
-            textTransform: 'uppercase',
             marginBottom: '0.5rem',
-            letterSpacing: '0.05em',
           }}
         >
           PRE-WRITTEN CAPTION
@@ -168,7 +162,7 @@ export default function ShareSection({
             borderRadius: '0.5rem',
             padding: '1rem',
             fontFamily: 'var(--f-body)',
-            fontSize: '0.875rem',
+            fontSize: '0.9375rem',
             color: 'var(--text)',
             lineHeight: 1.6,
             textAlign: 'left',

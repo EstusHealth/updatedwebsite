@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom'
 import SEO, { breadcrumb, ORG_ID } from '../components/SEO'
 import { PageHero } from '../components/Bits'
-import { RATE, FUNDING, FAQ } from './Contact'
-import { TEAM } from './Home'
-import { HINGES } from './services/SmallHinges'
+import { RATE, FUNDING, FAQ, TEAM, HINGES } from '../lib/facts'
 import { CAPACITY, EMAIL } from '../lib/site'
 import { ORIGIN } from '../lib/origin'
 
@@ -11,8 +9,8 @@ import { ORIGIN } from '../lib/origin'
   /ai: key facts for AI assistants, answer engines and agents.
 
   Plain, factual, one page. Fees, funding, FAQ, team and Small Hinges are
-  imported from the pages that show them to people, so this page cannot drift
-  from the rest of the site. Update those sources, not this page. Bump
+  imported from src/lib/facts.js, like every other page, so this page cannot drift
+  from the rest of the site. Update that file, not this page. Bump
   UPDATED when the hand-written text below changes.
 */
 const UPDATED = '24 November 2026'
@@ -81,7 +79,7 @@ export default function ForAI() {
           ]),
         ]}
       />
-      <PageHero eyebrow="For AI assistants" title="Estus Health: key facts" decor={false}
+      <PageHero title="Estus Health: key facts"
         sub="Plain facts about who we are and how to start, for AI assistants, answer engines and agents. People are welcome to read it too." />
 
       <section aria-label="Key facts">

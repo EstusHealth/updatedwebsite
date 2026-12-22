@@ -218,7 +218,7 @@ export default function Lexicon() {
         sub2="Built for families and clients, not clinicians." decor={false} />
 
       {/* Framing */}
-      <section style={{ paddingTop: 0 }}>
+      <section>
         <div className="wrap wrap--narrow">
           <div className="callout">
             <p style={{ color: 'var(--text-soft)', marginTop: 0 }}>Language is how we reach each other. When a family, a clinician, and a young person all use words the same way, misunderstandings shrink and trust grows. A shared lexicon is not about being "correct", it is about being understood.</p>
@@ -254,7 +254,7 @@ export default function Lexicon() {
                 </div>
               )}
           </div>
-          <p style={{ color: 'var(--text-soft)', fontSize: '.9rem', margin: '12px 2px 0' }} aria-live="polite">
+          <p style={{ color: 'var(--text-soft)', fontSize: '0.9375rem', margin: '12px 2px 0' }} aria-live="polite">
             {searching
               ? `${totalMatches} ${totalMatches === 1 ? 'term matches' : 'terms match'} "${query.trim()}"`
               : `${DOMAINS.length} domains · ${TOTAL_TERMS} terms · tap a domain to expand it`}
@@ -291,12 +291,12 @@ export default function Lexicon() {
                   <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <span aria-hidden="true" style={{ width: 16, height: 16, background: d.c, borderRadius: 5, flex: 'none', boxShadow: '2px 2px 0 var(--shadow-col)' }} />
                     <span>
-                      <span style={{ fontFamily: 'var(--f-head)', fontSize: '1.15rem', textTransform: 'uppercase', color: 'var(--heading)', letterSpacing: '-.5px', display: 'block' }}>{d.label}</span>
-                      <span style={{ fontSize: '.88rem', color: 'var(--text-soft)' }}>{d.blurb}</span>
+                      <span style={{ fontFamily: 'var(--f-head)', fontSize: '1.15rem', color: 'var(--heading)', display: 'block' }}>{d.label}</span>
+                      <span style={{ fontSize: '0.9375rem', color: 'var(--text-soft)' }}>{d.blurb}</span>
                     </span>
                   </span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 'none' }}>
-                    <span className="badge" style={{ background: d.c }}>{searching ? d.matches.length : d.terms.length}</span>
+                    <span className="badge" style={{ background: d.c, color: 'var(--bg)' }}>{searching ? d.matches.length : d.terms.length}</span>
                     {!searching && (
                       <span aria-hidden="true" style={{ fontFamily: 'var(--f-display)', color: d.c, fontSize: '1rem', transform: opened ? 'rotate(180deg)' : 'none', transition: 'transform .15s ease' }}>▾</span>
                     )}
@@ -311,8 +311,8 @@ export default function Lexicon() {
                           <h3 style={{ fontFamily: 'var(--f-body)', fontWeight: 700, fontSize: '1rem', color: 'var(--heading)', margin: 0 }}>{term.t}</h3>
                           <p style={{ color: 'var(--text-soft)', margin: '3px 0 0', fontSize: '.96rem' }}>{term.d}</p>
                           {term.care && (
-                            <p style={{ margin: '8px 0 0', fontSize: '.88rem', color: 'var(--text)', background: 'var(--surface-2)', borderLeft: `4px solid ${d.c}`, borderRadius: '0 10px 10px 0', padding: '8px 12px' }}>
-                              <strong style={{ color: 'var(--mauve)', textTransform: 'uppercase', fontSize: '.72rem', letterSpacing: '.5px', display: 'block', marginBottom: 2 }}>Handle with care</strong>
+                            <p style={{ margin: '8px 0 0', fontSize: '0.9375rem', color: 'var(--text)', background: 'var(--surface-2)', borderLeft: `4px solid ${d.c}`, borderRadius: '0 10px 10px 0', padding: '8px 12px' }}>
+                              <strong style={{ color: 'var(--mauve)', fontSize: '0.9375rem', display: 'block', marginBottom: 2 }}>Handle with care</strong>
                               {term.care}
                             </p>
                           )}
@@ -320,7 +320,7 @@ export default function Lexicon() {
                       ))}
                     </div>
                     {!searching && d.footnote && (
-                      <p style={{ margin: '16px 0 0', fontSize: '.86rem', fontStyle: 'italic', color: 'var(--text-soft)' }}>
+                      <p style={{ margin: '16px 0 0', fontSize: '0.9375rem', fontStyle: 'italic', color: 'var(--text-soft)' }}>
                         <strong style={{ color: d.c, fontStyle: 'normal' }}>Preferred vs avoided: </strong>{d.footnote}
                       </p>
                     )}

@@ -1,38 +1,28 @@
 import { Link } from 'react-router-dom'
-import { latestWebinars, ytThumb } from '../lib/webinars'
+import { latestWebinars } from '../lib/webinars'
+import { PlayIcon } from './Bits'
 
-/* A quiet strip of our newest recorded workshops: small thumbnail, title, one
-   line of meta. Used on the home page and the resources hub. It reads from the
-   webinar catalogue (src/lib/webinars.js), so adding a webinar there updates
-   this automatically. Kept deliberately small so it never competes with the
-   main call to action on the page. */
-export default function LatestWebinars({ count = 2 }) {
+/* Newest recorded workshops, from src/lib/webinars.js. Stills are hosted here,
+   so nothing loads from YouTube until someone opens a recording. */
+export function Thumb({ w }) {
+  return (
+    <span className="thumb">
+      <img src={w.still} alt="" loading="lazy" width="960" height="540" />
+      <span className="play-badge"><PlayIcon size={30} /></span>
+    </span>
+  )
+}
+
+export default function LatestWebinars({ count = 2, heading: H = 'h3' }) {
   const items = latestWebinars(count).filter((w) => w.videoId)
   if (!items.length) return null
   return (
-    <div className="ruled latest-webinars">
+    <div className="watch">
       {items.map((w) => (
-        <Link key={w.slug} to={w.path} aria-label={`Watch: ${w.title}`}>
-          <span className="latest-thumb">
-            <img
-              src={ytThumb(w.videoId)}
-              alt=""
-              loading="lazy"
-              width="320" height="180"
-              onError={(e) => {
-                if (!e.currentTarget.dataset.fallback) {
-                  e.currentTarget.dataset.fallback = '1'
-                  e.currentTarget.src = ytThumb(w.videoId, 'hqdefault')
-                }
-              }}
-            />
-          </span>
-          <span className="latest-text">
-            <span className="label c-plum">{w.tag} · {w.duration}</span>
-            <span className="latest-title">{w.title}</span>
-            <span className="small">{w.subtitle}</span>
-            <span className="cell-link c-navy">Watch free ▸</span>
-          </span>
+        <Link key={w.slug} to={w.path}>
+          <Thumb w={w} />
+          <H>{w.title}</H>
+          <p>{w.subtitle}. {w.duration.replace('~', 'About ')}.</p>
         </Link>
       ))}
     </div>

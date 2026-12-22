@@ -66,11 +66,6 @@
     { "id": "work", "label": "Work" },
     { "id": "out", "label": "Out & about" }
   ],
-  "comfortSettings": [
-    { "id": "reduceMotion", "label": "Reduce motion", "hint": "Turns off animation and movement." },
-    { "id": "calmColour", "label": "Calm colours", "hint": "Softens the palette and lowers contrast a little." },
-    { "id": "largerText", "label": "Larger text", "hint": "Increases the size of everything you read." }
-  ],
   "responseScales": {
     "standard": [
       { "id": "1", "value": 1, "label": "Almost never" },

@@ -7,7 +7,7 @@ import { profileContent, bandLabel } from '../lib/sensoryProfile';
    A print-only A4 document rendered into <body> via a portal. It is hidden on
    screen (display:none) and revealed only inside @media print, where the live
    app (#root) is hidden. The visual language is the Estus clinical brand,
-   Oswald / Barlow, the four-band colour bar, warm-white paper, black footer
+   Gabarito / Atkinson Hyperlegible, the four-band colour bar, warm-white paper, black footer
    band, which the whole site now uses.
 
    "Download PDF" simply calls window.print(); the browser's Save-as-PDF turns
@@ -32,9 +32,9 @@ function Wordmark({ colour = '#111', size = 28 }) {
   return (
     <div
       className="esr-wordmark"
-      style={{ fontFamily: "'Oswald', sans-serif", fontWeight: 700, fontSize: size, lineHeight: 1, color: colour, whiteSpace: 'nowrap' }}
+      style={{ fontFamily: "'Gabarito Variable', sans-serif", fontWeight: 700, fontSize: size, lineHeight: 1, color: colour, whiteSpace: 'nowrap' }}
     >
-      ESTUS <span style={{ fontWeight: 500, letterSpacing: '0.12em' }}>HEALTH</span>
+      ESTUS <span style={{ fontWeight: 500 }}>HEALTH</span>
     </div>
   );
 }
@@ -403,7 +403,7 @@ const REPORT_CSS = `
   --line-strong: #d6d4cf;
   --paper: #ffffff;
   --cream: #fbfaf8;
-  font-family: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Atkinson Hyperlegible Next Variable', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink);
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
@@ -434,8 +434,8 @@ const REPORT_CSS = `
 }
 .esr-head__meta { text-align: right; }
 .esr-head__title {
-  font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 13px;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink);
+  font-family: 'Gabarito Variable', sans-serif; font-weight: 600; font-size: 13px;
+  color: var(--ink);
 }
 .esr-head__sub { font-size: 10.5px; color: var(--faint); margin-top: 2px; }
 
@@ -443,21 +443,21 @@ const REPORT_CSS = `
 .esr-foot {
   position: absolute; left: 18mm; right: 18mm; bottom: 9mm;
   display: flex; align-items: center; gap: 10px;
-  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-family: 'Atkinson Hyperlegible Next Variable', sans-serif;
   border-top: 1px solid var(--line); padding-top: 3mm;
 }
 .esr-foot__bar { display: flex; width: 16mm; height: 2mm; gap: 2px; flex: none; }
 .esr-foot__mark {
-  font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 10px;
-  letter-spacing: 0.22em; color: var(--ink);
+  font-family: 'Gabarito Variable', sans-serif; font-weight: 600; font-size: 10px;
+  color: var(--ink);
 }
-.esr-foot__contact { font-size: 10px; color: var(--faint); letter-spacing: 0.02em; }
+.esr-foot__contact { font-size: 10px; color: var(--faint); }
 .esr-foot__page { margin-left: auto; font-size: 10px; color: var(--faint); font-weight: 600; }
 
 /* ---- Headings ---- */
 .esr-h2 {
-  font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 15px;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); margin: 0 0 3mm;
+  font-family: 'Gabarito Variable', sans-serif; font-weight: 600; font-size: 15px;
+  color: var(--ink); margin: 0 0 3mm;
 }
 .esr-h2--section { margin-bottom: 5mm; }
 .esr-note { font-size: 10px; color: var(--faint); line-height: 1.55; margin: 3mm 0 0; }
@@ -476,19 +476,19 @@ const REPORT_CSS = `
 .esr-cover__top { padding: 26mm 22mm 0; }
 .esr-cover__top .esr-wordmark { margin-top: 6mm; }
 .esr-cover__ot {
-  font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 600;
-  font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+  font-family: 'Atkinson Hyperlegible Next Variable', sans-serif; font-weight: 600;
+  font-size: 12px; 
   color: #5a5346; margin-top: 4mm;
 }
 .esr-cover__mid { padding: 0 22mm; }
 .esr-cover__eyebrow {
-  font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 600;
-  font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase;
+  font-family: 'Atkinson Hyperlegible Next Variable', sans-serif; font-weight: 600;
+  font-size: 13px; 
   color: #2ca5b8; margin-bottom: 6mm;
 }
 .esr-cover__title {
-  font-family: 'Oswald', sans-serif; font-weight: 700;
-  font-size: 46px; line-height: 1.02; letter-spacing: 0.005em;
+  font-family: 'Gabarito Variable', sans-serif; font-weight: 700;
+  font-size: 46px; line-height: 1.02; 
   color: var(--ink); margin: 0 0 6mm; max-width: 150mm;
 }
 .esr-cover__promise {
@@ -501,12 +501,12 @@ const REPORT_CSS = `
   border-top: 1px solid var(--line-strong); padding-top: 8mm;
 }
 .esr-cover__facts dt {
-  font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 600;
-  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-family: 'Atkinson Hyperlegible Next Variable', sans-serif; font-weight: 600;
+  font-size: 10.5px; 
   color: var(--faint); margin-bottom: 2mm;
 }
 .esr-cover__facts dd {
-  margin: 0; font-family: 'Oswald', sans-serif; font-weight: 600;
+  margin: 0; font-family: 'Gabarito Variable', sans-serif; font-weight: 600;
   font-size: 16px; color: var(--ink);
 }
 .esr-cover__disclaimer {
@@ -520,8 +520,8 @@ const REPORT_CSS = `
   display: flex; align-items: center; gap: 12px; padding: 0 22mm; position: relative;
 }
 .esr-cover__footband .esr-foot__bar { position: absolute; top: 0; left: 0; right: 0; width: auto; height: 3px; gap: 0; }
-.esr-cover__footband .esr-foot__mark { color: #fff; letter-spacing: 0.28em; font-size: 11px; }
-.esr-cover__footband .esr-foot__contact { color: #cfd6e2; margin-left: auto; font-family: 'Barlow Semi Condensed', sans-serif; }
+.esr-cover__footband .esr-foot__mark { color: #fff; font-size: 11px; }
+.esr-cover__footband .esr-foot__contact { color: #cfd6e2; margin-left: auto; font-family: 'Atkinson Hyperlegible Next Variable', sans-serif; }
 
 /* ---- Summary ---- */
 .esr-summary__text { font-size: 13.5px; line-height: 1.75; color: var(--ink); margin: 0; max-width: 165mm; }
@@ -532,7 +532,7 @@ const REPORT_CSS = `
   border: 1px solid var(--line); border-radius: 2mm; padding: 4mm 5mm; background: var(--cream);
 }
 .esr-strength__title {
-  font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 13px;
+  font-family: 'Gabarito Variable', sans-serif; font-weight: 600; font-size: 13px;
   color: var(--ink); margin-bottom: 2mm; display: flex; align-items: baseline; gap: 6px;
 }
 .esr-strength__star { color: #2ca5b8; font-size: 12px; }
@@ -542,8 +542,8 @@ const REPORT_CSS = `
 .esr-domain-rows { display: flex; flex-direction: column; gap: 2.6mm; }
 .esr-domain-row { display: flex; align-items: center; gap: 5mm; }
 .esr-domain-label {
-  flex: 0 0 42mm; font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 600;
-  font-size: 11.5px; letter-spacing: 0.04em; color: var(--ink); text-align: right;
+  flex: 0 0 42mm; font-family: 'Atkinson Hyperlegible Next Variable', sans-serif; font-weight: 600;
+  font-size: 11.5px; color: var(--ink); text-align: right;
 }
 .esr-domain-track { flex: 1; height: 5mm; background: #efedea; border-radius: 3mm; overflow: hidden; }
 .esr-domain-fill { display: block; height: 100%; border-radius: 3mm; min-width: 1.5mm; }
@@ -559,12 +559,12 @@ const REPORT_CSS = `
 .esr-card__title-wrap { display: flex; align-items: center; gap: 6px; }
 .esr-card__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .esr-card__title {
-  font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 15px;
-  letter-spacing: 0.04em; color: var(--ink); margin: 0;
+  font-family: 'Gabarito Variable', sans-serif; font-weight: 600; font-size: 15px;
+  color: var(--ink); margin: 0;
 }
 .esr-card__band {
-  font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 600;
-  font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: 'Atkinson Hyperlegible Next Variable', sans-serif; font-weight: 600;
+  font-size: 9.5px; 
   border: 1px solid; border-radius: 20px; padding: 2px 9px; white-space: nowrap; flex: none;
 }
 .esr-card__tagline { font-size: 10.5px; color: var(--faint); font-style: italic; margin: 1.5mm 0 2.5mm; }
@@ -575,8 +575,8 @@ const REPORT_CSS = `
   color: var(--ink); background: var(--cream); border-radius: 1.5mm; padding: 2.5mm 3mm; margin-bottom: 3mm;
 }
 .esr-card__adv-label {
-  font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 700;
-  font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sc); white-space: nowrap; flex: none;
+  font-family: 'Atkinson Hyperlegible Next Variable', sans-serif; font-weight: 700;
+  font-size: 8.5px; color: var(--sc); white-space: nowrap; flex: none;
 }
 .esr-card__strats { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1.6mm; }
 .esr-card__strats li { position: relative; padding-left: 6mm; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
@@ -592,8 +592,8 @@ const REPORT_CSS = `
 }
 .esr-whatnext p { font-size: 11px; line-height: 1.6; margin: 0 0 3mm; color: #cfd0cd; max-width: 150mm; }
 .esr-whatnext__cta {
-  font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 600;
-  font-size: 12px; letter-spacing: 0.06em; color: #7fd0dd;
+  font-family: 'Atkinson Hyperlegible Next Variable', sans-serif; font-weight: 600;
+  font-size: 12px; color: #7fd0dd;
 }
 
 /* ---- Appendix ---- */
@@ -603,8 +603,8 @@ const REPORT_CSS = `
 }
 .esr-table { width: 100%; border-collapse: collapse; font-size: 10px; margin-bottom: 2mm; }
 .esr-table th {
-  text-align: left; font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 700;
-  font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint);
+  text-align: left; font-family: 'Atkinson Hyperlegible Next Variable', sans-serif; font-weight: 700;
+  font-size: 9px; color: var(--faint);
   border-bottom: 1.5px solid var(--line-strong); padding: 2mm 2.5mm;
 }
 .esr-table td { padding: 1.8mm 2.5mm; border-bottom: 1px solid var(--line); color: var(--ink); vertical-align: top; line-height: 1.4; }
@@ -613,8 +613,8 @@ const REPORT_CSS = `
 .esr-table--items td { font-size: 9px; padding: 1.5mm 2.5mm; }
 .esr-table--items th { padding-top: 1mm; padding-bottom: 1.5mm; }
 .esr-code {
-  font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 700; font-size: 8.5px;
-  letter-spacing: 0.06em; color: #2ca5b8; margin-right: 2px;
+  font-family: 'Atkinson Hyperlegible Next Variable', sans-serif; font-weight: 700; font-size: 8.5px;
+  color: #2ca5b8; margin-right: 2px;
 }
 .esr-flagged td { color: var(--faint); background: #faf7f2; }
 `;

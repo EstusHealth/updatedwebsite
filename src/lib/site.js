@@ -34,14 +34,13 @@ export const CAPACITY = {
   clinicianStatus: 'Summer holiday & Term 1 2027 places available',
 }
 
-// Services menu. Assessments & Reports stays live at its own URL but is out
-// of the menus (site map v2, October 2026). Live Sessions was retired in
-// December 2026 and redirects to Gaming-Informed Therapy.
+// Services menu. Assessments and reports stays live at its own URL, and the
+// finder points to it, but it is out of the menus (site map v2, October 2026).
 export const SERVICES = [
-  { to: '/services/occupational-therapy', label: 'Occupational Therapy' },
-  { to: '/services/small-hinges', label: 'Small Hinges' },
-  { to: '/services/gaming-informed-therapy', label: 'Gaming-Informed Therapy' },
-  { to: '/resources/driving-ot', label: 'Driving OT', soon: true },
+  { to: '/services/occupational-therapy', label: 'Ongoing OT', line: 'Regular sessions on daily life' },
+  { to: '/services/small-hinges', label: 'Small Hinges', line: 'One to six sessions, one thing each' },
+  { to: '/services/gaming-informed-therapy', label: 'Gaming-informed therapy', line: 'Therapy through the games you love' },
+  { to: '/resources/driving-ot', label: 'Driving OT', line: 'Opening soon in Perth', soon: true },
 ]
 
 // The primary call to action. /contact is "Get started": people send the
@@ -49,7 +48,6 @@ export const SERVICES = [
 // BOOKING_PAGE, an unlisted, noindex page with Nik and Nam's calendars.
 export const BOOK_PATH = '/contact'
 export const BOOKING_PAGE = '/book-your-call'
-export const CTA_LABEL = 'Get started'
 export const WHAT_TO_EXPECT = '/what-to-expect'
 // Driving On The Spectrum waitlist (PracSuite form).
 export const DRIVING_WAITLIST = 'https://questot.forms.pracsuite.com/t/xhbEFdfxJZp0hS47HAOiZNeA'
@@ -58,7 +56,7 @@ export const DRIVING_WAITLIST = 'https://questot.forms.pracsuite.com/t/xhbEFdfxJ
 // assessments go to Nik; ongoing therapy goes to Nik or Nam. Photos live in public/.
 export const CLINICIANS = {
   nik: {
-    key: 'nik', label: 'Nik', first: 'Nik', full: 'Nik Peshwani', tag: 'Assessments + ongoing therapy',
+    key: 'nik', label: 'Nik', first: 'Nik', full: 'Nik Peshwani', tag: 'Assessments and ongoing therapy',
     line: 'Experimenter energy. Tries it on himself before he suggests it to you.',
     img: '/team-nik.jpg', href: 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1ybJU7segeBzzxCaU-AwvuPHN00dhjU3LSsLuayFjUDfO92PWYqCd5m1XF3teaGlgZFRU31WFh', cta: 'Pick a time with Nik', tone: 'c-blue',
   },
@@ -68,20 +66,11 @@ export const CLINICIANS = {
     img: '/team-nam.jpg', href: 'https://calendar.app.google/vGXRQqSbPwSXsY8q9', cta: 'Pick a time with Nam', tone: 'c-plum',
   },
   drive: {
-    key: 'drive', label: 'Driving (soon)', first: 'Liam', full: 'Liam Fagan', tag: 'Driving OT · coming soon',
+    key: 'drive', label: 'Driving (soon)', first: 'Liam', full: 'Liam Fagan', tag: 'Driving OT, coming soon',
     line: 'In-person driving assessments in Perth are coming soon. Join the waitlist and we will tell you when bookings open.',
     img: '/team-liam.jpg', href: 'https://questot.forms.pracsuite.com/t/xhbEFdfxJZp0hS47HAOiZNeA', cta: 'Join the driving waitlist', tone: 'c-plum',
   },
 }
-
-// Free Resources menu: the hub, then its topic sections (anchors on the
-// /resources page, handled by ScrollToTop).
-export const NAV_RESOURCES = [
-  { to: '/resources', label: 'All free resources' },
-  { to: '/resources#quizzes', label: 'Quizzes' },
-  { to: '/resources#guides', label: 'Guides' },
-  { to: '/resources#tools', label: 'Tools' },
-]
 
 export const FOOTER_RESOURCES = [
   { to: '/resources', label: 'All free resources' },
@@ -92,11 +81,8 @@ export const FOOTER_RESOURCES = [
   { to: '/resources/open-loops', label: 'Open Loops' },
 ]
 
-// Instagram profile. INSTAGRAM_EMBED is the unofficial profile-embed endpoint
-// used for the home-page feed iframe; if Instagram ever breaks it, the section
-// still degrades to its "Follow us" button.
+// Instagram profile.
 export const INSTAGRAM = 'https://www.instagram.com/estus_health/'
-export const INSTAGRAM_EMBED = 'https://www.instagram.com/estus_health/embed'
 
 // Social media links shown bottom-left of the footer. Placeholder hrefs
 // ('#') can be swapped for the real profile URLs when they are ready.
