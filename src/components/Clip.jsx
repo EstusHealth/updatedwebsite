@@ -3,6 +3,7 @@ import { PlayIcon } from './Bits'
 
 /* Real Estus footage from public/clips. Nothing moves until it is pressed:
    an autoplaying wall of video is exactly the sort of room we would change.
+   (The one film on the home page is the exception: see Film.jsx for its rules.)
    Each clip is a <name>.mp4 (silent) and a <name>.webp still. */
 export function ClipVideo({ name, playing }) {
   const ref = useRef(null)

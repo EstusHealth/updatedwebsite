@@ -853,3 +853,39 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   .room-step { align-self: end; min-height: 392px; }
 }
 html[data-size="3"] .mins { white-space: normal; }
+
+/* 25 · THE FILM ===========================================================
+   Slow motion footage of the team. The logo's four colours are its timeline. */
+.film { position: relative; isolation: isolate; overflow: hidden; padding: 0; background: #161B42; color: #fff; height: min(56.25vw, 88svh); min-height: 460px; }
+.film picture, .film video, .film-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film img, .film video { width: 100%; height: 100%; object-fit: cover; }
+.film video { opacity: 0; transition: opacity .5s ease; }
+.film video.is-on { opacity: 1; }
+.film-shade { background: linear-gradient(0deg, rgb(13 18 51 / .88), rgb(13 18 51 / .5) 34%, transparent 68%), linear-gradient(90deg, rgb(13 18 51 / .5), transparent 58%); }
+.film-in { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 34px; padding-bottom: 34px; }
+.film-words { display: grid; align-items: end; }
+.film-words > div { grid-area: 1 / 1; opacity: 0; transform: translateY(18px); transition: opacity .35s ease, transform .6s cubic-bezier(.2, .8, .3, 1); }
+.film-words > div.is-on { opacity: 1; transform: none; }
+.film-words p { margin: 0; max-width: 11.5em; font-family: var(--f-head); font-weight: 700; font-size: clamp(2.375rem, 5.2vw, 5rem); line-height: 1.03; letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 2px 24px rgb(13 18 51 / .45); }
+.film-logo { width: clamp(190px, 20vw, 300px); margin-bottom: 26px; }
+.film-logo svg { display: block; width: 100%; height: auto; }
+.film-foot { display: flex; align-items: center; gap: 22px; }
+.film-play { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border: 2px solid #fff; border-radius: 50%; background: rgb(13 18 51 / .4); color: #fff; cursor: pointer; }
+.film-play:hover { background: #fff; color: #1D2550; }
+.film-bar { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); }
+.film-bar button { height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.film-bar i { display: block; height: 8px; background: linear-gradient(var(--c), var(--c)) 0 / calc(var(--done, 0) * 100%) 100% no-repeat rgb(255 255 255 / .34); transition: height .2s ease; }
+.film-bar button:hover i { height: 14px; }
+.film-bar button:nth-child(1) i { --c: #5670BD; }
+.film-bar button:nth-child(2) i { --c: #3F8CC4; }
+.film-bar button:nth-child(3) i { --c: #2CA5B8; }
+.film-bar button:nth-child(4) i { --c: #C673B0; }
+@media (max-width: 760px) {
+  .film { height: min(165vw, 86svh); min-height: 520px; }
+  .film-shade { background: linear-gradient(0deg, rgb(13 18 51 / .9), rgb(13 18 51 / .62) 36%, transparent 66%); }
+  .film-in { gap: 18px; padding-bottom: 22px; }
+  .film-words p { font-size: clamp(2.125rem, 10.4vw, 3rem); }
+  .film-logo { width: 190px; margin-bottom: 18px; }
+  .film-foot { flex-wrap: wrap; gap: 10px 16px; }
+  .film-foot .btn { flex: 1 1 100%; }
+}

@@ -41,6 +41,12 @@ the sitemap or llms.txt, or a redirect points nowhere.
 Use these for ads and shorts, so people land on the problem the video was about:
 `/?room=sleep`, `/?room=mornings`, `/?room=homework`, `/?room=switching-off`
 
+## The film
+
+The slow motion panel on the home page is `src/components/Film.jsx`. The words and scene times are at the top of that file.
+The footage is `public/clips/film-wide.mp4` (wide screens) and `film-tall.mp4` (phones), same timing, no sound.
+To remove the panel, delete `<Film />` from `src/pages/Home.jsx`.
+
 ## Clips and photos
 
 - `public/clips/`: silent loops cut from the Shorts B-roll Library, 540 x 720,

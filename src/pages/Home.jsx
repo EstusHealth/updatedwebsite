@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import Room from '../components/Room'
+import Film from '../components/Film'
 import Finder from '../components/Finder'
 import Clip from '../components/Clip'
 import Journey from '../components/Journey'
@@ -48,6 +49,7 @@ export default function Home() {
       />
 
       <Room onHelp={setNeed} />
+      <Film />
       <FactBand />
 
       <section aria-labelledby="moments-title">
