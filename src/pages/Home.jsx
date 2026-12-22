@@ -38,6 +38,7 @@ function Moments() {
 }
 
 export default function Home() {
+  const [need, setNeed] = useState(null)
   return (
     <>
       <SEO
@@ -46,7 +47,7 @@ export default function Home() {
         path="/"
       />
 
-      <Room />
+      <Room onHelp={setNeed} />
       <FactBand />
 
       <section aria-labelledby="moments-title">
@@ -61,7 +62,7 @@ export default function Home() {
       <section id="start" className="tint-plum jump-target" aria-labelledby="start-title">
         <div className="wrap">
           <SecIntro title="Where do I start?" id="start-title">Three taps. We'll point you to the right service, the right OT and the real cost.</SecIntro>
-          <Finder />
+          <Finder preset={need} />
         </div>
       </section>
 

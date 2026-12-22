@@ -32,6 +32,7 @@ const NEEDS = [
   { id: 'sensory', label: 'Noise, light and clothes', ...OT, why: 'We work out what costs the most, then change the space and the routine around it.', tool: ['Sensory profile', '/resources/sensory-profile'] },
   { id: 'school', label: 'School, anxiety or friends', ...OT, why: 'Regular sessions on the parts of the week that feel hardest, at a pace that feels safe.' },
   { id: 'empty', label: 'Running on empty', ...OT, why: 'We look at where the energy goes, then take some of the load off.', tool: ['Burnout quiz', '/resources/burnout-quiz'] },
+  { id: 'shutdown', label: 'Switching off after work', ...hinge('Shutdown') },
   { id: 'games', label: 'Games are the way in', service: 'Gaming-informed therapy', to: '/services/gaming-informed-therapy', withWho: 'Nik or Nam', why: 'OT through the games you already love, plus our private Minecraft server between sessions.' },
   { id: 'report', label: 'An assessment or report', service: 'Assessments and reports', to: '/services/assessments-reports', withWho: 'Nik', why: 'Functional capacity assessments, NDIS reports and OT documentation, done in a low-demand way.' },
   { id: 'driving', label: 'Learning to drive', service: 'Driving OT', to: '/resources/driving-ot', withWho: 'Liam', soon: true, why: 'In-person driving assessments in Perth are opening soon. Join the waitlist and we will tell you when.' },
@@ -104,10 +105,13 @@ function Answer({ who, need, pay }) {
   )
 }
 
-export default function Finder() {
+/* `need` can be set from outside: the rooms at the top of the home page pass
+   on the problem someone was just playing with. */
+export default function Finder({ preset }) {
   const [who, setWho] = useState(null)
   const [need, setNeed] = useState(null)
   const [pay, setPay] = useState(null)
+  useEffect(() => { if (preset) setNeed(preset) }, [preset])
   const by = (list, id) => list.find((x) => x.id === id)
   const left = [who, need, pay].filter((x) => !x).length
   const answer = useRef(null)

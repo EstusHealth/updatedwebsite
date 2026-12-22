@@ -379,12 +379,18 @@ a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 /* 08 · THE ROOM (home hero) =============================================== */
 .room { background: var(--wall); padding: 0; overflow: hidden; }
 .room-top { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 53fr); gap: 24px; align-items: end; }
-.room-copy { padding: 28px 0 150px; align-self: center; position: relative; z-index: 2; }
+.room-copy { padding: 28px 0 124px; align-self: center; position: relative; z-index: 2; }
 .room h1 span { display: block; text-wrap: balance; }
 .room h1 { font-size: clamp(2.375rem, 3.95vw, 3.6rem); line-height: 1.05; letter-spacing: -.02em; }
-.room .sub { font-size: 1.25rem; line-height: 1.5; color: var(--text); max-width: 42ch; margin: 20px 0 0; }
+.room .sub { font-size: 1.1875rem; line-height: 1.5; color: var(--text); max-width: 62ch; margin: 18px 0 0; }
 .room .hero-cta { margin-top: 26px; }
 html[data-space="roomy"] .room .sub { line-height: 1.75; }
+.picker { margin-bottom: 26px; }
+.picker > span { display: block; font-weight: 700; font-size: 1.0625rem; margin-bottom: 8px; }
+.picker > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.picker button { min-height: 46px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--heading); background: transparent; color: var(--heading); font-family: var(--f-display); font-weight: 600; font-size: 1.0625rem; cursor: pointer; }
+.picker button:hover { background: var(--wall-2); }
+.picker button[aria-pressed="true"] { background: var(--heading); color: var(--wall); }
 .room-scene { position: relative; align-self: end; margin-right: min(0px, calc((1232px - 100vw) / 2)); }
 .room-scene svg { display: block; width: 100%; height: auto; overflow: visible; }
 .room-floor { background: var(--floor); position: relative; z-index: 2; color: #fff; padding: 22px 0 30px; }
@@ -415,6 +421,9 @@ html[data-space="roomy"] .room .sub { line-height: 1.75; }
 .room, .room-floor, .sc-wall2, .sc-floor, .sc-floor2 { transition: background-color .5s ease, fill .5s ease; }
 .fade { transition: opacity .35s ease; }
 .slide { transition: transform .5s cubic-bezier(.3, 1.2, .5, 1); }
+.slide.slow { transition-duration: .9s; transition-timing-function: ease-in-out; }
+.curtain { transition: transform .6s ease; }
+.swing { transform-origin: 744px 0; transition: transform .6s ease; }
 .thought { cursor: pointer; transition: opacity .45s ease, transform .6s ease; transform-box: fill-box; transform-origin: center; }
 .thought.is-gone { opacity: 0; transform: translateY(-36px) scale(.86); pointer-events: none; }
 .off { opacity: 0; pointer-events: none; }
@@ -690,6 +699,10 @@ html[data-space="roomy"] .room .sub { line-height: 1.75; }
   .hero, .hero--page { padding: 48px 0; }
   .room-scene { margin: 12px -20px 0; }
   .switch { padding: 11px 14px; }
+  .room-copy { padding-top: 28px; }
+  .picker { margin-bottom: 22px; }
+  .picker > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .picker button { padding: 8px 6px; }
   .switches { gap: 8px; grid-template-columns: minmax(0, 1fr); }
   .room-say .btn { width: 100%; }
   .grid-2, .grid-3, .grid-4, .kv, .kv--4, .lib, .numgrid, .game-grid, .crew, .watch, .doors, .hinge-list, .seq, .seq--3, .foot-doors { grid-template-columns: minmax(0, 1fr); }

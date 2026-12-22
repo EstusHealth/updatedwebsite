@@ -30,10 +30,16 @@ the sitemap or llms.txt, or a redirect points nowhere.
 | Webinars | `src/lib/webinars.js` |
 | Colours, type, spacing, light and dim | `src/styles/tokens.css` |
 | Comfort settings | `src/lib/comfort.js`, `src/components/Comfort.jsx` |
-| The room on the home page | `src/components/Room.jsx` |
+| The rooms on the home page: words | `src/components/room/scenarios.js` |
+| The rooms on the home page: drawings | `src/components/room/scenes.jsx` |
 | The "Where do I start?" finder | `src/components/Finder.jsx` |
 | Pages and their URLs | `src/lib/pages.js` and `src/lib/routes.js` |
 | Old URL redirects | `vercel.json` (the only place) |
+
+## Linking to one room
+
+Use these for ads and shorts, so people land on the problem the video was about:
+`/?room=sleep`, `/?room=mornings`, `/?room=homework`, `/?room=switching-off`
 
 ## Clips and photos
 
