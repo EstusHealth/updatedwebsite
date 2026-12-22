@@ -380,8 +380,8 @@ a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 .room { background: var(--wall); padding: 0; overflow: hidden; }
 .room-top { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 53fr); gap: 24px; align-items: end; }
 .room-copy { padding: 28px 0 150px; align-self: center; position: relative; z-index: 2; }
-.room h1 { font-size: clamp(2.75rem, 5.2vw, 4.6rem); line-height: .98; letter-spacing: -.02em; }
-.room .sub { font-size: 1.3125rem; line-height: 1.5; color: var(--text); max-width: 36ch; margin: 20px 0 0; }
+.room h1 { font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.02; letter-spacing: -.02em; }
+.room .sub { font-size: 1.25rem; line-height: 1.5; color: var(--text); max-width: 42ch; margin: 20px 0 0; }
 .room .hero-cta { margin-top: 26px; }
 html[data-space="roomy"] .room .sub { line-height: 1.75; }
 .room-scene { position: relative; align-self: end; margin-right: min(0px, calc((1232px - 100vw) / 2)); }

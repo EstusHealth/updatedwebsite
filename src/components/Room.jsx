@@ -6,6 +6,9 @@ import { BOOK_PATH } from '../lib/site'
 /* ==========================================================================
    The home hero: a bedroom at 8:30pm that is keeping someone awake.
 
+   The headline names the problem first, then the idea. The line under it says
+   sleep is one example, so the page does not read as a sleep clinic.
+
    It has to make sense to someone who has never heard of OT, so cause and
    effect are both on screen. Each switch is tied to one thought in the
    person's head. Fix the thing in the room and that thought goes. When all
@@ -193,7 +196,7 @@ export default function Room() {
   }
 
   const thoughts = `${WORDS[left]} ${left === 1 ? 'thought' : 'thoughts'}`
-  let head = "8:30pm. They're tired, but the room is keeping them awake."
+  let head = "8:30pm. Tired, but wide awake. Here's what's keeping them up."
   let line = 'Every thought up there comes from something in the room. Flick a switch and watch it go.'
   if (asleep) {
     head = 'Asleep. Same person, different room.'
@@ -211,8 +214,8 @@ export default function Room() {
       <section className="room" aria-labelledby="hero-title">
         <div className="wrap room-top">
           <div className="room-copy">
-            <h1 id="hero-title">We change the room, not the person.</h1>
-            <p className="sub">Occupational therapy for kids, teens and adults. Neuroaffirming help with daily routines, school, anxiety, sensory needs and social skills.</p>
+            <h1 id="hero-title">Can't sleep at night? We change the room, not the person.</h1>
+            <p className="sub">Sleep is one example. We're neuroaffirming occupational therapists for kids, teens and adults, and we do the same for daily routines, school, anxiety, sensory needs and social skills.</p>
             <div className="hero-cta">
               <Btn to={BOOK_PATH} big>Get started</Btn>
               <Btn href="#start" variant="btn--white" big>Find my starting point</Btn>
