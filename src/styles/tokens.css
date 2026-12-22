@@ -402,7 +402,6 @@ html[data-space="roomy"] .room .sub { line-height: 1.75; }
 .switch[aria-pressed="true"]:hover { background: #cdeaef; }
 .switch b { display: block; font-weight: 600; }
 .switch .job { display: block; margin-top: 3px; font-family: var(--f-body); font-weight: 400; font-size: 1rem; line-height: 1.35; color: #475073; }
-.switch .tag { font-weight: 700; color: #8E3F7A; }
 .switch[aria-pressed="true"] .job { color: #14555F; font-weight: 600; }
 .room-say { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; flex-wrap: wrap; margin-bottom: 18px; min-height: 76px; }
 .room-say > div { flex: 1 1 600px; min-width: 0; }
@@ -415,6 +414,8 @@ html[data-space="roomy"] .room .sub { line-height: 1.75; }
 .room, .room-floor, .sc-wall2, .sc-floor, .sc-floor2 { transition: background-color .5s ease, fill .5s ease; }
 .fade { transition: opacity .35s ease; }
 .slide { transition: transform .5s cubic-bezier(.3, 1.2, .5, 1); }
+.thought { cursor: pointer; transition: opacity .45s ease, transform .6s ease; transform-box: fill-box; transform-origin: center; }
+.thought.is-gone { opacity: 0; transform: translateY(-36px) scale(.86); pointer-events: none; }
 .off { opacity: 0; pointer-events: none; }
 
 /* 09 · HOME SECTIONS ====================================================== */
