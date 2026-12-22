@@ -1,5 +1,5 @@
 import SEO, { breadcrumb, ORG_ID } from '../components/SEO'
-import { PageHero, CapacityNotice, CTABand, Btn, No, Portrait, SecIntro } from '../components/Bits'
+import { PageHero, CapacityNotice, CTABand, Btn, No, LivePortrait, SecIntro } from '../components/Bits'
 import { CAPACITY, PODCASTS } from '../lib/site'
 import { ORIGIN } from '../lib/origin'
 
@@ -53,7 +53,7 @@ const BIOS = [
 function Bio({ b }) {
   return (
     <article className="bio jump-target" id={b.id}>
-      <Portrait id={b.id} name={b.name} sizes="380px" />
+      <LivePortrait id={b.id} name={b.name} sizes="380px" />
       <div>
         <h3>{b.name}</h3>
         <p className="role" style={{ margin: '10px 0 4px', color: 'var(--mauve)' }}>{b.role}</p>

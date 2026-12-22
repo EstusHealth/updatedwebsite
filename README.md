@@ -68,6 +68,17 @@ The slow motion panel on the home page is `src/components/Film.jsx`. The words a
 The footage is `public/clips/film-wide.mp4` (wide screens) and `film-tall.mp4` (phones), same timing, no sound.
 To remove the panel, delete `<Film />` from `src/pages/Home.jsx`.
 
+## Photos that move
+
+`src/components/Live.jsx` puts a silent slow motion clip over a photo. It is used on the staff profiles (Team page and
+home page), the gaming page and the Driving OT page. Only one plays at a time, each has a pause button, and nothing plays
+if someone has turned movement off.
+
+- Staff clips are `public/clips/<nik|nam|liam>-live.mp4`, 720 x 900. Each opens and closes on that person's headshot, so
+  if you change a headshot, remake the clip.
+- The others (`gaming-*`, `lane`, `driving-live`) have a `.webp` still that is the clip's first frame.
+- To stop one moving, swap `LivePortrait` for `Portrait`, or take the `<Live>` wrapper off the image.
+
 ## Clips and photos
 
 - `public/clips/`: silent loops cut from the Shorts B-roll Library, 540 x 720,

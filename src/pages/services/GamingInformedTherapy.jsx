@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import SEO, { breadcrumb, service } from '../../components/SEO'
 import { PageHero, CTABand, Btn, BookButton, Faq, SecIntro, Ticks } from '../../components/Bits'
+import Live from '../../components/Live'
 import { Thumb } from '../../components/LatestWebinars'
 import { webinarBySlug } from '../../lib/webinars'
 
@@ -46,6 +47,13 @@ const SERVER_FAQ = [
   ['How is it funded?', 'It runs as part of your funded OT sessions (NDIS Capacity Building: Improved Daily Living, or private). Server access has no separate fee.'],
 ]
 
+// Real footage: Liam and the team, slowed down. See components/Live.jsx.
+const PLAY = [
+  ['gaming-switch', 'Hands holding a Switch with a platform game on the screen', 'Start with the game they already love.'],
+  ['gaming-race', 'Liam concentrating at a racing simulator', 'Practise staying steady when it gets hard.'],
+  ['gaming-controller', 'Liam standing on a giant game controller at a falling blocks mini golf hole while Nam waits his turn', 'Take turns and work it out together.'],
+]
+
 const SESSIONS = [
   'Playing Minecraft together while talking through a challenge they\'re facing',
   'Using a story-driven game to explore emotions and perspectives',
@@ -76,7 +84,7 @@ export default function GamingInformedTherapy() {
       />
       <PageHero title="Gaming-informed therapy: the controller belongs in the clinic room."
         sub="For many neurodivergent people, gaming isn't just a hobby. It's a space where they feel competent, connected and regulated. So we meet people there, and use games as a real therapeutic tool."
-        photo={{ src: '/img/controllers-1200.webp', alt: 'A VR headset, Switch, PlayStation and Xbox controllers, a handheld console, a mouse and a headset on a wooden table', w: 1200, h: 1151, style: { aspectRatio: '1 / .86' } }}>
+        photo={{ src: '/clips/gaming-liam.webp', alt: 'Liam playing a game, controller in hand, cap on backwards', w: 640, h: 960, live: { name: 'gaming-liam', label: 'Liam playing games' } }}>
         <BookButton big />
         <Btn href="#minecraft" variant="btn--ghost" big>Our Minecraft server</Btn>
       </PageHero>
@@ -87,6 +95,14 @@ export default function GamingInformedTherapy() {
           <div className="grid grid-2" style={{ gap: '44px 64px' }}>
             {HOW.map(([h, p]) => <div key={h}><h3 style={{ fontSize: '1.5rem', marginBottom: 8 }}>{h}</h3><p style={{ color: 'var(--text-soft)', margin: 0 }}>{p}</p></div>)}
           </div>
+          <ul className="live-row">
+            {PLAY.map(([name, alt, line]) => (
+              <li key={name}>
+                <Live name={name} label={alt}><img src={`/clips/${name}.webp`} alt={alt} width="600" height="800" loading="lazy" /></Live>
+                <p>{line}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -101,6 +117,16 @@ export default function GamingInformedTherapy() {
             <div style={{ marginTop: 28 }}><Ticks items={WHO} /></div>
             <div className="callout" style={{ background: 'var(--surface)', marginBottom: 0 }}><b>A note on evidence.</b> Gaming-informed therapy is an emerging area of practice. We draw on established principles of play therapy, occupational therapy and neuroaffirming practice.</div>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="off-title">
+        <div className="wrap hero-split" style={{ alignItems: 'center' }}>
+          <div>
+            <h2 className="sec-head" id="off-title">Then we take it off the screen</h2>
+            <p className="lead" style={{ margin: '18px 0 0' }}>We watch what helps when a level gets hard: a break, a plan, a second go, someone alongside. Then we try the same thing on the hard parts of a real day, like getting out the door.</p>
+          </div>
+          <Live name="lane" label="Liam walking out of a dark garage into the sun, filmed from a drone"><img className="photo" src="/clips/lane.webp" alt="Liam walking down a sunny laneway" width="900" height="900" loading="lazy" /></Live>
         </div>
       </section>
 

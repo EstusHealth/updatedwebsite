@@ -84,7 +84,7 @@ export default function Home() {
               <span className="go">Pick your hinges</span>
             </Link>
             <Link to="/services/gaming-informed-therapy" className="door door--game">
-              <img src="/img/controllers-700.webp" alt="" loading="lazy" width="700" height="671" />
+              <img src="/clips/gaming-door.webp" alt="" loading="lazy" width="700" height="671" />
               <h3>Therapy through games</h3>
               <p>Minecraft and other games as a way in, plus our own moderated server.</p>
               <span className="go">See how games help</span>

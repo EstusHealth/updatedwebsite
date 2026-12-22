@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { CAPACITY, BOOK_PATH } from '../lib/site'
 import { FUNDING, RATE, TEAM, PORTRAIT_MAX } from '../lib/facts'
+import Live, { LIVE_TEAM } from './Live'
 
 /* Small shared building blocks used across the site. */
 
@@ -17,7 +18,9 @@ export function Btn({ to, href, children, variant = '', big, external, ...rest }
 }
 
 // Standard page opening. `photo` is { src, alt, w, h } for the right-hand side.
+// Add `live: { name, label }` to it and the photo moves (see Live.jsx).
 export function PageHero({ title, accent, sub, sub2, badge, photo, children }) {
+  const pic = photo && <img className="photo" src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} style={photo.style} />
   const copy = (
     <div>
       {badge && <span className="badge badge--mauve" style={{ marginBottom: 18 }}>{badge}</span>}
@@ -33,7 +36,7 @@ export function PageHero({ title, accent, sub, sub2, badge, photo, children }) {
         {photo ? (
           <div className="hero-split" style={{ alignItems: 'center' }}>
             {copy}
-            <img className="photo" src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} style={photo.style} />
+            {photo.live ? <Live {...photo.live}>{pic}</Live> : pic}
           </div>
         ) : copy}
       </div>
@@ -141,13 +144,20 @@ export function Portrait({ id, name, sizes = '(max-width: 680px) 120px, 400px', 
   )
 }
 
+// The headshot, which comes to life when it is on screen.
+export function LivePortrait(props) {
+  return <Live name={`${props.id}-live`} label={LIVE_TEAM[props.id]}><Portrait {...props} /></Live>
+}
+
 export function Crew({ heading = 'h3' }) {
   const H = heading
   return (
     <ul className="crew">
       {TEAM.map((t) => (
         <li key={t.id}>
-          <Link to={`/team#${t.id}`} tabIndex={-1} aria-hidden="true"><Portrait id={t.id} name={t.name} /></Link>
+          <Live name={`${t.id}-live`} label={LIVE_TEAM[t.id]}>
+            <Link to={`/team#${t.id}`} tabIndex={-1} aria-hidden="true"><Portrait id={t.id} name={t.name} /></Link>
+          </Live>
           <div>
             <H><Link to={`/team#${t.id}`}>{t.name}</Link></H>
             <span className="role">{t.who}</span>

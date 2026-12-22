@@ -756,7 +756,7 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 .door--ot { padding-right: 46%; }
 .door--ot > img { right: 0; top: 0; bottom: 0; width: 42%; height: 100%; object-position: 50% 30%; }
 .door--game { padding-right: 42%; }
-.door--game > img { right: 0; top: 0; width: 38%; height: 100%; }
+.door--game > img { right: 0; top: 0; width: 38%; height: 100%; object-position: 50% 30%; }
 .door--hinge::after { content: ''; position: absolute; right: 36px; bottom: 0; width: 92px; height: 150px; background: #FFD36B; clip-path: polygon(0 0, 100% 16%, 100% 100%, 0 100%); transform-origin: left; }
 .door--hinge::before { content: ''; position: absolute; right: 36px; bottom: 0; width: 118px; height: 150px; background: #134F5A; }
 .door--hinge::after { z-index: 1; right: 62px; }
@@ -765,7 +765,7 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   .door--ot { padding: 28px 28px 300px; }
   .door--ot > img { left: 0; top: auto; bottom: 0; width: 100%; height: 270px; object-position: 50% 22%; }
   .door--game { padding: 200px 28px 28px; }
-  .door--game > img { left: 0; width: 100%; height: 176px; }
+  .door--game > img { left: 0; width: 100%; height: 176px; object-position: 50% 14%; }
   .door--hinge::before, .door--hinge::after { display: none; }
   .door--hinge p, .door--hinge .go { max-width: none; }
   .door--drive .btn { width: 100%; }
@@ -873,6 +873,25 @@ html[data-size="3"] .mins { white-space: normal; }
 .film-foot { display: flex; align-items: center; gap: 22px; }
 .film-play { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border: 2px solid #fff; border-radius: 50%; background: rgb(13 18 51 / .4); color: #fff; cursor: pointer; }
 .film-play:hover { background: #fff; color: #1D2550; }
+
+/* ---------- Photos that come to life (components/Live.jsx) ---------- */
+.live { position: relative; }
+.live img { display: block; }
+.live video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-l); opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.live video.is-on { opacity: 1; }
+.live-btn { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid #fff; border-radius: 50%; background: rgb(13 18 51 / .55); color: #fff; cursor: pointer; }
+.live-btn:hover { background: #fff; color: #1D2550; }
+.hero .live:has(> .photo[height="960"]) { max-width: 440px; margin-inline: auto; }
+.live-row { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.live-row img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-l); }
+.live-row p { margin: 16px 0 0; font-family: var(--f-head); font-weight: 600; font-size: 1.375rem; line-height: 1.25; color: var(--heading); text-wrap: balance; }
+@media (max-width: 760px) {
+  .hero .live:has(> .photo[height="960"]) { max-width: 320px; margin-inline: 0; }
+  .crew .live-btn { display: none; } /* the pictures are small here, so they stay still */
+  .bio .live { max-width: 260px; }
+  .live-row { display: flex; gap: 16px; margin-inline: calc(var(--gut, 20px) * -1); padding-inline: var(--gut, 20px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .live-row li { flex: 0 0 74%; scroll-snap-align: center; }
+}
 .film-bar { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); }
 .film-bar button { height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .film-bar i { display: block; height: 8px; background: linear-gradient(var(--c), var(--c)) 0 / calc(var(--done, 0) * 100%) 100% no-repeat rgb(255 255 255 / .34); transition: height .2s ease; }

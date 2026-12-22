@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router-dom'
 import SEO from '../components/SEO'
-import { Btn, Portrait, SecIntro } from '../components/Bits'
+import { Btn, LivePortrait, SecIntro } from '../components/Bits'
 import { CLINICIANS, EMAIL, BOOKING_PAGE } from '../lib/site'
 
 /*
@@ -45,7 +45,7 @@ export default function WhatToExpect() {
           <div className="grid" style={{ gridTemplateColumns: `repeat(${people.length}, minmax(0, 260px))`, justifyContent: 'center' }}>
             {people.map((p) => (
               <figure key={p.key} className="crew" style={{ display: 'block' }}>
-                <Portrait id={p.key} name={p.full} sizes="260px" eager />
+                <LivePortrait id={p.key} name={p.full} sizes="260px" eager />
                 <figcaption style={{ marginTop: 14 }}><b style={{ fontFamily: 'var(--f-head)', fontSize: '1.375rem' }}>{pick ? `You'll talk to ${p.first}` : p.full}</b><br /><span className="role">{p.tag}</span></figcaption>
               </figure>
             ))}
