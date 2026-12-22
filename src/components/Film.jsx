@@ -19,7 +19,7 @@ import Wordmark from './Wordmark'
 const END = 27.6
 const SCENES = [
   { at: 0, line: 'Getting out the door counts.' },
-  { at: 7.2, line: "We're neurodivergent too." },
+  { at: 7.2, line: "You don't have to work it out alone." },
   { at: 13.8, line: 'New places are easier with a plan.' },
   { at: 21.2, line: 'Occupational therapy that fits real life.', logo: true },
 ]
