@@ -9,7 +9,8 @@
    Each switch says what the room is doing (`why`), what changes (`gain`) and
    what that looks like at home (`real`). `thought` is the bubble it clears:
    16 characters at most, so it stays readable on a phone. Keep every reason
-   clinically true. Evening light keeps people up; morning light helps.
+   clinically true. `now` is the short opener used on phones, where the room
+   plays one thought at a time. Evening light keeps people up; morning light helps.
    ========================================================================== */
 export const SCENARIOS = [
   {
@@ -17,6 +18,7 @@ export const SCENARIOS = [
     tab: 'Sleep',
     need: 'sleep',
     ask: "Can't sleep at night?",
+    now: '8:30pm. Tired, but wide awake.',
     start: "8:30pm. Tired, but wide awake. Here's what's keeping them up.",
     done: 'Asleep.',
     help: 'Get help with sleep',
@@ -33,6 +35,7 @@ export const SCENARIOS = [
     tab: 'Mornings',
     need: 'mornings',
     ask: 'Mornings a mess?',
+    now: '8:05am. Time to go, and nobody is moving.',
     start: "8:05am. Time to go, and nobody is moving. Here's what's in the way.",
     done: 'Out the door.',
     help: 'Get help with mornings',
@@ -48,6 +51,7 @@ export const SCENARIOS = [
     tab: 'Homework',
     need: 'starting',
     ask: 'Homework a battle?',
+    now: '4:30pm. Book open, nothing happening.',
     start: "4:30pm. The book is open and nothing is happening. Here's why.",
     done: 'Started.',
     help: 'Get help with homework',
@@ -61,8 +65,10 @@ export const SCENARIOS = [
   {
     id: 'switching-off',
     tab: 'Switching off',
+    short: 'Unwinding',
     need: 'shutdown',
     ask: "Can't switch off?",
+    now: "6:30pm. Work's done. Their head isn't.",
     start: "6:30pm. Work finished an hour ago. Their head hasn't noticed.",
     done: 'Switched off.',
     help: 'Get help switching off',

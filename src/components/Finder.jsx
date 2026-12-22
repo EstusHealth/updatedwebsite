@@ -46,9 +46,10 @@ const PAY = [
   { id: 'unsure', label: 'Not sure yet', ok: true },
 ]
 
-function Group({ legend, items, value, onPick }) {
+/* `later` hides a question on phones until the one before it is answered. */
+function Group({ legend, items, value, onPick, later }) {
   return (
-    <fieldset>
+    <fieldset className={later ? 'later' : undefined}>
       <legend>{legend}</legend>
       <div className="opts">
         {items.map((o) => (
@@ -127,10 +128,10 @@ export default function Finder({ preset }) {
     <div className="finder">
       <div>
         <Group legend="Who is it for?" items={WHO} value={who} onPick={setWho} />
-        <Group legend="What's the hardest bit right now?" items={NEEDS} value={need} onPick={setNeed} />
-        <Group legend="How will it be paid for?" items={PAY} value={pay} onPick={setPay} />
+        <Group legend="What's the hardest bit right now?" items={NEEDS} value={need} onPick={setNeed} later={!who} />
+        <Group legend="How will it be paid for?" items={PAY} value={pay} onPick={setPay} later={!who || !need} />
       </div>
-      <div className="answer jump-target" ref={answer} aria-live="polite">
+      <div className={`answer jump-target${left ? ' is-empty' : ''}`} ref={answer} aria-live="polite">
         {left === 0
           ? <Answer key={`${who}${need}${pay}`} who={by(WHO, who)} need={by(NEEDS, need)} pay={by(PAY, pay)} />
           : (

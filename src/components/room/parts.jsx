@@ -142,11 +142,13 @@ export function Head({ hair, skin = '#C98B66', neck = '#B97C58', face, glasses }
 /* Four thoughts, two each side of the head. Longer ones get wider bubbles. */
 const SLOTS = [[272, 117], [282, 201], [536, 117], [523, 201]]
 export function Thoughts({ switches, on, toggle }) {
+  // Phones show only this one, larger. See section 24 of tokens.css.
+  const next = switches.find((s) => !on[s.id])?.id
   return switches.map((s, i) => {
     const [cx, cy] = SLOTS[i]
     const w = s.thought.length * 12.4 + 46
     return (
-      <g key={s.id} className={`thought${on[s.id] ? ' is-gone' : ''}`} onClick={(e) => toggle(s.id, e)}>
+      <g key={s.id} className={`thought at-${i}${on[s.id] ? ' is-gone' : ''}${s.id === next ? ' is-next' : ''}`} onClick={(e) => toggle(s.id, e)}>
         {i === 1 && <><circle cx="322" cy="250" r="7" fill="#fff" /><circle cx="334" cy="268" r="5" fill="#fff" /></>}
         {i === 3 && <><circle cx="456" cy="250" r="7" fill="#fff" /><circle cx="442" cy="268" r="5" fill="#fff" /></>}
         <rect x={cx - w / 2} y={cy - 29} width={w} height="58" rx="29" fill="#fff" />
