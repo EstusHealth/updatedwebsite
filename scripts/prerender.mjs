@@ -17,6 +17,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { NodeHtmlMarkdown } from 'node-html-markdown'
+import { parse } from 'node-html-parser'
 import { ROUTES, NO_PRERENDER } from '../src/lib/routes.js'
 import { ORIGIN } from '../src/lib/origin.js'
 
@@ -64,15 +65,42 @@ function checkRoute(route, html, helmet) {
     const got = m ? m[1] : null
     const norm = (u) => (u || '').replace(/\/+$/, '')
     if (norm(got) !== norm(want)) problems.push(`canonical is ${got ?? 'missing'}, expected ${want}`)
+
+    // Search and AI basics. Google cuts titles and descriptions off at about
+    // these lengths, and a page needs exactly one main heading.
+    const h1s = (html.match(/<h1[\s>]/g) ?? []).length
+    if (h1s !== 1) problems.push(`${h1s} h1 headings, expected 1`)
+    const decode = (t) => t.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"')
+    const title = decode((helmet.title.toString().match(/>([^<]*)</) ?? [])[1] ?? '')
+    if (!title || title.length > 65) problems.push(`title is ${title.length} characters, keep it to 65`)
+    const desc = decode((helmet.meta.toString().match(/name="description" content="([^"]*)"/) ?? [])[1] ?? '')
+    if (desc.length < 60 || desc.length > 165) problems.push(`description is ${desc.length} characters, keep it between 60 and 165`)
+    for (const [, json] of helmet.script.toString().matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+      try { JSON.parse(json) } catch { problems.push('structured data is not valid JSON') }
+    }
   }
   return problems
 }
 
 /* Just the page's own content (inside <main>), as Markdown, for llms-full.txt.
-   Header and footer repeat on every page, so they are left out. */
+   Header and footer repeat on every page, so they are left out. So are drawings,
+   decorative images and interactive bits marked data-nosnippet. */
 function mainMarkdown(html) {
   const m = html.match(/<main id="main">([\s\S]*)<\/main>/)
-  const md = NodeHtmlMarkdown.translate(m ? m[1] : html)
+  const doc = parse(m ? m[1] : html)
+  doc.querySelectorAll('[data-nosnippet], svg, [aria-hidden="true"], img[alt=""]').forEach((el) => el.remove())
+  // A card that is one big link: name it by its heading, then the rest as text.
+  doc.querySelectorAll('a').forEach((a) => {
+    const h = a.querySelector('h2, h3, h4, b')
+    if (!h || !a.querySelector('p, span, small')) return
+    const name = h.textContent.trim()
+    h.remove()
+    const rest = a.childNodes.map((n) => n.textContent.trim()).filter(Boolean).join(' ')
+    a.replaceWith(`<p><a href="${a.getAttribute('href')}">${name}</a>: ${rest}</p>`)
+  })
+  // Labels that sit side by side on screen need a space between them as text.
+  const clean = doc.toString().replace(/([^\s>])<(span|b|small|strong)([\s>])/g, '$1 <$2$3').replace(/<\/(span|b|small|strong|button)>(?=[^\s<.,;:!?)]|<(span|b|button|p)[\s>])/g, '$& ')
+  const md = NodeHtmlMarkdown.translate(clean.replace(/<\/button>/g, '</button> '))
   // Make relative links absolute so the file stands on its own.
   return md.replace(/\]\(\/(?!\/)/g, `](${ORIGIN}/`).replace(/\n{3,}/g, '\n\n').trim()
 }

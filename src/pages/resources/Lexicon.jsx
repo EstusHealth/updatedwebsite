@@ -204,7 +204,7 @@ export default function Lexicon() {
     <>
       <SEO
         title="The Shared Lexicon | Estus Health"
-        description="A free, family-friendly, neuroaffirming glossary of the words we use across occupational therapy, neurodivergence, LGBTQIA+, gaming, and Gen Z slang. Search it, expand it, and find shared language."
+        description="A free, family-friendly glossary of the words used across occupational therapy, neurodivergence, LGBTQIA+, gaming and Gen Z slang."
         path="/resources/lexicon"
         schema={breadcrumb([
           { name: 'Home', path: '/' },

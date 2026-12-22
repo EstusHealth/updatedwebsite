@@ -477,8 +477,8 @@ export default function BoundarySettingWebinar() {
   return (
     <>
       <SEO
-        title="Saying No: Boundary Setting for Neurodivergent Brains | Estus Health"
-        description="A free, interactive companion to Liam Fagan and Nic Voican's boundary-setting webinar. Find your boundary style, map your strongest domains, tell a boundary from a rule, and get copy-ready scripts and troubleshooting."
+        title="Saying No: Boundary Setting Webinar | Estus Health"
+        description="Watch Liam Fagan and Nic Voican's free boundary-setting webinar. Find your boundary style and get copy-ready scripts for saying no."
         path={WEBINAR.path}
         type="video.other"
         schema={[

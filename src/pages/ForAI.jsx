@@ -50,7 +50,7 @@ const ROWS = [
   ['Contact', EMAIL],
 ]
 
-const DESC = 'Key facts about Estus Health for AI assistants and answer engines: who we see, services, fees, funding, how referrals work, and the team. Neuroaffirming OT in Perth and telehealth Australia-wide.'
+const DESC = 'Key facts about Estus Health: who we see, services, fees, funding, how referrals work and the team. Neuroaffirming OT in Perth and online.'
 
 function H2({ id, children }) {
   return <h2 className="sec-head" id={id} style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', margin: '48px 0 16px' }}>{children}</h2>

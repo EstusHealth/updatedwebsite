@@ -23,8 +23,8 @@ export default function OccupationalTherapy() {
   return (
     <>
       <SEO
-        title="Occupational Therapy | Estus Health"
-        description="Neuroaffirming occupational therapy in Perth and telehealth Australia-wide. Executive function, sensory regulation, daily living, and work support that works with your brain."
+        title="Occupational Therapy, Perth and Online | Estus Health"
+        description="Neuroaffirming occupational therapy in Perth and by telehealth Australia-wide. Executive function, sensory needs, daily living, work and study."
         path="/services/occupational-therapy"
         schema={[
           service({
@@ -35,7 +35,7 @@ export default function OccupationalTherapy() {
           breadcrumb([{ name: 'Home', path: '/' }, { name: 'Occupational Therapy', path: '/services/occupational-therapy' }]),
         ]}
       />
-      <PageHero title="Ongoing OT that works with your brain"
+      <PageHero title="Occupational therapy that works with your brain"
         sub="Occupational therapy helps you do the things you need and want to do each day. For neurodivergent people, that means working with your brain, not against it."
         photo={{ src: '/clips/headphones.webp', alt: 'A woman at her desk wearing noise-cancelling headphones', w: 540, h: 720, style: { maxHeight: 520, objectPosition: '50% 20%' } }}>
         <BookButton big />

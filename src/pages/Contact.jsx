@@ -52,7 +52,7 @@ export default function Contact() {
     <>
       <SEO
         title="Get Started, Fees & Referrals | Estus Health"
-        description={`Send a short referral form, then book a free 15 minute call with the OT you would work with. ${RATE} an hour. NDIS and private. Self-referrals welcome, no GP referral needed.`}
+        description={`Send a short form, then book a free 15 minute call with an OT. ${RATE} an hour. NDIS and private. Self-referrals welcome, no GP referral needed.`}
         path="/contact"
         schema={[
           { '@type': 'FAQPage', about: { '@id': ORG_ID }, mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },

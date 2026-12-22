@@ -15,7 +15,7 @@ const LOOK = {
   shutdown: { clip: 'laptop', door: '#1D2550' },
 }
 
-const DESC = 'Single-session OT on the small things that make everything else easier: sleep, mornings, energy, mental load, transitions and switching off. Pick one or several, up to six sessions.'
+const DESC = 'Single-session OT for sleep, mornings, energy, mental load, transitions and switching off after work. Pick one or several, up to six sessions.'
 
 function Picker() {
   const [picked, setPicked] = useState([])
@@ -60,7 +60,7 @@ export default function SmallHinges() {
   return (
     <>
       <SEO
-        title="Small Hinges Programs | Estus Health"
+        title="Small Hinges: Short OT Programs | Estus Health"
         description={DESC}
         path="/services/small-hinges"
         schema={[
@@ -68,7 +68,7 @@ export default function SmallHinges() {
           breadcrumb([{ name: 'Home', path: '/' }, { name: 'Small Hinges Programs', path: '/services/small-hinges' }]),
         ]}
       />
-      <PageHero title="Small hinges swing big doors." sub="Six small things that make everything else easier. Each one is a single session. Pick the ones you want."
+      <PageHero title="Small Hinges: single-session OT that swings big doors." sub="Six small things that make everything else easier. Each one is a single session. Pick the ones you want."
         photo={{ src: '/clips/frontdoor.webp', alt: 'Someone standing at an open front door at the bottom of the stairs', w: 540, h: 720, style: { maxHeight: 440 } }}>
         <Btn href="#pick" big>Pick your hinges</Btn>
         <Btn to="/services/occupational-therapy" variant="btn--ghost" big>I need ongoing OT</Btn>

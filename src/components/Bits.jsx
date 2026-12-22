@@ -108,10 +108,12 @@ export function Ticks({ items }) {
   )
 }
 
+/* The words say yes or no as well as the icon: AI and search engines read
+   text, not icons. */
 export function FundingList() {
   return (
     <ul className="rows">
-      {FUNDING.map((f) => <li key={f.label} className="tick">{f.yes ? <Yes /> : <No />}<span>{f.label}</span></li>)}
+      {FUNDING.map((f) => <li key={f.label} className="tick">{f.yes ? <Yes /> : <No />}<span>{f.label}{!f.yes && ': not accepted'}</span></li>)}
     </ul>
   )
 }

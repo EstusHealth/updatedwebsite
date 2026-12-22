@@ -308,7 +308,7 @@ export default function GamingInformedTherapyWebinar() {
     <>
       <SEO
         title="Gaming-Informed Therapy: the workshop | Estus Health"
-        description="Watch occupational therapist Liam Fagan's full workshop on gaming-informed therapy. Chapter markers, a filterable library of therapist-tested co-op games, and the frameworks behind the play."
+        description="Watch occupational therapist Liam Fagan's free workshop on gaming-informed therapy, with chapter markers and a library of co-op games."
         path={WEBINAR.path}
         type="video.other"
         schema={[

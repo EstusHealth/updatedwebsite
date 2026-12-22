@@ -20,13 +20,13 @@
        what they read. Tags carry data-rh="true" so react-helmet-async adopts
        and replaces them at runtime instead of duplicating them. -->
   <title>Estus Health | Neuroaffirming Occupational Therapy Perth</title>
-  <meta data-rh="true" name="description" content="Neuroaffirming occupational therapy for kids, teens and adults. We change the room, not the person. Perth based, telehealth Australia-wide. NDIS and private, no GP referral needed." />
+  <meta data-rh="true" name="description" content="Neuroaffirming occupational therapy for kids, teens and adults. Perth based, telehealth Australia-wide. NDIS and private. No GP referral needed." />
   <meta data-rh="true" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link data-rh="true" rel="canonical" href="https://www.estushealth.com.au/" />
   <meta data-rh="true" property="og:type" content="website" />
   <meta data-rh="true" property="og:site_name" content="Estus Health" />
   <meta data-rh="true" property="og:title" content="Estus Health | Neuroaffirming Occupational Therapy Perth" />
-  <meta data-rh="true" property="og:description" content="Neuroaffirming occupational therapy for kids, teens and adults. We change the room, not the person. Perth based, telehealth Australia-wide. NDIS and private, no GP referral needed." />
+  <meta data-rh="true" property="og:description" content="Neuroaffirming occupational therapy for kids, teens and adults. Perth based, telehealth Australia-wide. NDIS and private. No GP referral needed." />
   <meta data-rh="true" property="og:url" content="https://www.estushealth.com.au/" />
   <meta data-rh="true" property="og:image" content="https://www.estushealth.com.au/og-image.png" />
   <meta data-rh="true" property="og:locale" content="en_AU" />
@@ -39,25 +39,61 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
-    "@id": "https://www.estushealth.com.au/#organization",
-    "name": "Estus Health",
-    "description": "Neuroaffirming occupational therapy for autistic adults, teens, and PDA profiles. Gaming-informed therapy, executive function support, NDIS and private clients.",
-    "url": "https://www.estushealth.com.au/",
-    "email": "hello@estushealth.com",
-    "image": "https://www.estushealth.com.au/img/team-1800.webp",
-    "address": { "@type": "PostalAddress", "addressLocality": "Perth", "addressRegion": "WA", "addressCountry": "AU" },
-    "areaServed": "Australia",
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "08:00", "closes": "19:00"
-    },
-    "sameAs": [
-      "https://www.instagram.com/estus_health/",
-      "https://www.youtube.com/@Estushealth",
-      "https://www.facebook.com/profile.php?id=61567995865625",
-      "https://www.linkedin.com/company/estus-health"
+    "@graph": [
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://www.estushealth.com.au/#organization",
+        "name": "Estus Health",
+        "description": "Neuroaffirming occupational therapy for kids, teens and adults, including autistic people, PDA profiles, ADHD and complex health. Based in Perth, Western Australia, with telehealth Australia-wide. NDIS self-managed, NDIS plan-managed and private clients.",
+        "url": "https://www.estushealth.com.au/",
+        "email": "hello@estushealth.com",
+        "logo": "https://www.estushealth.com.au/favicon-512.png",
+        "image": "https://www.estushealth.com.au/img/team-1800.webp",
+        "priceRange": "$193.99 per hour",
+        "currenciesAccepted": "AUD",
+        "address": { "@type": "PostalAddress", "addressLocality": "Perth", "addressRegion": "WA", "addressCountry": "AU" },
+        "areaServed": [{ "@type": "City", "name": "Perth" }, { "@type": "Country", "name": "Australia" }],
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "08:00", "closes": "19:00"
+        },
+        "contactPoint": { "@type": "ContactPoint", "contactType": "new clients and referrals", "email": "hello@estushealth.com", "url": "https://www.estushealth.com.au/contact", "areaServed": "AU", "availableLanguage": "en" },
+        "founder": { "@id": "https://www.estushealth.com.au/team#liam" },
+        "knowsAbout": ["Occupational therapy", "Neurodiversity-affirming practice", "Autism", "ADHD", "Pathological demand avoidance (PDA)", "Executive function", "Sensory processing", "Gaming-informed therapy", "Functional capacity assessment", "NDIS"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Occupational therapy services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Occupational therapy", "url": "https://www.estushealth.com.au/services/occupational-therapy" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Small Hinges, single-session occupational therapy", "url": "https://www.estushealth.com.au/services/small-hinges" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gaming-informed therapy", "url": "https://www.estushealth.com.au/services/gaming-informed-therapy" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Assessments and reports", "url": "https://www.estushealth.com.au/services/assessments-reports" } }
+          ]
+        },
+        "sameAs": [
+          "https://www.instagram.com/estus_health/",
+          "https://www.youtube.com/@Estushealth",
+          "https://www.facebook.com/profile.php?id=61567995865625",
+          "https://www.linkedin.com/company/estus-health"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.estushealth.com.au/team#liam",
+        "name": "Liam Fagan",
+        "jobTitle": "Founder and clinical supervisor, occupational therapist",
+        "url": "https://www.estushealth.com.au/team#liam",
+        "worksFor": { "@id": "https://www.estushealth.com.au/#organization" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.estushealth.com.au/#website",
+        "name": "Estus Health",
+        "url": "https://www.estushealth.com.au/",
+        "inLanguage": "en-AU",
+        "publisher": { "@id": "https://www.estushealth.com.au/#organization" }
+      }
     ]
   }
   </script>

@@ -1,4 +1,4 @@
-import SEO, { breadcrumb } from '../../components/SEO'
+import SEO, { article, breadcrumb } from '../../components/SEO'
 import { PageHero, CTABand, Btn, ReferralButton } from '../../components/Bits'
 
 export default function UnderstandingPDA() {
@@ -9,11 +9,14 @@ export default function UnderstandingPDA() {
         description="Pathological Demand Avoidance explained: what it is, how it shows up across different ages, and why traditional approaches often backfire."
         path="/resources/understanding-pda"
         type="article"
-        schema={breadcrumb([
+        schema={[
+          article({ name: 'Understanding PDA', description: 'Pathological Demand Avoidance explained: what it is, how it shows up across different ages, and why traditional approaches often backfire.', path: '/resources/understanding-pda' }),
+          breadcrumb([
           { name: 'Home', path: '/' },
           { name: 'Free Resources', path: '/resources' },
           { name: 'Understanding PDA', path: '/resources/understanding-pda' },
-        ])}
+        ]),
+        ]}
       />
 
       <PageHero

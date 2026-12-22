@@ -41,6 +41,13 @@ the sitemap or llms.txt, or a redirect points nowhere.
 Use these for ads and shorts, so people land on the problem the video was about:
 `/?room=sleep`, `/?room=mornings`, `/?room=homework`, `/?room=switching-off`
 
+## Search engines and AI
+
+Every page is plain HTML before any JavaScript runs. The build stops if a page has no text, more or less than one main heading, a title over 65 characters, a description over 165, or broken structured data.
+- Titles and descriptions: the `<SEO>` tag at the top of each page file
+- Facts about the practice (for Google and AI): the JSON block in `index.html`, `/ai` and `public/llms.txt`
+- When a page changes in a real way, update its `lastmod` in `src/lib/routes.js`
+
 ## The film
 
 The slow motion panel on the home page is `src/components/Film.jsx`. The words and scene times are at the top of that file.

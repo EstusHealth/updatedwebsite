@@ -59,8 +59,8 @@ export default function GamingInformedTherapy() {
   return (
     <>
       <SEO
-        title="Gaming-Informed Therapy | Estus Health"
-        description="Gaming-informed occupational therapy for neurodivergent people in Perth and telehealth Australia-wide. Games as a genuine therapeutic tool, plus a private, clinician-moderated Minecraft Bedrock server for clients."
+        title="Gaming-Informed Occupational Therapy | Estus Health"
+        description="Occupational therapy through games for neurodivergent kids, teens and adults. Telehealth Australia-wide, plus our own moderated Minecraft server."
         path="/services/gaming-informed-therapy"
         schema={[
           service({
@@ -74,7 +74,7 @@ export default function GamingInformedTherapy() {
           ]),
         ]}
       />
-      <PageHero title="The controller belongs in the clinic room."
+      <PageHero title="Gaming-informed therapy: the controller belongs in the clinic room."
         sub="For many neurodivergent people, gaming isn't just a hobby. It's a space where they feel competent, connected and regulated. So we meet people there, and use games as a real therapeutic tool."
         photo={{ src: '/img/controllers-1200.webp', alt: 'A VR headset, Switch, PlayStation and Xbox controllers, a handheld console, a mouse and a headset on a wooden table', w: 1200, h: 1151, style: { aspectRatio: '1 / .86' } }}>
         <BookButton big />

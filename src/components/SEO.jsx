@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 
 import { ORIGIN } from '../lib/origin'
+import { ROUTES } from '../lib/routes'
 
 const SITE = ORIGIN
 const OG_IMAGE = `${SITE}/og-image.png`
@@ -24,6 +25,24 @@ export function breadcrumb(items) {
       name: it.name,
       item: `${SITE}${it.path}`,
     })),
+  }
+}
+
+/* A written guide: names Estus Health as the author, with the same "last
+   changed" date the sitemap gives, so AI tools can credit it properly. */
+export function article({ name, description, path }) {
+  return {
+    '@type': 'Article',
+    headline: name,
+    description,
+    url: `${SITE}${path}`,
+    mainEntityOfPage: `${SITE}${path}`,
+    image: OG_IMAGE,
+    inLanguage: 'en-AU',
+    dateModified: ROUTES.find((r) => r.path === path)?.lastmod,
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    isAccessibleForFree: true,
   }
 }
 

@@ -14,10 +14,11 @@ import { SCENARIOS } from './room/scenarios'
    screens put the picture beside it, so the picture is always in view.
 
    Words live in room/scenarios.js. Drawings live in room/scenes.jsx.
+   `data-nosnippet` keeps the game itself out of Google's previews and out of
+   llms-full.txt, where it would read as nonsense.
    The step button is a real button. The drawing is hidden from screen readers
    and is only a bonus place to click.
    ========================================================================== */
-const SUB = 'Neuroaffirming occupational therapy for kids, teens and adults: routines, school, anxiety, sensory needs and social skills.'
 
 function Stepper({ scenario, on, toggle, again, onHelp }) {
   // Small screens: if the button was half off screen, line the room up so the
@@ -108,18 +109,23 @@ export default function Room({ onHelp }) {
       <section className="room" aria-labelledby="hero-title">
         <div className="wrap room-top">
           <div className="room-copy">
-            <h1 id="hero-title"><span>{scenario.ask}</span> <span>We change the room, not the person.</span></h1>
-            <div className="picker" role="group" aria-label="What's hard right now?">
+            <h2 className="hero-line" id="hero-title"><span>{scenario.ask}</span> <span>We change the room, not the person.</span></h2>
+            <div className="picker" data-nosnippet="" role="group" aria-label="What's hard right now?">
               {SCENARIOS.map((s) => <button key={s.id} type="button" aria-pressed={s.id === id} onClick={(e) => pick(s.id, e)}>{s.short ? <><span className="wide">{s.tab}</span><span className="slim">{s.short}</span></> : s.tab}</button>)}
             </div>
           </div>
-          <div className="room-scene"><Scene key={id} scenario={scenario} on={on} done={done} toggle={toggle} /></div>
-          <div className="room-step on-fill" role="group" aria-label="Change the room"><Stepper scenario={scenario} on={on} toggle={toggle} again={again} onHelp={onHelp} /></div>
+          <div className="room-scene" data-nosnippet=""><Scene key={id} scenario={scenario} on={on} done={done} toggle={toggle} /></div>
+          <div className="room-step on-fill" data-nosnippet="" role="group" aria-label="Change the room"><Stepper scenario={scenario} on={on} toggle={toggle} again={again} onHelp={onHelp} /></div>
         </div>
       </section>
       <div className="room-after">
         <div className="wrap">
-          <p>{SUB}</p>
+          {/* The page's one h1. The line in the room changes, so this is what
+              tells search engines and AI what the practice is. */}
+          <div>
+            <h1>Neuroaffirming occupational therapy for kids, teens and adults</h1>
+            <p>Help with routines, school, anxiety, sensory needs and social skills. Based in Perth, online Australia-wide.</p>
+          </div>
           <Btn to={BOOK_PATH} big>Get started</Btn>
         </div>
       </div>

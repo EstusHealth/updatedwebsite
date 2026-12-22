@@ -44,7 +44,7 @@ export default function Home() {
     <>
       <SEO
         title="Estus Health | Neuroaffirming Occupational Therapy Perth"
-        description="Neuroaffirming occupational therapy for kids, teens and adults. We change the room, not the person. Perth based, telehealth Australia-wide. NDIS and private, no GP referral needed."
+        description="Neuroaffirming occupational therapy for kids, teens and adults. Perth based, telehealth Australia-wide. NDIS and private. No GP referral needed."
         path="/"
       />
 

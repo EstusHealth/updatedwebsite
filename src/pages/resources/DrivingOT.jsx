@@ -35,7 +35,7 @@ export default function DrivingOT() {
     <>
       <SEO
         title="Driving OT | Free Driving Resources | Estus Health"
-        description="Driving is one of the most complex everyday occupations there is. Free WA road rules arcade, learner driver quiz, and neuroaffirming driving resources from Estus Health."
+        description="Free learner driver resources from Estus Health: a WA road rules arcade, a learner driver quiz and neuroaffirming driving tips."
         path="/resources/driving-ot"
         schema={breadcrumb([
           { name: 'Home', path: '/' },

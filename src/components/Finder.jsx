@@ -125,7 +125,7 @@ export default function Finder({ preset }) {
   }, [left, who, need, pay])
 
   return (
-    <div className="finder">
+    <div className="finder" data-nosnippet="">
       <div>
         <Group legend="Who is it for?" items={WHO} value={who} onPick={setWho} />
         <Group legend="What's the hardest bit right now?" items={NEEDS} value={need} onPick={setNeed} later={!who} />

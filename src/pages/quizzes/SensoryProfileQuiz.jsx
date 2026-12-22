@@ -678,7 +678,7 @@ export default function SensoryProfileQuiz() {
     <>
       <SEO
         title={`${quiz.meta.title} | Estus Health`}
-        description="A free, private, neuroaffirming sensory self-discovery tool for kids, teens, and adults. Map your sensory strengths and patterns in about 7 minutes and download a beautiful PDF report to keep."
+        description="A free, private sensory profile for kids, teens and adults. Map your sensory strengths in about 7 minutes and download a PDF to keep."
         path="/resources/sensory-profile" schema={breadcrumb([{ name: 'Home', path: '/' }, { name: 'Free Resources', path: '/resources' }, { name: 'Sensory Profile Quiz', path: '/resources/sensory-profile' }])}
       />
       <style>{STYLES}</style>

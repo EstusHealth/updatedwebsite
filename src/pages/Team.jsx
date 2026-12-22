@@ -75,11 +75,12 @@ export default function Team() {
     <>
       <SEO
         title="Meet the Team | Estus Health"
-        description="A small team of neurodivergent occupational therapists in Perth. We don't fix people, we fix the environment. Neuroaffirming, strengths-based OT for autistic adults, PDA profiles, and complex health."
+        description="Meet Nik Peshwani, Nam Lang and Liam Fagan, the occupational therapists at Estus Health in Perth. We don't fix people. We fix the environment."
         path="/team"
         schema={[
           ...BIOS.map((b) => ({
             '@type': 'Person',
+            '@id': `${ORIGIN}/team#${b.id}`,
             name: b.name,
             jobTitle: b.role,
             image: `${ORIGIN}${b.img}`,

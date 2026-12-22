@@ -26,8 +26,8 @@ export default function AssessmentsReports() {
   return (
     <>
       <SEO
-        title="Assessments & Reports | Estus Health"
-        description="Functional capacity assessments, NDIS reports, and OT documentation from neuroaffirming occupational therapists in Perth. Clear, practical, and actionable."
+        title="Functional Capacity & NDIS Reports | Estus Health"
+        description="Functional capacity assessments, NDIS reports and OT documentation from neuroaffirming occupational therapists in Perth. Clear and practical."
         path="/services/assessments-reports"
         schema={[
           service({
@@ -41,7 +41,7 @@ export default function AssessmentsReports() {
           ]),
         ]}
       />
-      <PageHero title="Assessments and reports that get used"
+      <PageHero title="OT assessments and reports that get used"
         sub="A functional capacity assessment, an NDIS report, or documentation for something else. We write clear, practical reports that capture the full picture and turn into real recommendations."
         sub2="All assessments are with Nik.">
         <BookButton big />
