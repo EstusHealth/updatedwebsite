@@ -53,6 +53,15 @@ Every page is plain HTML before any JavaScript runs. The build stops if a page h
 The app is plain files in `public/commcard/`, with no build step. The phrases are the `<li>` lines in its `index.html`: edit, add or remove a line and the app follows.
 **After any change in that folder, change the `CACHE` name at the top of `sw.js`**, or people who already have the app keep the old one.
 
+## Give Way!
+
+The driving game is plain files in `public/giveway/`.
+- **Questions:** `js/scenarios.js`. Change the words and the game follows. The right answer is always first in the file; the game shuffles them. Keep the right answer from being the longest one.
+- **When a new Drive Safe handbook comes out**, check the rules and page numbers in that file, and the date in `index.html`.
+- **3D world:** the code is in `giveway3d/`. After changing it, run `npm run giveway` to rebuild `js/three-d.js`, and commit both.
+- `js/scenes.js` works out the replays, and draws simple flat pictures for phones that cannot do 3D.
+- **Post maker for the team:** open `/giveway/?studio` and start a round.
+
 ## The film
 
 The slow motion panel on the home page is `src/components/Film.jsx`. The words and scene times are at the top of that file.

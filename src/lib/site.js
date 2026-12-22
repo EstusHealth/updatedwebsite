@@ -17,8 +17,8 @@ export const PODCASTS = {
 }
 export const COMMCARD_APP = '/commcard/' // bundled standalone PWA in public/commcard
 export const COMMCARD_EXTERNAL = 'https://commcard.estushealth.com'
-// GIVE WAY! road rules arcade: bundled standalone page in public/giveway.
-// Append ?studio to unlock the team-only Instagram export panel.
+// Give Way! road rules practice: standalone page in public/giveway.
+// Append ?studio to open the team-only post maker.
 export const GIVEWAY_APP = '/giveway/'
 
 // Current intake capacity. One source of truth for the notice shown on the

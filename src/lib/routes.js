@@ -60,7 +60,7 @@ export const ROUTES = [
   { path: '/resources/lexicon', label: 'The Shared Lexicon', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
   { path: '/resources/open-loops', label: 'Open Loops', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
   { path: '/resources/second-brain', label: 'Second Brain', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
-  { path: '/resources/driving-ot', label: 'Driving OT', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-25' },
+  { path: '/resources/driving-ot', label: 'Driving OT', group: 'Free Resources', priority: 0.6, lastmod: '2026-12-22' },
 
   // Quizzes
   { path: '/resources/pda-quiz', label: 'PDA Profile Quiz', group: 'Quizzes', priority: 0.6, lastmod: '2026-07-12' },
@@ -76,7 +76,7 @@ export const ROUTES = [
 
   // Standalone apps: plain static HTML in public/, not React routes.
   { path: '/commcard/', label: 'CommCard App', group: 'Apps', priority: 0.6, lastmod: '2026-12-22', prerender: false },
-  { path: '/giveway/', label: 'Give Way! WA Road Rules Arcade', group: 'Apps', priority: 0.6, lastmod: '2026-07-25', prerender: false },
+  { path: '/giveway/', label: 'Give Way! WA Road Rules Practice', group: 'Apps', priority: 0.6, lastmod: '2026-12-22', prerender: false },
 ]
 
 /* Routes the prerenderer must skip: no #root, so its readiness gate never

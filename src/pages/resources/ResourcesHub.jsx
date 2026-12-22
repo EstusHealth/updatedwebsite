@@ -34,7 +34,7 @@ const TOOLS = [
 ]
 
 const DRIVING = [
-  { name: 'Give Way!', tag: 'Driving', desc: 'A free arcade with 112 WA road scenarios. Spot the hazard, then pick the safe move. Every rule is referenced back to Drive Safe.', href: GIVEWAY_APP },
+  { name: 'Give Way!', tag: 'Driving', desc: '112 WA road scenes in 3D, from the driver\'s seat. Look around, choose, then watch it happen. Every rule shows its Drive Safe page.', href: GIVEWAY_APP },
   { name: 'Why driving is an OT thing', tag: 'Driving', desc: 'Scanning, predicting, deciding and moving all at once, with the sensory load of a live road on top.', to: '/resources/driving-ot', guide: true },
 ]
 

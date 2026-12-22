@@ -1,5 +1,5 @@
 import SEO, { breadcrumb } from '../../components/SEO'
-import { PageHero, CTABand, Btn, ReferralButton } from '../../components/Bits'
+import { PageHero, CTABand, Btn, ReferralButton, SecIntro } from '../../components/Bits'
 import { GIVEWAY_APP, DRIVING_WAITLIST } from '../../lib/site'
 
 /* ==========================================================================
@@ -17,9 +17,9 @@ const WHY = [
 ]
 
 const STEPS = [
-  ['See the scene', 'Every scenario is drawn twice: a top-down map of who is where, and the view from your seat. You get the picture before you get the question.'],
-  ['Spot the hazard', 'On hazard rounds you click the danger in the driver\'s view before you answer. That is the scanning habit that transfers to the car.'],
-  ['Learn the rule', 'Answer, then read why. Each explanation names the rule and the Drive Safe page it comes from, so you can go check it yourself.'],
+  ['Look around', 'You sit in the driver\'s seat of a 3D street. Drag to look left and right, check the mirrors, or switch to the view from above.'],
+  ['Choose', 'On some scenes you find the danger first. Then pick what you would do from four answers. There is no timer.'],
+  ['Watch it happen', 'The scene plays out, so you see who goes first and why. Then you get the rule, and the Drive Safe page it comes from.'],
 ]
 
 const WHO = [
@@ -35,7 +35,7 @@ export default function DrivingOT() {
     <>
       <SEO
         title="Driving OT | Free Driving Resources | Estus Health"
-        description="Free learner driver resources from Estus Health: a WA road rules arcade, a learner driver quiz and neuroaffirming driving tips."
+        description="Free learner driver resources from Estus Health: 3D WA road rules practice, a learner driver quiz and neuroaffirming driving tips."
         path="/resources/driving-ot"
         schema={breadcrumb([
           { name: 'Home', path: '/' },
@@ -43,7 +43,7 @@ export default function DrivingOT() {
           { name: 'Driving OT', path: '/resources/driving-ot' },
         ])}
       />
-      <PageHero eyebrow="Driving OT" badge="Driving assessments coming soon" title="Driving is an occupation." accent="Train it like one."
+      <PageHero badge="Driving assessments coming soon" title="Driving is an occupation." accent="Train it like one."
         sub2="Free driving resources, built by occupational therapists in Perth."
         sub="Reading a handbook and reading a road are two different skills. These tools work on the second one: seeing the scene, spotting the hazard, and choosing the safe move before you are doing it at 60km/h."
         photo={{ src: '/img/driving-1000.webp', alt: 'Nik driving, wearing sunglasses and an Estus shirt', w: 1000, h: 995 }}>
@@ -52,50 +52,35 @@ export default function DrivingOT() {
         <Btn href={DRIVING_WAITLIST} variant="btn--ghost" big>Join the waitlist</Btn>
       </PageHero>
 
-      {/* The arcade */}
+      {/* The game */}
       <section id="give-way" className="jump-target">
         <div className="wrap">
-          <span className="eyebrow">The Arcade</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Give Way!</h2>
-          <p className="lead" style={{ marginTop: 14 }}>
-            A free WA road rules arcade. 112 scenarios across give way rules, roundabouts, lights, signs and lines,
-            sharing the road, speed, railway crossings, parking, overtaking, emergencies, and defensive driving.
-            Every rule is referenced back to Drive Safe, the Western Australian road users handbook.
-          </p>
-          <div className="callout" style={{ marginTop: 26 }}>
-            <p style={{ marginTop: 0 }}>
-              You get two views of every scenario: a top-down map showing who is where and where they want to go,
-              and the view from your own windscreen. Pick your answer, then read the rule behind it. Hazard rounds
-              ask you to find the danger in the driver's view first.
-            </p>
-            <p style={{ marginBottom: 0, color: 'var(--text-soft)' }}>
-              Free, no signup, nothing stored. Works on a phone, a tablet, or a laptop.
-            </p>
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 20 }}>
-              <Btn href={GIVEWAY_APP} big>Play Give Way!</Btn>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="tint-section">
-        <div className="wrap">
-          <span className="eyebrow eyebrow--mauve">How it works</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Three moves per scenario.</h2>
+          <SecIntro title="Give Way! Learn the rules by seeing them">
+            112 WA road scenes in 3D, seen from the driver's seat: give way rules, roundabouts, lights, signs and
+            lines, sharing the road, speed, rail crossings, parking, overtaking and what to do when things go wrong.
+          </SecIntro>
+          <a href={GIVEWAY_APP} style={{ display: 'block', marginTop: 28 }}>
+            <img src="/giveway/img/poster.webp" width="1280" height="800" loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: 'var(--r-l)', display: 'block' }}
+              alt="Give Way! seen from the driver's seat: a 3D street with a car crossing from the right and a queue ahead" />
+          </a>
           <div className="numgrid" style={{ marginTop: 32 }}>
             {STEPS.map(([h, p], i) => (
               <article className="card" key={h}><div className="num" aria-hidden="true">{i + 1}</div><h3>{h}</h3><p>{p}</p></article>
             ))}
           </div>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
+            <Btn href={GIVEWAY_APP} big>Play Give Way!</Btn>
+          </div>
+          <p style={{ color: 'var(--text-soft)', marginTop: 16 }}>
+            Free, no sign up. Your progress stays on your own device. Works on a phone, a tablet or a computer.
+          </p>
         </div>
       </section>
 
       {/* Why driving is an OT thing */}
       <section>
         <div className="wrap">
-          <span className="eyebrow">Why an OT cares about driving</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>It is not just a car thing.</h2>
+          <h2 className="sec-head">It is not just a car thing.</h2>
           <div className="grid grid-2" style={{ marginTop: 32 }}>
             {WHY.map(([h, p]) => (
               <article className="card" key={h}>
@@ -110,8 +95,7 @@ export default function DrivingOT() {
       {/* Who it is for */}
       <section className="tint-section">
         <div className="wrap wrap--narrow">
-          <span className="eyebrow eyebrow--mauve">Who these are for</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>Anyone learning the road.</h2>
+          <h2 className="sec-head">Anyone learning the road.</h2>
           <ul className="prose" style={{ marginTop: 20 }}>
             {WHO.map((w) => <li key={w}>{w}</li>)}
           </ul>
@@ -134,12 +118,11 @@ export default function DrivingOT() {
       {/* Pair it with the quiz */}
       <section>
         <div className="wrap wrap--narrow" style={{ textAlign: 'center' }}>
-          <span className="eyebrow">Start with your style</span>
-          <h2 className="sec-head" style={{ marginTop: 16 }}>What kind of learner driver are you?</h2>
+          <h2 className="sec-head">What kind of learner driver are you?</h2>
           <p className="lead" style={{ margin: '14px auto 0' }}>
             Three quick sections reveal your driver type, your hazard radar and focus, and your sensory style on the
-            road, plus practical tips to grow. It pairs well with the arcade: the quiz tells you where your attention
-            goes, the arcade gives it something to do.
+            road, plus practical tips to grow. It pairs well with Give Way!: the quiz tells you where your attention goes,
+            and the game gives it something to do.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
             <Btn to="/resources/learner-driver-quiz" big>Take the quiz</Btn>
