@@ -6,19 +6,24 @@ import { BOOK_PATH } from '../lib/site'
 /* ==========================================================================
    The home hero: a room you can change.
 
-   Four switches change the room. The person on the couch is drawn once, with
-   no state, on purpose: they never change. That is the whole message.
+   It has to make sense to someone who has never heard of OT, so each switch
+   says three things: the hidden job the room gives you (`job`), what gets
+   easier without it (`gain`), and what that looks like at home (`real`).
+
+   The person on the couch is drawn once, with no state, on purpose: they
+   never change. Only what the room asks of them does.
 
    The light switch is the site's real dim mode (src/lib/comfort.js), so the
    page goes with it. The switches are real buttons; the drawing is hidden
    from screen readers and is only a bonus place to click.
    ========================================================================== */
 const SWITCHES = [
-  { id: 'light', label: 'Dim the big light', say: 'One less thing to squint through. The whole site dims with it.' },
-  { id: 'noise', label: 'Turn off the TV', say: 'One less thing to listen to. Even the cat relaxed.' },
-  { id: 'shoes', label: 'Shoes by the door', say: 'Nobody has to go looking.' },
-  { id: 'list', label: 'Shorten the list', say: 'Two jobs. The other seven can wait.' },
+  { id: 'light', label: 'Dim the big light', job: 'Blocking out the glare', gain: 'Easier to look up and join in', real: 'At home that could be a lamp, a softer globe, or a hat for the shops.' },
+  { id: 'noise', label: 'Turn off the TV', job: 'Tuning out the TV', gain: 'Easier to hear "time to go"', real: 'At home that could be a quiet first half hour, or headphones for the car.' },
+  { id: 'shoes', label: 'Put shoes by the door', job: 'Hunting for shoes and a bag', gain: 'Out the door without the search', real: 'At home that could be one hook and one basket, packed the night before.' },
+  { id: 'list', label: 'Shorten the list', job: 'Holding nine things in mind', gain: 'Easier to start, the next step is clear', real: 'At home that could be two steps on the fridge, and the rest done last night.' },
 ]
+const WORDS = ['no', 'one', 'two', 'three', 'four']
 
 const LONG = ['teeth', 'lunch box', 'HAT', 'sign the form', 'library bag', 'hair', 'sunscreen', 'shoes', 'get in the car']
 
@@ -176,11 +181,20 @@ export default function Room() {
     setLast(next ? id : 'undo')
   }
 
-  let head = '8:05am. Everyone needs to leave.'
-  let line = 'Flick a switch and change the room.'
-  if (count === 4) { head = 'Same person. Easier morning.'; line = 'That is what an occupational therapist does.' }
-  else if (last && last !== 'undo') { head = `${count} of 4 changed.`; line = SWITCHES.find((s) => s.id === last).say }
-  else if (last === 'undo') { head = `${count} of 4 changed.`; line = 'Switched back. The person never moved.' }
+  const left = SWITCHES.length - count
+  const jobs = `${WORDS[left]} extra ${left === 1 ? 'job' : 'jobs'}`
+  let head = `8:05am. Time to go, but their brain is already doing ${jobs}.`
+  let line = "You can't see it, but the room is handing out work. Flick a switch to take a job away."
+  if (left === 0) {
+    head = 'No extra jobs left. Same person, easier morning.'
+    line = "That's occupational therapy. We find what's making your day hard, then change the set-up with you."
+  } else if (last === 'undo') {
+    head = `Back to ${jobs}.`
+    line = "The person hasn't changed. Only what the room asks of them has."
+  } else if (last) {
+    head = `One job gone. ${jobs.charAt(0).toUpperCase() + jobs.slice(1)} to go.`
+    line = SWITCHES.find((s) => s.id === last).real
+  }
 
   return (
     <>
@@ -199,12 +213,24 @@ export default function Room() {
       </section>
       <div className="room-floor on-fill" role="group" aria-label="Change the room">
         <div className="wrap">
+          <div className="room-say" aria-live="polite">
+            <div>
+              <h2>{head}</h2>
+              <p>{line}</p>
+            </div>
+            {left === 0 && <Btn href="#start" variant="btn--white">What would we change in yours?</Btn>}
+          </div>
           <div className="switches">
             {SWITCHES.map((s) => (
-              <button key={s.id} type="button" className="switch" aria-pressed={on[s.id]} onClick={(e) => toggle(s.id, e)}><i aria-hidden="true" />{s.label}</button>
+              <button key={s.id} type="button" className="switch" aria-pressed={on[s.id]} onClick={(e) => toggle(s.id, e)}>
+                <i aria-hidden="true" />
+                <span>
+                  <b>{s.label}</b>
+                  <span className="job">{on[s.id] ? s.gain : <><span className="tag">Extra job:</span> {s.job.charAt(0).toLowerCase() + s.job.slice(1)}</>}</span>
+                </span>
+              </button>
             ))}
           </div>
-          <p className="room-say" aria-live="polite"><b>{head}</b> <span>{line}</span></p>
         </div>
       </div>
     </>

@@ -379,8 +379,8 @@ a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 /* 08 · THE ROOM (home hero) =============================================== */
 .room { background: var(--wall); padding: 0; overflow: hidden; }
 .room-top { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 53fr); gap: 24px; align-items: end; }
-.room-copy { padding: 40px 0 176px; align-self: center; position: relative; z-index: 2; }
-.room h1 { font-size: clamp(2.75rem, 5.5vw, 4.9rem); line-height: .98; letter-spacing: -.02em; }
+.room-copy { padding: 28px 0 150px; align-self: center; position: relative; z-index: 2; }
+.room h1 { font-size: clamp(2.75rem, 5.2vw, 4.6rem); line-height: .98; letter-spacing: -.02em; }
 .room .sub { font-size: 1.3125rem; line-height: 1.5; color: var(--text); max-width: 36ch; margin: 20px 0 0; }
 .room .hero-cta { margin-top: 26px; }
 html[data-space="roomy"] .room .sub { line-height: 1.75; }
@@ -400,8 +400,14 @@ html[data-space="roomy"] .room .sub { line-height: 1.75; }
 .switch[aria-pressed="true"] i::after { transform: translateY(19px); }
 .switch:hover { background: #EDF2F9; }
 .switch[aria-pressed="true"]:hover { background: #cdeaef; }
-.room-say { margin: 16px 0 0; font-size: 1.1875rem; min-height: 1.6em; color: #fff; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
-.room-say b { font-family: var(--f-display); font-weight: 600; font-size: 1.375rem; }
+.switch b { display: block; font-weight: 600; }
+.switch .job { display: block; margin-top: 3px; font-family: var(--f-body); font-weight: 400; font-size: 1rem; line-height: 1.35; color: #475073; }
+.switch .tag { font-weight: 700; color: #8E3F7A; }
+.switch[aria-pressed="true"] .job { color: #14555F; font-weight: 600; }
+.room-say { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; flex-wrap: wrap; margin-bottom: 18px; min-height: 76px; }
+.room-say > div { flex: 1 1 600px; min-width: 0; }
+.room-say h2 { color: #fff; font-size: clamp(1.4rem, 2.4vw, 1.875rem); line-height: 1.15; text-wrap: pretty; }
+.room-say p { margin: 6px 0 0; font-size: 1.125rem; line-height: 1.45; color: #E6EFF7; }
 .scene-hot { cursor: pointer; }
 .sc-wall2 { fill: var(--wall-2); }
 .sc-floor { fill: var(--floor); }
@@ -681,8 +687,9 @@ html[data-space="roomy"] .room .sub { line-height: 1.75; }
   .wrap { padding-left: 20px; padding-right: 20px; }
   .hero, .hero--page { padding: 48px 0; }
   .room-scene { margin: 12px -20px 0; }
-  .switch { min-height: 68px; padding: 10px 14px; font-size: 1.0625rem; gap: 12px; }
-  .switches { gap: 10px; }
+  .switch { padding: 11px 14px; }
+  .switches { gap: 8px; grid-template-columns: minmax(0, 1fr); }
+  .room-say .btn { width: 100%; }
   .grid-2, .grid-3, .grid-4, .kv, .kv--4, .lib, .numgrid, .game-grid, .crew, .watch, .doors, .hinge-list, .seq, .seq--3, .foot-doors { grid-template-columns: minmax(0, 1fr); }
   .seq { gap: 24px; }
   .seq > li { padding: 0 0 0 72px; min-height: 56px; }
