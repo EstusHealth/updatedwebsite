@@ -46,7 +46,7 @@ const PAY = [
   { id: 'unsure', label: 'Not sure yet', ok: true },
 ]
 
-/* `later` hides a question on phones until the one before it is answered. */
+/* `later` hides a question until the one before it is answered. */
 function Group({ legend, items, value, onPick, later }) {
   return (
     <fieldset className={later ? 'later' : undefined}>

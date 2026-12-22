@@ -139,10 +139,9 @@ export function Head({ hair, skin = '#C98B66', neck = '#B97C58', face, glasses }
   )
 }
 
-/* Four thoughts, two each side of the head. Longer ones get wider bubbles. */
+/* Four thoughts, two each side of the head, shown one at a time. */
 const SLOTS = [[272, 117], [282, 201], [536, 117], [523, 201]]
 export function Thoughts({ switches, on, toggle }) {
-  // Phones show only this one, larger. See section 24 of tokens.css.
   const next = switches.find((s) => !on[s.id])?.id
   return switches.map((s, i) => {
     const [cx, cy] = SLOTS[i]

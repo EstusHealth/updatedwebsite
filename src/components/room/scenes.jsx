@@ -40,7 +40,7 @@ function Sleep({ on, done, hot }) {
       <Stuff packed={on.bag} {...hot('bag')} />
 
       <g {...hot('light')}>
-        <rect x="377" y="-400" width="6" height="420" fill={INK} /><path d="M326 60 q6 -46 54 -46 t54 46 Z" fill={INK} />
+        <rect x="377" y="-1200" width="6" height="1220" fill={INK} /><path d="M326 60 q6 -46 54 -46 t54 46 Z" fill={INK} />
         <ellipse cx="380" cy="60" rx="54" ry="8" fill={on.light ? '#434E86' : '#FFFDF0'} />
       </g>
       <g className={show(done)} fontFamily="var(--f-display)" fontWeight="700" fill="#fff"><text x="430" y="272" fontSize="34">z</text><text x="456" y="236" fontSize="46">z</text><text x="492" y="188" fontSize="62">z</text></g>
@@ -60,7 +60,7 @@ function Mornings({ on, done, hot }) {
       <TV off={on.noise} {...hot('noise')} />
 
       {/* Curtains and the gloom they make */}
-      <rect className="fade" x="-3000" y="-600" width="7000" height="1106" fill={INK} style={{ pointerEvents: 'none', opacity: on.light ? 0 : 0.14 }} />
+      <rect className="fade" x="-3000" y="-1200" width="7000" height="1706" fill={INK} style={{ pointerEvents: 'none', opacity: on.light ? 0 : 0.14 }} />
       <g {...hot('light')}>
         <rect x="0" y="40" width="170" height="10" rx="5" fill={INK} />
         <g className="curtain" style={{ transform: on.light ? 'scaleX(.26)' : 'scaleX(1)', transformOrigin: '4px 0' }}><path d="M4 48 h82 v186 q-41 12 -82 0 Z" fill="#8E3F7A" /><path d="M24 50 v184 M46 50 v188 M68 50 v186" stroke="#75305F" strokeWidth="5" /></g>
