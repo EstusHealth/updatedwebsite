@@ -71,6 +71,9 @@ window.GW = window.GW || {};
       while (a1 >= a0) a1 -= 2 * PI;
       const out = .3, n = 40;
       go(x0, -G.RR - 1);
+      if (a1 + out >= a0) { // the first exit comes up before the ring straightens out, so it is one curve
+        curve(-6, -6, -G.RR - 1.5, -ex, 20); go(-G.RR - 14, -ex); pts.ring = { a0, a1 }; return pts;
+      }
       curve(x0, r * Math.sin(a0) - 1.2, r * Math.cos(a0), r * Math.sin(a0), 8);
       for (let k = 1; k <= n; k++) { const a = lerp(a0, a1 + out, k / n); go(r * Math.cos(a), r * Math.sin(a)); }
       const far = G.RR + 14, m = G.RR + 1.5;
