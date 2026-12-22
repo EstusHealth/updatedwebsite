@@ -1,679 +1,210 @@
-/* CommCard V3 - Main Application */
-
+/* CommCard. The phrases live in index.html; this makes them tappable. */
 (() => {
-  'use strict';
-
-  // =============================================
-  // State
-  // =============================================
-  const state = {
-    activeCategoryId: CATEGORIES[0].id,
-    view: 'phrases', // 'phrases' | 'builder'
-    theme: 'light',
-    builderColor: CATEGORIES[0].color,
-    builderColorLight: CATEGORIES[0].colorLight
-  };
-
-  // =============================================
-  // URL Params (stateless settings persistence)
-  // =============================================
-  const Params = {
-    get() {
-      return new URLSearchParams(window.location.search);
-    },
-    set(key, value) {
-      const params = this.get();
-      params.set(key, value);
-      const newUrl = `${window.location.pathname}?${params.toString()}`;
-      window.history.replaceState({}, '', newUrl);
-    },
-    read() {
-      const params = this.get();
-      return {
-        voice: params.get('voice') || null,
-        rate: params.get('rate') ? parseFloat(params.get('rate')) : 0.85,
-        vol: params.get('vol') ? parseFloat(params.get('vol')) : 1.0,
-        theme: params.get('theme') || 'light',
-        cat: params.get('cat') || CATEGORIES[0].id
-      };
-    }
-  };
-
-  // =============================================
-  // Theme
-  // =============================================
-  const applyTheme = (theme) => {
-    state.theme = theme;
-    document.documentElement.setAttribute('data-theme', theme === 'light' ? '' : theme);
-    document.querySelectorAll('.theme-btn').forEach(btn => {
-      const isActive = btn.dataset.theme === theme;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    });
-    Params.set('theme', theme);
-  };
-
-  // =============================================
-  // Copy to Clipboard
-  // =============================================
-  const copyToClipboard = async (text, btn) => {
-    const origHTML = btn.innerHTML;
-    const origLabel = btn.getAttribute('aria-label');
-    const showConfirm = () => {
-      btn.innerHTML = '<span aria-hidden="true">✓</span>';
-      btn.setAttribute('aria-label', 'Copied!');
-      setTimeout(() => {
-        btn.innerHTML = origHTML;
-        btn.setAttribute('aria-label', origLabel);
-      }, 1500);
-    };
-    try {
-      await navigator.clipboard.writeText(text);
-      showConfirm();
-    } catch {
-      // Fallback for older browsers
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch {}
-      document.body.removeChild(ta);
-      showConfirm();
-    }
-  };
-
-  // =============================================
-  // Render: Phrase Cards
-  // =============================================
-  const createPhraseCard = (phrase, category) => {
-    const card = document.createElement('article');
-    card.className = 'phrase-card';
-    card.setAttribute('role', 'listitem');
-
-    const accent = document.createElement('div');
-    accent.className = 'phrase-card__accent';
-    accent.style.backgroundColor = category.color;
-
-    const text = document.createElement('div');
-    text.className = 'phrase-card__text';
-    text.textContent = phrase;
-
-    const actions = document.createElement('div');
-    actions.className = 'phrase-card__actions';
-
-    // Speak button
-    if (Voice.isAvailable) {
-      const speakBtn = document.createElement('button');
-      speakBtn.className = 'btn btn-speak';
-      speakBtn.setAttribute('aria-label', `Speak: ${phrase}`);
-      speakBtn.innerHTML = '<span aria-hidden="true">🔊</span> Speak';
-      speakBtn.addEventListener('click', () => Voice.speak(phrase));
-      actions.appendChild(speakBtn);
-    }
-
-    // Show button
-    const showBtn = document.createElement('button');
-    showBtn.className = 'btn btn-show';
-    showBtn.setAttribute('aria-label', `Show fullscreen: ${phrase}`);
-    showBtn.innerHTML = '<span aria-hidden="true">📱</span> Show';
-    showBtn.addEventListener('click', () => showFullscreen(phrase, category));
-
-    const spacer = document.createElement('span');
-    spacer.className = 'spacer';
-    spacer.setAttribute('aria-hidden', 'true');
-
-    // Download button
-    const dlBtn = document.createElement('button');
-    dlBtn.className = 'btn-download';
-    dlBtn.setAttribute('aria-label', `Download card: ${phrase}`);
-    dlBtn.setAttribute('title', 'Download as image');
-    dlBtn.innerHTML = '<span aria-hidden="true">💾</span>';
-    dlBtn.addEventListener('click', async () => {
-      dlBtn.disabled = true;
-      dlBtn.innerHTML = '<span aria-hidden="true">⏳</span>';
-      try {
-        await Export.download(phrase, category);
-      } finally {
-        dlBtn.disabled = false;
-        dlBtn.innerHTML = '<span aria-hidden="true">💾</span>';
-      }
-    });
-
-    // Keyboard: Enter = Speak, Shift+Enter = Show
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey && Voice.isAvailable) {
-        e.preventDefault();
-        Voice.speak(phrase);
-      } else if (e.key === 'Enter' && e.shiftKey) {
-        e.preventDefault();
-        showFullscreen(phrase, category);
-      }
-    });
-
-    // Copy button (icon-only)
-    const copyBtn = document.createElement('button');
-    copyBtn.className = 'btn-copy';
-    copyBtn.setAttribute('aria-label', `Copy text: ${phrase}`);
-    copyBtn.setAttribute('title', 'Copy text to clipboard');
-    copyBtn.innerHTML = '<span aria-hidden="true">📋</span>';
-    copyBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      copyToClipboard(phrase, copyBtn);
-    });
-
-    actions.appendChild(showBtn);
-    actions.appendChild(spacer);
-    actions.appendChild(copyBtn);
-    actions.appendChild(dlBtn);
-    card.appendChild(accent);
-    card.appendChild(text);
-    card.appendChild(actions);
-
-    return card;
-  };
-
-  const renderPhraseGrid = (categoryId) => {
-    const gridEl = document.getElementById('phrase-grid');
-    if (!gridEl) return;
-    gridEl.innerHTML = '';
-
-    const category = CATEGORIES.find(c => c.id === categoryId);
-    if (!category) return;
-
-    // Section header
-    const header = document.getElementById('section-header');
-    if (header) {
-      const emojiEl = header.querySelector('.section-header__emoji');
-      const titleEl = header.querySelector('.section-header__title');
-      const barEl = header.querySelector('.section-header__bar');
-      if (emojiEl) emojiEl.textContent = category.emoji;
-      if (titleEl) titleEl.textContent = category.label;
-      if (barEl) barEl.style.backgroundColor = category.color;
-    }
-
-    category.phrases.forEach(phrase => {
-      gridEl.appendChild(createPhraseCard(phrase, category));
-    });
-  };
-
-  // =============================================
-  // Category Selection
-  // =============================================
-  const selectCategory = (categoryId) => {
-    state.activeCategoryId = categoryId;
-    Params.set('cat', categoryId);
-
-    // Update tabs
-    document.querySelectorAll('.cat-tab').forEach(tab => {
-      tab.classList.toggle('active', tab.dataset.cat === categoryId);
-      tab.setAttribute('aria-selected', tab.dataset.cat === categoryId ? 'true' : 'false');
-    });
-
-    // Update sidebar
-    document.querySelectorAll('.sidebar__nav-item').forEach(item => {
-      item.classList.toggle('active', item.dataset.cat === categoryId);
-    });
-
-    renderPhraseGrid(categoryId);
-
-    // Scroll active tab into view
-    const activeTab = document.querySelector(`.cat-tab[data-cat="${categoryId}"]`);
-    if (activeTab) {
-      activeTab.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
-    }
-  };
-
-  // =============================================
-  // Fullscreen Display Mode
-  // =============================================
-  const showFullscreen = (phrase, category) => {
-    const overlay = document.getElementById('fullscreen-overlay');
-    const textEl = document.getElementById('fullscreen-overlay__text');
-    if (!overlay || !textEl) return;
-
-    overlay.style.backgroundColor = category.colorLight;
-    overlay.style.color = category.colorDark || category.color;
-    textEl.textContent = phrase;
-
-    overlay.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-
-    // Speak automatically
-    Voice.speak(phrase);
-
-    // Focus for accessibility
-    overlay.focus();
-  };
-
-  const dismissFullscreen = () => {
-    const overlay = document.getElementById('fullscreen-overlay');
-    if (!overlay) return;
-    overlay.classList.add('hidden');
-    document.body.style.overflow = '';
-    Voice.cancel();
-  };
-
-  // =============================================
-  // Settings Panel
-  // =============================================
-  const openSettings = () => {
-    const panel = document.getElementById('settings-panel');
-    if (!panel) return;
-    panel.classList.remove('hidden');
-    panel.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-
-    // Focus first interactive element
-    const firstInput = panel.querySelector('select, button, input');
-    if (firstInput) firstInput.focus();
-  };
-
-  const closeSettings = () => {
-    const panel = document.getElementById('settings-panel');
-    if (!panel) return;
-    panel.classList.add('hidden');
-    panel.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-
-    // Return focus to settings button
-    const settingsBtn = document.getElementById('settings-btn');
-    if (settingsBtn) settingsBtn.focus();
-  };
-
-  // =============================================
-  // Voice Settings
-  // =============================================
-  const populateVoiceSelect = () => {
-    const select = document.getElementById('voice-select');
-    if (!select) return;
-
-    const voices = Voice.getVoices();
-    const currentURI = Voice.getSelectedVoiceURI();
-    select.innerHTML = '<option value="">Default voice</option>';
-
-    voices.forEach(voice => {
-      const option = document.createElement('option');
-      option.value = voice.voiceURI;
-      option.textContent = `${voice.name} (${voice.lang})`;
-      option.selected = voice.voiceURI === currentURI;
-      select.appendChild(option);
-    });
-  };
-
-  // =============================================
-  // Card Builder
-  // =============================================
-  const BUILDER_COLORS = [
-    { color: '#C0583A', light: '#F7EAE5' },
-    { color: '#B07C1A', light: '#F7EDD8' },
-    { color: '#4E7240', light: '#E7F0E3' },
-    { color: '#5A7080', light: '#E5EDF1' },
-    { color: '#7A5088', light: '#F0E8F3' },
-    { color: '#3A7270', light: '#E3EDEC' },
-    { color: '#76543E', light: '#F0E8E0' },
-    { color: '#555555', light: '#EEEEEE' }
-  ];
-
-  const renderBuilder = () => {
-    const container = document.getElementById('builder-colors');
-    if (!container) return;
-    container.innerHTML = '';
-
-    BUILDER_COLORS.forEach(({ color, light }, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'color-swatch' + (i === 0 ? ' selected' : '');
-      btn.style.backgroundColor = color;
-      btn.setAttribute('aria-label', `Select colour ${color}`);
-      btn.dataset.color = color;
-      btn.dataset.light = light;
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
-        btn.classList.add('selected');
-        state.builderColor = color;
-        state.builderColorLight = light;
-        updateBuilderPreview();
-      });
-      container.appendChild(btn);
-    });
-  };
-
-  const updateBuilderPreview = () => {
-    const input = document.getElementById('builder-text');
-    const preview = document.getElementById('builder-preview-text');
-    if (!input || !preview) return;
-    const text = input.value.trim();
-    preview.textContent = text || 'Your phrase will appear here...';
-
-    const previewArea = document.getElementById('builder-preview');
-    if (previewArea) {
-      previewArea.style.backgroundColor = state.builderColorLight;
-      previewArea.style.borderLeft = `4px solid ${state.builderColor}`;
-    }
-    // The preview background is always a light colour, so keep the text dark
-    // and readable regardless of the app theme (matches the exported card).
-    preview.style.color = text ? '#1A0F0A' : state.builderColor;
-  };
-
-  // =============================================
-  // View switching
-  // =============================================
-  const setView = (view) => {
-    state.view = view;
-    if (view === 'builder') {
-      document.body.classList.add('view-builder');
-    } else {
-      document.body.classList.remove('view-builder');
-    }
-  };
-
-  // =============================================
-  // Settings persistence via URL
-  // =============================================
-  const saveSettings = () => {
-    const voiceSelect = document.getElementById('voice-select');
-    const rateSlider = document.getElementById('rate-slider');
-    const volSlider = document.getElementById('vol-slider');
-
-    if (voiceSelect) {
-      Voice.setVoiceByURI(voiceSelect.value);
-      Params.set('voice', voiceSelect.value);
-    }
-    if (rateSlider) {
-      Voice.setRate(rateSlider.value);
-      Params.set('rate', rateSlider.value);
-    }
-    if (volSlider) {
-      Voice.setVolume(volSlider.value);
-      Params.set('vol', volSlider.value);
-    }
-  };
-
-  // =============================================
-  // Trap focus in modals
-  // =============================================
-  const trapFocus = (element, event) => {
-    const focusableEls = element.querySelectorAll(
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    );
-    const firstEl = focusableEls[0];
-    const lastEl = focusableEls[focusableEls.length - 1];
-
-    if (event.key === 'Tab') {
-      if (event.shiftKey) {
-        if (document.activeElement === firstEl) {
-          event.preventDefault();
-          lastEl.focus();
-        }
-      } else {
-        if (document.activeElement === lastEl) {
-          event.preventDefault();
-          firstEl.focus();
-        }
-      }
-    }
-    if (event.key === 'Escape') {
-      closeSettings();
-      dismissFullscreen();
-    }
-  };
-
-  // =============================================
-  // Register Service Worker
-  // =============================================
-  const registerSW = () => {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(err => {
-        console.warn('Service worker registration failed:', err);
-      });
-    }
-  };
-
-  // =============================================
-  // Init
-  // =============================================
-  const init = () => {
-    const params = Params.read();
-
-    // Apply saved theme
-    applyTheme(params.theme);
-
-    // Init voice module
-    Voice.init();
-
-    // Apply saved voice settings after loading
-    const applyVoiceSettings = () => {
-      if (params.voice) Voice.setVoiceByURI(params.voice);
-      Voice.setRate(params.rate);
-      Voice.setVolume(params.vol);
-
-      const rateSlider = document.getElementById('rate-slider');
-      const rateValue = document.getElementById('rate-value');
-      const volSlider = document.getElementById('vol-slider');
-      const volValue = document.getElementById('vol-value');
-
-      if (rateSlider) { rateSlider.value = params.rate; }
-      if (rateValue) { rateValue.textContent = params.rate + 'x'; }
-      if (volSlider) { volSlider.value = params.vol; }
-      if (volValue) { volValue.textContent = Math.round(params.vol * 100) + '%'; }
-
-      populateVoiceSelect();
-    };
-
-    applyVoiceSettings();
-    Voice.onVoicesChanged(populateVoiceSelect);
-
-    // Set initial category
-    const initialCat = CATEGORIES.find(c => c.id === params.cat) ? params.cat : CATEGORIES[0].id;
-    selectCategory(initialCat);
-
-    // Render builder colors
-    renderBuilder();
-    updateBuilderPreview();
-
-    // ---- Event Listeners ----
-
-    // Category tabs (mobile)
-    document.querySelectorAll('.cat-tab').forEach(tab => {
-      tab.addEventListener('click', () => selectCategory(tab.dataset.cat));
-    });
-
-    // Sidebar nav (desktop)
-    document.querySelectorAll('.sidebar__nav-item').forEach(item => {
-      if (item.dataset.cat) {
-        item.addEventListener('click', () => {
-          setView('phrases');
-          selectCategory(item.dataset.cat);
-        });
-      }
-    });
-
-    // Make Your Own button
-    document.querySelectorAll('[data-action="open-builder"]').forEach(btn => {
-      btn.addEventListener('click', () => setView('builder'));
-    });
-
-    // Back from builder
-    const backBtn = document.getElementById('builder-back');
-    if (backBtn) {
-      backBtn.addEventListener('click', () => setView('phrases'));
-    }
-
-    // Settings open
-    const settingsBtn = document.getElementById('settings-btn');
-    if (settingsBtn) {
-      settingsBtn.addEventListener('click', openSettings);
-    }
-
-    // Settings close
-    const settingsClose = document.getElementById('settings-close');
-    if (settingsClose) {
-      settingsClose.addEventListener('click', closeSettings);
-    }
-
-    // Settings backdrop
-    const settingsBackdrop = document.querySelector('.settings-backdrop');
-    if (settingsBackdrop) {
-      settingsBackdrop.addEventListener('click', closeSettings);
-    }
-
-    // Settings panel keyboard
-    const settingsPanel = document.getElementById('settings-panel');
-    if (settingsPanel) {
-      settingsPanel.addEventListener('keydown', (e) => trapFocus(settingsPanel, e));
-    }
-
-    // Theme buttons
-    document.querySelectorAll('.theme-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
-    });
-
-    // Voice select
-    const voiceSelect = document.getElementById('voice-select');
-    if (voiceSelect) {
-      voiceSelect.addEventListener('change', () => {
-        Voice.setVoiceByURI(voiceSelect.value);
-        Params.set('voice', voiceSelect.value);
-      });
-    }
-
-    // Rate slider
-    const rateSlider = document.getElementById('rate-slider');
-    const rateValue = document.getElementById('rate-value');
-    if (rateSlider) {
-      rateSlider.addEventListener('input', () => {
-        const v = parseFloat(rateSlider.value).toFixed(2);
-        Voice.setRate(v);
-        Params.set('rate', v);
-        if (rateValue) rateValue.textContent = v + 'x';
-      });
-    }
-
-    // Volume slider
-    const volSlider = document.getElementById('vol-slider');
-    const volValue = document.getElementById('vol-value');
-    if (volSlider) {
-      volSlider.addEventListener('input', () => {
-        const v = parseFloat(volSlider.value).toFixed(2);
-        Voice.setVolume(v);
-        Params.set('vol', v);
-        if (volValue) volValue.textContent = Math.round(v * 100) + '%';
-      });
-    }
-
-    // Fullscreen overlay dismiss
-    const fullscreenOverlay = document.getElementById('fullscreen-overlay');
-    if (fullscreenOverlay) {
-      fullscreenOverlay.addEventListener('click', dismissFullscreen);
-      fullscreenOverlay.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          dismissFullscreen();
-        }
-      });
-    }
-
-    // Fullscreen copy button
-    const fullscreenCopyBtn = document.getElementById('fullscreen-overlay__copy');
-    if (fullscreenCopyBtn) {
-      fullscreenCopyBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const text = document.getElementById('fullscreen-overlay__text')?.textContent?.trim();
-        if (text) copyToClipboard(text, fullscreenCopyBtn);
-      });
-    }
-
-    // Builder text input
-    const builderText = document.getElementById('builder-text');
-    if (builderText) {
-      builderText.addEventListener('input', updateBuilderPreview);
-    }
-
-    // Builder copy
-    const builderCopy = document.getElementById('builder-copy');
-    if (builderCopy) {
-      builderCopy.addEventListener('click', () => {
-        const text = document.getElementById('builder-text')?.value?.trim();
-        if (text) copyToClipboard(text, builderCopy);
-      });
-    }
-
-    // Builder speak
-    const builderSpeak = document.getElementById('builder-speak');
-    if (builderSpeak) {
-      builderSpeak.addEventListener('click', () => {
-        const text = document.getElementById('builder-text')?.value?.trim();
-        if (text) Voice.speak(text);
-      });
-    }
-
-    // Builder show fullscreen (no download needed)
-    const builderShow = document.getElementById('builder-show');
-    if (builderShow) {
-      builderShow.addEventListener('click', () => {
-        const text = document.getElementById('builder-text')?.value?.trim();
-        if (!text) {
-          alert('Please enter a phrase first.');
-          return;
-        }
-        showFullscreen(text, {
-          colorLight: state.builderColorLight,
-          color: state.builderColor,
-          colorDark: state.builderColor
-        });
-      });
-    }
-
-    // Builder download
-    const builderDownload = document.getElementById('builder-download');
-    if (builderDownload) {
-      builderDownload.addEventListener('click', async () => {
-        const text = document.getElementById('builder-text')?.value?.trim();
-        if (!text) {
-          alert('Please enter a phrase first.');
-          return;
-        }
-        builderDownload.disabled = true;
-        const origText = builderDownload.textContent;
-        builderDownload.textContent = 'Creating...';
-        try {
-          const canvas = await Export.buildCustomCanvas(text, state.builderColor, state.builderColorLight);
-          const link = document.createElement('a');
-          const slug = text.replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 30);
-          link.download = `commcard-custom-${slug}.png`;
-          link.href = canvas.toDataURL('image/png');
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-        } catch (e) {
-          console.error('Builder export failed:', e);
-          alert('Sorry, the download could not be created.');
-        } finally {
-          builderDownload.disabled = false;
-          builderDownload.textContent = origText;
-        }
-      });
-    }
-
-    // Dark mode auto-detect
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    if (prefersDark.matches && params.theme === 'light') {
-      applyTheme('dark');
-    }
-    prefersDark.addEventListener('change', (e) => {
-      if (state.theme !== 'high-contrast') {
-        applyTheme(e.matches ? 'dark' : 'light');
-      }
-    });
-
-    // Register PWA service worker
-    registerSW();
-  };
-
-  // Run on DOM ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  'use strict'
+  const $ = (s, el = document) => el.querySelector(s)
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)]
+  const root = document.documentElement
+
+  /* c: solid colour, tint: pale background, ink: words on the pale background */
+  const LOOKS = {
+    'right-now': { name: 'Plum', c: '#8E3F7A', tint: '#F7E6F1', ink: '#5A1F4B' },
+    'low-battery': { name: 'Gold', c: '#8A5A00', tint: '#FFF0CC', ink: '#573800' },
+    'setting-the-scene': { name: 'Teal', c: '#1B6F7D', tint: '#DDF1F4', ink: '#0D4550' },
+    'out-in-the-world': { name: 'Blue', c: '#2F6F9E', tint: '#DCEBF6', ink: '#17405F' },
+    'explaining-me': { name: 'Navy', c: '#344982', tint: '#E2E8F6', ink: '#1D2550' },
+    'at-appointments': { name: 'Green', c: '#2F7050', tint: '#DDF0E6', ink: '#17442E' },
   }
-})();
+  const paint = (el, l) => { el.style.setProperty('--c', l.c); el.style.setProperty('--tint', l.tint); el.style.setProperty('--ink-c', l.ink) }
+
+  // --- Settings: kept on this device only ----------------------------------
+  const KEY = 'commcard'
+  const params = new URLSearchParams(location.search)
+  let saved = {}
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {} } catch { /* private mode */ }
+  const num = (v, lo, hi, d) => { const n = parseFloat(v); return n >= lo && n <= hi ? n : d }
+  Voice.opts.uri = params.get('voice') || saved.voice || ''
+  Voice.opts.rate = num(params.get('rate') ?? saved.rate, 0.5, 1.5, 0.85)
+  Voice.opts.volume = num(params.get('vol') ?? saved.vol, 0, 1, 1)
+  const keep = (patch) => {
+    saved = { ...saved, ...patch }
+    try { localStorage.setItem(KEY, JSON.stringify(saved)) } catch { /* works until closed */ }
+  }
+
+  const setTheme = (t, save) => {
+    root.dataset.theme = t
+    $('meta[name="theme-color"]').content = { light: '#FFFFFF', dark: '#1A2147' }[t] ?? '#000000'
+    $$('#themes button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.theme === t))
+    if (save) keep({ theme: t })
+  }
+  const themes = ['light', 'dark', 'high-contrast']
+  setTheme(themes.includes(root.dataset.theme) ? root.dataset.theme : 'light')
+  $$('#themes button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.theme, true)))
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (e) => { if (!saved.theme) setTheme(e.matches ? 'dark' : 'light') })
+
+  root.classList.toggle('no-speech', !Voice.ok)
+
+  // --- Saying it -----------------------------------------------------------
+  /* Each speak button turns into a stop button while it is talking. */
+  const say = (btn, text) => {
+    if (btn.classList.contains('is-on')) return Voice.stop()
+    const use = $('use', btn)
+    const label = $('span', btn)
+    const was = label?.textContent
+    const set = (on) => {
+      btn.classList.toggle('is-on', on)
+      use.setAttribute('href', on ? '#i-stop' : '#i-speak')
+      if (label) label.textContent = on ? 'Stop' : was
+    }
+    Voice.speak(text, () => set(false))
+    set(true)
+  }
+
+  // --- The phrases ---------------------------------------------------------
+  const groups = $$('.group')
+  groups.forEach((g) => {
+    const look = LOOKS[g.id]
+    paint(g, look)
+    paint($(`.cat[data-cat="${g.id}"]`), look)
+    $$('li', g).forEach((li) => {
+      const text = li.textContent.trim()
+      const show = document.createElement('button')
+      show.type = 'button'
+      show.className = 'phrase'
+      show.textContent = text
+      show.addEventListener('click', () => open(text, look))
+      li.replaceChildren(show)
+      if (!Voice.ok) return
+      const talk = document.createElement('button')
+      talk.type = 'button'
+      talk.className = 'talk'
+      talk.setAttribute('aria-label', `Say out loud: ${text}`)
+      talk.innerHTML = '<svg aria-hidden="true"><use href="#i-speak"/></svg>'
+      talk.addEventListener('click', () => say(talk, text))
+      li.append(talk)
+    })
+  })
+
+  const make = $('#make')
+  const pick = (id, move) => {
+    Voice.stop()
+    make.hidden = true
+    document.body.classList.remove('making')
+    groups.forEach((g) => { g.hidden = g.id !== id })
+    $$('.cat').forEach((b) => (b.dataset.cat === id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')))
+    if (move) { const p = new URLSearchParams(location.search); p.set('cat', id); try { history.replaceState(null, '', `?${p}`) } catch { /* embedded */ } }
+  }
+  $$('.cat').forEach((b) => b.addEventListener('click', () => pick(b.dataset.cat, true)))
+  pick(LOOKS[params.get('cat')] ? params.get('cat') : 'right-now')
+
+  // --- Showing it big ------------------------------------------------------
+  const show = $('#show')
+  const words = $('#show-text')
+  let now = null
+  let lock = null
+
+  const fit = () => {
+    if (!show.open) return
+    let size = Math.min(innerWidth * 0.17, innerHeight * 0.2, 150)
+    const over = () => words.scrollHeight > words.clientHeight + 1 || words.scrollWidth > words.clientWidth + 1
+    do { words.style.fontSize = `${size}px`; size -= 2 } while (size > 22 && over())
+  }
+  const open = (text, look) => {
+    Voice.stop()
+    now = { text, look }
+    ;[$('#show-copy'), $('#show-save')].forEach((b) => { clearTimeout(b.timer); if (b.dataset.was) b.textContent = b.dataset.was })
+    paint(show, look)
+    words.textContent = text
+    show.showModal()
+    fit()
+    document.fonts?.ready.then(fit)
+    // Keep the screen awake while someone else reads it.
+    navigator.wakeLock?.request('screen').then((l) => { if (show.open) lock = l; else l.release() }).catch(() => {})
+  }
+  addEventListener('resize', fit)
+  show.addEventListener('close', () => { Voice.stop(); lock?.release().catch(() => {}); lock = null })
+  $('#show-close').addEventListener('click', () => show.close())
+  $('#show-speak').addEventListener('click', (e) => say(e.currentTarget, now.text))
+
+  const flash = (btn, text) => {
+    const was = btn.dataset.was ?? (btn.dataset.was = btn.textContent)
+    btn.textContent = text
+    clearTimeout(btn.timer)
+    btn.timer = setTimeout(() => { btn.textContent = was }, 1800)
+  }
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true } catch { /* older browsers */ }
+    const t = document.createElement('textarea')
+    t.value = text
+    t.style.cssText = 'position:fixed;opacity:0'
+    show.append(t)
+    t.select()
+    let ok = false
+    try { ok = document.execCommand('copy') } catch { /* blocked */ }
+    t.remove()
+    return ok
+  }
+  $('#show-copy').addEventListener('click', async (e) => { const b = e.currentTarget; flash(b, (await copy(now.text)) ? 'Copied' : 'Copying is blocked here') })
+  $('#show-save').addEventListener('click', async (e) => {
+    const b = e.currentTarget
+    try { await Picture.save(now.text, now.look); flash(b, 'Saved') } catch { flash(b, "That didn't work") }
+  })
+
+  // --- Make a card ---------------------------------------------------------
+  const text = $('#make-text')
+  let colour = 'right-now'
+  const typed = () => text.value.trim()
+  const swatches = $('#make-colours')
+  Object.entries(LOOKS).forEach(([id, l]) => {
+    const b = document.createElement('button')
+    b.type = 'button'
+    paint(b, l)
+    b.setAttribute('aria-label', l.name)
+    b.setAttribute('aria-pressed', id === colour)
+    b.addEventListener('click', () => {
+      colour = id
+      paint(make, l)
+      $$('button', swatches).forEach((s) => s.setAttribute('aria-pressed', s === b))
+    })
+    swatches.append(b)
+  })
+  paint(make, LOOKS[colour])
+  text.addEventListener('input', () => { $('#make-show').disabled = $('#make-speak').disabled = !typed() })
+  $('#make-show').addEventListener('click', () => open(typed(), LOOKS[colour]))
+  $('#make-speak').addEventListener('click', (e) => say(e.currentTarget, typed()))
+  $('#open-make').addEventListener('click', () => {
+    Voice.stop()
+    groups.forEach((g) => { g.hidden = true })
+    $$('.cat').forEach((b) => b.removeAttribute('aria-current'))
+    make.hidden = false
+    document.body.classList.add('making')
+    scrollTo(0, 0)
+    text.focus()
+  })
+  $('#make-back').addEventListener('click', () => pick('right-now', true))
+
+  // --- Settings panel ------------------------------------------------------
+  const settings = $('#settings')
+  const voice = $('#voice')
+  const rate = $('#rate')
+  const vol = $('#vol')
+  const labels = () => { $('#rate-out').textContent = `${Math.round(rate.value * 100)}%`; $('#vol-out').textContent = `${Math.round(vol.value * 100)}%` }
+  const fillVoices = () => {
+    const vs = Voice.list()
+    voice.replaceChildren(...(vs.length ? vs : [{ name: 'Default voice', voiceURI: '', lang: '' }]).map((v) => new Option(v.lang ? `${v.name} (${v.lang})` : v.name, v.voiceURI, false, v.voiceURI === Voice.opts.uri)))
+  }
+  rate.value = Voice.opts.rate
+  vol.value = Voice.opts.volume
+  labels()
+  fillVoices()
+  Voice.onVoices(fillVoices)
+  voice.addEventListener('change', () => { Voice.opts.uri = voice.value; keep({ voice: voice.value }) })
+  rate.addEventListener('input', () => { Voice.opts.rate = +rate.value; keep({ rate: +rate.value }); labels() })
+  vol.addEventListener('input', () => { Voice.opts.volume = +vol.value; keep({ vol: +vol.value }); labels() })
+  $('#voice-test').addEventListener('click', (e) => say(e.currentTarget, 'This is how I sound.'))
+  $('#open-settings').addEventListener('click', () => settings.showModal())
+  $('#settings-close').addEventListener('click', () => settings.close())
+  settings.addEventListener('close', () => Voice.stop())
+  settings.addEventListener('click', (e) => { if (e.target === settings) settings.close() }) // the dimmed area
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {})
+})()

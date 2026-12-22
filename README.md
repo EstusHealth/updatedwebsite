@@ -48,6 +48,11 @@ Every page is plain HTML before any JavaScript runs. The build stops if a page h
 - Facts about the practice (for Google and AI): the JSON block in `index.html`, `/ai` and `public/llms.txt`
 - When a page changes in a real way, update its `lastmod` in `src/lib/routes.js`
 
+## CommCard
+
+The app is plain files in `public/commcard/`, with no build step. The phrases are the `<li>` lines in its `index.html`: edit, add or remove a line and the app follows.
+**After any change in that folder, change the `CACHE` name at the top of `sw.js`**, or people who already have the app keep the old one.
+
 ## The film
 
 The slow motion panel on the home page is `src/components/Film.jsx`. The words and scene times are at the top of that file.

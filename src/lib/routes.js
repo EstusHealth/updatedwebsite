@@ -56,7 +56,7 @@ export const ROUTES = [
   { path: '/resources/late-autism-diagnosis', label: 'Late Autism Diagnosis', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
   { path: '/resources/executive-function-complex-health', label: 'Executive Function & Complex Health', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
   { path: '/resources/eds-hsd', label: 'EDS & HSD', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
-  { path: '/resources/commcard', label: 'CommCard', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
+  { path: '/resources/commcard', label: 'CommCard', group: 'Free Resources', priority: 0.6, lastmod: '2026-12-22' },
   { path: '/resources/lexicon', label: 'The Shared Lexicon', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
   { path: '/resources/open-loops', label: 'Open Loops', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
   { path: '/resources/second-brain', label: 'Second Brain', group: 'Free Resources', priority: 0.6, lastmod: '2026-07-12' },
@@ -75,7 +75,7 @@ export const ROUTES = [
   { path: '/resources/boundary-style-quiz', label: 'Boundary Style Quiz', group: 'Quizzes', priority: 0.7, lastmod: '2026-07-18' },
 
   // Standalone apps: plain static HTML in public/, not React routes.
-  { path: '/commcard/', label: 'CommCard App', group: 'Apps', priority: 0.6, lastmod: '2026-07-02', prerender: false },
+  { path: '/commcard/', label: 'CommCard App', group: 'Apps', priority: 0.6, lastmod: '2026-12-22', prerender: false },
   { path: '/giveway/', label: 'Give Way! WA Road Rules Arcade', group: 'Apps', priority: 0.6, lastmod: '2026-07-25', prerender: false },
 ]
 

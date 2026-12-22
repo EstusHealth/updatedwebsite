@@ -1,85 +1,33 @@
-/* CommCard V3 - Service Worker */
-/* Cache-first strategy for full offline support */
+/* CommCard offline support. Change CACHE whenever any file here changes, or
+   people who already have the app keep the old one. */
+const CACHE = 'commcard-2027-1'
+const FILES = [
+  './', './index.html', './css/styles.css', './manifest.json',
+  './js/qrcode.min.js', './js/voice.js', './js/export.js', './js/app.js',
+  './icons/icon-192.png', './icons/icon-512.png',
+  '../fonts/gabarito.woff2', '../fonts/atkinson-next.woff2',
+]
 
-const CACHE_NAME = 'commcard-v3-3';
+self.addEventListener('install', (e) => {
+  // 'reload' skips the browser's own cache, so a new version is really new.
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()))
+})
 
-const PRECACHE_URLS = [
-  './',
-  './index.html',
-  './css/styles.css',
-  './js/phrases.js',
-  './js/voice.js',
-  './js/export.js',
-  './js/app.js',
-  './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
-];
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('commcard') && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  )
+})
 
-/* On install: cache all static assets */
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_URLS);
-    }).then(() => {
-      return self.skipWaiting();
-    })
-  );
-});
-
-/* On activate: delete old caches */
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames
-          .filter((name) => name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
-      );
-    }).then(() => {
-      return self.clients.claim();
-    })
-  );
-});
-
-/* On fetch: cache-first, network fallback */
-self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
-  if (event.request.method !== 'GET') return;
-
-  // Skip cross-origin requests (CDN scripts, fonts)
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) {
-    // For cross-origin requests: network-first, then cache
-    event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          if (response.ok) {
-            const cloned = response.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, cloned);
-            });
-          }
-          return response;
-        })
-        .catch(() => caches.match(event.request))
-    );
-    return;
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url)
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return
+  // The page itself: newest first, saved copy when offline.
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request).catch(() => caches.match('./index.html', { ignoreVary: true })))
+    return
   }
-
-  // For same-origin: cache-first
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-
-      return fetch(event.request).then((response) => {
-        if (!response.ok) return response;
-        const cloned = response.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, cloned);
-        });
-        return response;
-      });
-    })
-  );
-});
+  e.respondWith(caches.match(e.request, { ignoreSearch: true, ignoreVary: true }).then((hit) => hit || fetch(e.request)))
+})
