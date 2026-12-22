@@ -46,7 +46,7 @@ export default function DrivingOT() {
       <PageHero badge="Driving assessments coming soon" title="Driving is an occupation." accent="Train it like one."
         sub2="Free driving resources, built by occupational therapists in Perth."
         sub="Reading a handbook and reading a road are two different skills. These tools work on the second one: seeing the scene, spotting the hazard, and choosing the safe move before you are doing it at 60km/h."
-        photo={{ src: '/clips/driving-live.webp', alt: 'Nik driving, wearing sunglasses and an Estus shirt', w: 900, h: 900, live: { name: 'driving-live', label: 'Nik driving' } }}>
+        photo={{ src: '/clips/tesla-live.webp', alt: 'A grey Tesla from above, with clouds and trees reflected in its glass roof', w: 900, h: 900, live: { name: 'tesla-live', label: 'drone footage of a Tesla as Liam gets in' } }}>
         <Btn href={GIVEWAY_APP} big>Play Give Way!</Btn>
         <Btn to="/resources/learner-driver-quiz" variant="btn--alt" big>Learner Driver Quiz</Btn>
         <Btn href={DRIVING_WAITLIST} variant="btn--ghost" big>Join the waitlist</Btn>

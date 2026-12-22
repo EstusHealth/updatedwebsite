@@ -76,7 +76,7 @@ if someone has turned movement off.
 
 - Staff clips are `public/clips/<nik|nam|liam>-live.mp4`, 720 x 900. Each opens and closes on that person's headshot, so
   if you change a headshot, remake the clip.
-- The others (`gaming-*`, `lane`, `driving-live`) have a `.webp` still that is the clip's first frame.
+- The others (`gaming-*`, `lane`, `tesla-live`) have a `.webp` still that is the clip's first frame.
 - To stop one moving, swap `LivePortrait` for `Portrait`, or take the `<Live>` wrapper off the image.
 
 ## Clips and photos
