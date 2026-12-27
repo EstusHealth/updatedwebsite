@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { BOOK_PATH, SOCIALS } from '../lib/site'
+import { Link } from 'react-router-dom'
+import { BOOK_PATH } from '../lib/site'
 import { HOME_EPISODES as EPISODES } from '../lib/episodes'
 import { Btn, PlayIcon } from './Bits'
 
@@ -11,8 +12,6 @@ import { Btn, PlayIcon } from './Bits'
    Episodes live in lib/episodes.js. Nothing loads from YouTube until someone
    presses play.
    ========================================================================== */
-const YOUTUBE = SOCIALS.find((s) => s.icon === 'youtube').href
-
 export default function LatestMedia() {
   const [at, setAt] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -63,10 +62,10 @@ export default function LatestMedia() {
         <div className="wrap">
           <div className="stage-head">
             <h2 id="pick-title">Pick an episode</h2>
-            <a className="text-link" href={`${YOUTUBE}/videos`} target="_blank" rel="noopener">
-              All episodes on YouTube
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg>
-            </a>
+            <Link className="text-link" to="/events">
+              See all episodes
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+            </Link>
           </div>
           <div className="stage-picks" role="group" aria-labelledby="pick-title">
             {EPISODES.map((x, i) => (
