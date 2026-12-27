@@ -16,6 +16,18 @@ const MAIN = [
   { to: '/events', label: 'Media' },
 ]
 
+/* The phone menu: one button and six tiles, so it fits on one screen with
+   nothing to open or scroll. Services goes to the four services on the home
+   page. Keep it to six. */
+const TILES = [
+  { to: '/#services', label: 'Services' },
+  { to: '/contact#fees', label: 'Fees' },
+  { to: '/team', label: 'Team' },
+  { to: '/events', label: 'Media' },
+  { to: '/resources', label: 'Free tools' },
+  { to: '/clients', label: 'Client login' },
+]
+
 const Chev = () => <svg className="chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M1.5 1.5 6 6l4.5-4.5" /></svg>
 
 /* Start fetching a page as soon as someone points at a link to it. */
@@ -37,6 +49,7 @@ function Nav() {
   const [open, setOpen] = useState(false)
   const li = useRef(null)
   const btn = useRef(null)
+  const burger = useRef(null)
   const { pathname, hash } = useLocation()
 
   useEffect(() => { setDrawer(false); setOpen(false) }, [pathname, hash])
@@ -49,6 +62,13 @@ function Nav() {
     document.addEventListener('keydown', esc)
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('focusin', away); document.removeEventListener('keydown', esc) }
   }, [open])
+
+  useEffect(() => {
+    if (!drawer) return
+    const esc = (e) => { if (e.key === 'Escape') { setDrawer(false); burger.current?.focus() } }
+    document.addEventListener('keydown', esc)
+    return () => document.removeEventListener('keydown', esc)
+  }, [drawer])
 
   return (
     <header className="nav">
@@ -73,23 +93,24 @@ function Nav() {
           <Comfort />
           <NavLink className="icon-btn" to="/clients">Client login</NavLink>
           <Btn to={BOOK_PATH}>Get started</Btn>
-          <button type="button" className="icon-btn burger" aria-expanded={drawer} aria-controls="mnav" onClick={() => setDrawer((v) => !v)}>
+          <button ref={burger} type="button" className="icon-btn burger" aria-expanded={drawer} aria-controls="mnav" onClick={() => setDrawer((v) => !v)}>
             <svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">{drawer ? <path d="M3 1l14 14M17 1L3 15" /> : <path d="M1 2h18M1 8h18M1 14h18" />}</svg>
-            Menu
+            {drawer ? 'Close' : 'Menu'}
           </button>
         </div>
       </div>
 
-      <nav className="mnav wrap" id="mnav" aria-label="Mobile" hidden={!drawer}>
-        <div className="mnav-doors">
-          <Btn to={BOOK_PATH}>New here? Get started</Btn>
-          <Btn to="/clients" variant="btn--ghost">Current client? Log in</Btn>
+      <nav className="mnav" id="mnav" aria-label="Mobile" hidden={!drawer}>
+        <div className="wrap">
+          <Btn to={BOOK_PATH} big onClick={() => setDrawer(false)}>Get started</Btn>
+          <ul>
+            {TILES.map((t) => (
+              <li key={t.to}><Link to={t.to} aria-current={t.to === pathname ? 'page' : undefined} onClick={() => setDrawer(false)}>{t.label}</Link></li>
+            ))}
+          </ul>
         </div>
-        <ul>
-          {SERVICES.map((s) => <li key={s.to}><Link to={s.to}>{s.label}</Link></li>)}
-          {MAIN.map((m) => <li key={m.to}><Link to={m.to}>{m.label}</Link></li>)}
-        </ul>
       </nav>
+      {drawer && <div className="mnav-shade" aria-hidden="true" onClick={() => setDrawer(false)} />}
     </header>
   )
 }
