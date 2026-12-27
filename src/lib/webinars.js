@@ -11,8 +11,8 @@
    route in App.jsx. The newest ones also show on the home page and the
    resources hub through <LatestWebinars />.
 
-   A webinar with no page of its own has `videoOnly: true`. It plays on the
-   media page, and stays out of <LatestWebinars />.
+   `talk: true` means its page uses the shared design in
+   src/components/TalkPage.jsx. Those stay out of <LatestWebinars />.
    ========================================================================== */
 
 export const WEBINARS = [
@@ -56,8 +56,8 @@ export const WEBINARS = [
   },
   {
     slug: 'minecraft-third-space',
-    path: '/events?watch=minecraft-third-space',
-    videoOnly: true,
+    path: '/events/minecraft-server-for-therapy',
+    talk: true,
     tag: 'Webinar',
     title: 'Minecraft as a Third Space',
     subtitle: 'Setting up a neuroaffirming server for clients',
@@ -76,6 +76,6 @@ export const WEBINARS = [
 
 // Newest first, by the date the workshop ran.
 export const latestWebinars = (n = 2) =>
-  WEBINARS.filter((w) => !w.videoOnly).sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, n)
+  WEBINARS.filter((w) => !w.talk).sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, n)
 
 export const webinarBySlug = (slug) => WEBINARS.find((w) => w.slug === slug)

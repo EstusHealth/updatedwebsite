@@ -41,7 +41,7 @@ export default function Theatre({ video, start, onPart, onClose }) {
             <p>{video.line}</p>
             <p className="theatre-meta">With {video.guest}. {video.mins} minutes.</p>
             <div className="hero-cta">
-              {video.page && <Btn to={video.page}>Open the notes and tools</Btn>}
+              {video.page && <Btn to={video.page}>{video.talk || video.ep ? 'Read the main ideas' : 'Open the notes and tools'}</Btn>}
               <Btn href={`https://www.youtube.com/watch?v=${video.videoId}`} variant="btn--ghost">Watch on YouTube</Btn>
             </div>
           </div>

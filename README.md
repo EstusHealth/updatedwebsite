@@ -30,6 +30,7 @@ the sitemap or llms.txt, or a redirect points nowhere.
 | Colours, type, spacing, light and dim | `src/styles/tokens.css` |
 | Comfort settings | `src/lib/comfort.js`, `src/components/Comfort.jsx` |
 | Podcast episodes, on the media page and in the home page hero | `src/lib/episodes.js` |
+| The page for one episode or webinar | `src/pages/talks/` (words) and `src/components/TalkPage.jsx` (design) |
 | Instagram reels on the media page | `src/lib/reels.js` |
 | Video chapters, for the search and index on the media page | `src/lib/chapters.js` |
 | The "Where do I start?" finder | `src/components/Finder.jsx` |
@@ -40,6 +41,9 @@ the sitemap or llms.txt, or a redirect points nowhere.
 
 `/events?watch=ep-14` opens the media page with that video playing. Add `&t=460` to start at that second.
 Webinars use their slug, for example `/events?watch=boundary-setting`.
+
+Each video also has its own page, for example `/events/gaming-and-kids`. Add `?t=466` to start the video at that second.
+The "Read the best parts" words are edited for length and clarity. Never add anything that could point to a client, even without a name.
 
 ## Search engines and AI
 

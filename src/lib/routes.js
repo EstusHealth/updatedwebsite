@@ -49,6 +49,15 @@ export const ROUTES = [
   { path: '/events', label: 'Podcasts & Webinars', group: 'Events', priority: 0.8, lastmod: '2026-12-27' },
   { path: '/events/gaming-informed-therapy', label: 'Gaming-Informed Therapy Webinar', group: 'Events', priority: 0.7, lastmod: '2026-12-01' },
   { path: '/events/boundary-setting', label: 'Boundary Setting Webinar', group: 'Events', priority: 0.7, lastmod: '2026-12-01' },
+  { path: '/events/gaming-and-kids', label: 'Getting Kids Off Games Without a Fight', group: 'Events', priority: 0.7, lastmod: '2026-12-27' },
+  { path: '/events/building-independence', label: 'Helping Young People Build Independence', group: 'Events', priority: 0.7, lastmod: '2026-12-27' },
+  { path: '/events/new-parent-burnout', label: 'Early Signs of Parent Burnout', group: 'Events', priority: 0.7, lastmod: '2026-12-27' },
+  { path: '/events/spotting-stress-early', label: 'Spotting Stress Early', group: 'Events', priority: 0.7, lastmod: '2026-12-27' },
+  { path: '/events/minecraft-server-for-therapy', label: 'Setting Up a Safe Minecraft Server', group: 'Events', priority: 0.7, lastmod: '2026-12-27' },
+  { path: '/events/ot-mentors-and-networking', label: 'Mentors and Networking for OTs', group: 'Events', priority: 0.7, lastmod: '2026-12-27' },
+  { path: '/events/leading-allied-health-teams', label: 'Leading an Allied Health Team', group: 'Events', priority: 0.7, lastmod: '2026-12-27' },
+  { path: '/events/allied-health-referrals', label: 'Getting Allied Health Referrals', group: 'Events', priority: 0.7, lastmod: '2026-12-27' },
+  { path: '/events/building-an-ot-practice', label: 'Building an OT Practice That Lasts', group: 'Events', priority: 0.7, lastmod: '2026-12-27' },
 
   // Guides and tools
   { path: '/resources', label: 'Free Resources', group: 'Free Resources', priority: 0.7, lastmod: '2026-12-22' },

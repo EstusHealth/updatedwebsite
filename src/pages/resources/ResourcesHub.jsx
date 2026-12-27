@@ -38,13 +38,24 @@ const DRIVING = [
   { name: 'Why driving is an OT thing', tag: 'Driving', desc: 'Scanning, predicting, deciding and moving all at once, with the sensory load of a live road on top.', to: '/resources/driving-ot', guide: true },
 ]
 
+/* Podcast episodes and webinars with a page of their own that suit clients and
+   families. The ones for health professionals are on the media page. */
+const VIDEOS = [
+  ['Getting off games without a fight', '/events/gaming-and-kids', 'Gaming', 'Why stopping is so hard, and a simple buffer to try before dinner or homework.'],
+  ['Helping a young person become independent', '/events/building-independence', 'Independence', 'Do it with them, not for them. How small wins add up.'],
+  ['Early signs of parent burnout', '/events/new-parent-burnout', 'Burnout', 'What to notice before you hit the wall, and small ways to get routines back.'],
+  ['Spotting stress when "I\'m fine" is the answer', '/events/spotting-stress-early', 'Stress', 'What to look at when someone can\'t feel stress building, or can\'t say it.'],
+  ['A safe Minecraft server for kids', '/events/minecraft-server-for-therapy', 'Gaming', 'Java or Bedrock, rules kids help write, and how to keep it safe.'],
+]
+
 const ALL = [
   ...QUIZZES.map(([name, to, tag, desc]) => ({ kind: 'Quiz', name, to, tag, desc })),
   ...GUIDES.map(([name, to, tag, mins, desc]) => ({ kind: 'Guide', name, to, tag, mins, desc })),
+  ...VIDEOS.map(([name, to, tag, desc]) => ({ kind: 'Video', name, to, tag, desc })),
   ...TOOLS.map((t) => ({ kind: 'Tool', name: t.name, tag: t.tag, desc: t.desc, ...t.primary })),
   ...DRIVING.map((d) => ({ kind: d.guide ? 'Guide' : 'Tool', ...d })),
 ]
-const KINDS = [['', 'Everything'], ['Quiz', 'Quizzes'], ['Guide', 'Guides'], ['Tool', 'Tools']]
+const KINDS = [['', 'Everything'], ['Quiz', 'Quizzes'], ['Guide', 'Guides'], ['Video', 'Videos'], ['Tool', 'Tools']]
 
 function Library() {
   const [kind, setKind] = useState('')
@@ -59,7 +70,7 @@ function Library() {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 24px', alignItems: 'center', marginBottom: 14 }}>
         <label className="sr" htmlFor="find">Search the free tools</label>
         <input id="find" className="search" type="search" placeholder="Try sleep, PDA or driving" value={q} onChange={(e) => setQ(e.target.value)} />
-        <div className="seg" role="group" aria-label="Show" style={{ flex: '1 1 380px', maxWidth: 520 }}>
+        <div className="seg seg--kinds" role="group" aria-label="Show" style={{ flex: '1 1 380px', maxWidth: 520 }}>
           {KINDS.map(([k, label]) => <button key={label} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>{label}</button>)}
         </div>
       </div>

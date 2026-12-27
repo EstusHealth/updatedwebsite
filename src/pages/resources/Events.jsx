@@ -21,7 +21,7 @@ const EVENTBRITE = 'https://www.eventbrite.com.au/o/estus-health'
 const YOUTUBE = SOCIALS.find((s) => s.icon === 'youtube').href
 
 const webinars = WEBINARS.map((w) => ({
-  ...w, kind: 'Webinar', guest: w.presenter.replace('&', 'and'), mins: Math.round(w.secs / 60), img: w.still, page: w.videoOnly ? null : w.path,
+  ...w, kind: 'Webinar', guest: w.presenter.replace('&', 'and'), mins: Math.round(w.secs / 60), img: w.still, page: w.path,
 }))
 const episodes = EPISODES.map((e) => ({
   ...e, kind: `Podcast, episode ${Number(e.ep)}`, img: `/img/episode-${e.ep}-720.webp`,
@@ -66,7 +66,7 @@ function Card({ v, onPlay }) {
         <h3><button type="button" onClick={() => onPlay(v)}><span className="sr">Play </span>{v.title}</button></h3>
         <p className="mcard-who">{v.guest}, <span style={{ whiteSpace: 'nowrap' }}>{v.mins} min</span></p>
         <p className="mcard-line">{v.line}</p>
-        {v.page && <Link className="text-link" to={v.page}>Notes and tools</Link>}
+        {v.page && <Link className="text-link" to={v.page}><span className="sr">{v.title}: </span>{v.talk || v.ep ? 'Read the main ideas' : 'Notes and tools'}</Link>}
       </div>
     </li>
   )

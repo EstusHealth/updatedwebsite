@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async'
 
 import { ORIGIN } from '../lib/origin'
 import { ROUTES } from '../lib/routes'
+import { toSeconds } from '../lib/chapters'
 
 const SITE = ORIGIN
 const OG_IMAGE = `${SITE}/og-image.png`
@@ -72,7 +73,7 @@ export function service({ name, description, path }) {
   they are VideoObject rather than Event, an Event with a past date and no
   upcoming instance would misrepresent them.
 */
-export function videoObject(w) {
+export function videoObject(w, chapters) {
   // A webinar with no recording published yet has videoId null. Claiming a
   // VideoObject for it would describe a video that does not exist.
   if (!w.videoId) return null
@@ -87,6 +88,17 @@ export function videoObject(w) {
     // `duration` in the catalogue is approximate ("~60 min"); keep it as a
     // whole-minute ISO 8601 value and drop it entirely if it is not parseable.
     ...(/(\d+)/.test(w.duration) ? { duration: `PT${w.duration.match(/(\d+)/)[1]}M` } : {}),
+    // Chapters, so Google can link straight to a part. Only on the video's own
+    // page, where adding ?t= to the address starts it there.
+    ...(chapters?.length ? {
+      hasPart: chapters.map(([t, name], i) => ({
+        '@type': 'Clip',
+        name,
+        startOffset: toSeconds(t),
+        endOffset: chapters[i + 1] ? toSeconds(chapters[i + 1][0]) : w.secs,
+        url: `${SITE}${w.path}?t=${toSeconds(t)}`,
+      })),
+    } : {}),
     publisher: { '@id': ORG_ID },
   }
 }

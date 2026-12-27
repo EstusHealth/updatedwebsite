@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import SEO, { breadcrumb, videoObject } from '../../components/SEO'
 import { PageHero, CTABand, Btn, ReferralButton, PlayIcon } from '../../components/Bits'
@@ -175,6 +175,11 @@ function matchesGame(g, f, q) {
 // Responsive video embed with clickable chapter markers that seek the player.
 function Workshop() {
   const [start, setStart] = useState(null)
+  // ?t=466 in the address starts the video at that second.
+  useEffect(() => {
+    const t = parseInt(new URLSearchParams(window.location.search).get('t'), 10)
+    if (t > 0) setStart(t)
+  }, [])
   const base = `https://www.youtube-nocookie.com/embed/${WEBINAR.videoId}`
   const src = start == null ? `${base}?rel=0` : `${base}?start=${start}&autoplay=1&rel=0`
   return (
@@ -287,7 +292,7 @@ export default function GamingInformedTherapyWebinar() {
         path={WEBINAR.path}
         type="video.other"
         schema={[
-          videoObject(WEBINAR),
+          videoObject(WEBINAR, CHAPTERS),
           breadcrumb([
             { name: 'Home', path: '/' },
             { name: 'Podcasts and webinars', path: '/events' },
