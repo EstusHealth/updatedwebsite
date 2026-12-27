@@ -106,13 +106,10 @@ function Answer({ who, need, pay }) {
   )
 }
 
-/* `need` can be set from outside: the rooms at the top of the home page pass
-   on the problem someone was just playing with. */
-export default function Finder({ preset }) {
+export default function Finder() {
   const [who, setWho] = useState(null)
   const [need, setNeed] = useState(null)
   const [pay, setPay] = useState(null)
-  useEffect(() => { if (preset) setNeed(preset) }, [preset])
   const by = (list, id) => list.find((x) => x.id === id)
   const left = [who, need, pay].filter((x) => !x).length
   const answer = useRef(null)

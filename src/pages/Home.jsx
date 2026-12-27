@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
-import Room from '../components/Room'
+import LatestMedia from '../components/LatestMedia'
 import Film from '../components/Film'
 import Finder from '../components/Finder'
 import Clip from '../components/Clip'
@@ -39,7 +39,6 @@ function Moments() {
 }
 
 export default function Home() {
-  const [need, setNeed] = useState(null)
   return (
     <>
       <SEO
@@ -48,7 +47,7 @@ export default function Home() {
         path="/"
       />
 
-      <Room onHelp={setNeed} />
+      <LatestMedia />
       <Film />
       <FactBand />
 
@@ -64,7 +63,7 @@ export default function Home() {
       <section id="start" className="tint-plum jump-target" aria-labelledby="start-title">
         <div className="wrap">
           <SecIntro title="Where do I start?" id="start-title">Three taps. We'll point you to the right service, the right OT and the real cost.</SecIntro>
-          <Finder preset={need} />
+          <Finder />
         </div>
       </section>
 

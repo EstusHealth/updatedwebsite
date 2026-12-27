@@ -3,8 +3,7 @@
 Neuroaffirming occupational therapy. Perth, and telehealth Australia-wide.
 
 **2027 rebuild.** One idea runs through the site: *we change the room, not the
-person.* The home page is a room you can change, and the Comfort button lets
-people change the site itself.
+person.* The Comfort button lets people change the site itself.
 
 React 18 and Vite. Every page is written to static HTML at build time, then
 React takes over in the browser.
@@ -30,16 +29,10 @@ the sitemap or llms.txt, or a redirect points nowhere.
 | Webinars | `src/lib/webinars.js` |
 | Colours, type, spacing, light and dim | `src/styles/tokens.css` |
 | Comfort settings | `src/lib/comfort.js`, `src/components/Comfort.jsx` |
-| The rooms on the home page: words | `src/components/room/scenarios.js` |
-| The rooms on the home page: drawings | `src/components/room/scenes.jsx` |
+| Podcast episodes in the home page hero | `src/lib/episodes.js` |
 | The "Where do I start?" finder | `src/components/Finder.jsx` |
 | Pages and their URLs | `src/lib/pages.js` and `src/lib/routes.js` |
 | Old URL redirects | `vercel.json` (the only place) |
-
-## Linking to one room
-
-Use these for ads and shorts, so people land on the problem the video was about:
-`/?room=sleep`, `/?room=mornings`, `/?room=homework`, `/?room=switching-off`
 
 ## Search engines and AI
 

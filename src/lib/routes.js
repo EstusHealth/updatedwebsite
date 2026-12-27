@@ -31,7 +31,7 @@
 
 export const ROUTES = [
   // Main
-  { path: '/', label: 'Home', group: 'Main', priority: 1.0, lastmod: '2026-12-22' },
+  { path: '/', label: 'Home', group: 'Main', priority: 1.0, lastmod: '2026-12-27' },
   { path: '/team', label: 'Meet the Team', group: 'Main', priority: 0.8, lastmod: '2026-12-22' },
   { path: '/clients', label: 'Client Portal: Book, Move or Cancel', group: 'Main', priority: 0.6, lastmod: '2026-12-22' },
   { path: '/contact', label: 'Book a Free Call & Referrals', group: 'Main', priority: 0.9, lastmod: '2026-12-22' },
