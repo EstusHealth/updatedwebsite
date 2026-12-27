@@ -4,6 +4,7 @@ import SEO, { breadcrumb, videoObject } from '../../components/SEO'
 import { PageHero, CTABand, Btn, ReferralButton, PlayIcon } from '../../components/Bits'
 import { JumpNav, StickyJumpNav, useActiveSection, useScrolledPast } from '../../components/JumpNav'
 import { webinarBySlug } from '../../lib/webinars'
+import { CHAPTERS as CHAPTERS_BY_VIDEO } from '../../lib/chapters'
 import { PODCASTS } from '../../lib/site'
 
 /* The Gaming-Informed Therapy workshop, as a free, navigable resource hub built
@@ -32,33 +33,7 @@ const SECTIONS = [
    new chapter list here. CHAPTER_OFFSET (in seconds) shifts every marker at
    once and should stay 0 while these match the video description. */
 const CHAPTER_OFFSET = 0
-const CHAPTERS = [
-  ['0:00', 'Intro'],
-  ['0:38', 'Who is Liam Fagan?'],
-  ['4:59', 'Gaming as an occupation'],
-  ['7:30', 'Rapport: meeting gamers where they are'],
-  ['12:59', 'The models behind the work'],
-  ['17:18', 'Small hinges: what we work on first'],
-  ['20:47', 'How we run gaming sessions'],
-  ['25:54', 'Gaming as the first step back'],
-  ['32:32', 'The best games for therapy'],
-  ['40:44', 'The in-between: Discord and Minecraft'],
-  ['46:33', 'Live Q&A'],
-  ['46:54', 'In-home and clinic sessions'],
-  ['47:39', 'When parents think screen time is evil'],
-  ['48:45', 'Best VR games for therapy'],
-  ['50:11', 'Nostalgia gaming and rapport'],
-  ['51:00', 'PVP games in therapy'],
-  ['52:17', 'Keeping parents and stakeholders on board'],
-  ['55:39', 'Nintendo for in-person sessions'],
-  ['57:18', "What if you're not a gamer?"],
-  ['1:04:41', 'Rapport while building daily living skills'],
-  ['1:06:57', 'VR setup and Overcooked'],
-  ['1:08:33', 'What gaming therapy looks like in clinic'],
-  ['1:11:19', 'When clients play age-inappropriate games'],
-  ['1:18:46', 'GTA, nuance and impulse control'],
-  ['1:22:56', 'Why I ran this workshop'],
-]
+const CHAPTERS = CHAPTERS_BY_VIDEO[WEBINAR.videoId]
 const toSeconds = (t) => {
   const p = t.split(':').map(Number)
   const s = p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]
@@ -315,7 +290,7 @@ export default function GamingInformedTherapyWebinar() {
           videoObject(WEBINAR),
           breadcrumb([
             { name: 'Home', path: '/' },
-            { name: 'Events & Webinars', path: '/events' },
+            { name: 'Podcasts and webinars', path: '/events' },
             { name: WEBINAR.title, path: WEBINAR.path },
           ]),
         ].filter(Boolean)}

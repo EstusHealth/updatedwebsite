@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { BOOK_PATH, SOCIALS } from '../lib/site'
-import { EPISODES } from '../lib/episodes'
+import { HOME_EPISODES as EPISODES } from '../lib/episodes'
 import { Btn, PlayIcon } from './Bits'
 
 /* ==========================================================================

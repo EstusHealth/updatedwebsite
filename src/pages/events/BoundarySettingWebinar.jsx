@@ -3,6 +3,7 @@ import SEO, { breadcrumb, videoObject } from '../../components/SEO'
 import { PageHero, CTABand, Btn, ReferralButton, PlayIcon } from '../../components/Bits'
 import { JumpNav, StickyJumpNav, useActiveSection, useScrolledPast } from '../../components/JumpNav'
 import { webinarBySlug } from '../../lib/webinars'
+import { CHAPTERS as CHAPTERS_BY_VIDEO } from '../../lib/chapters'
 import { PODCASTS } from '../../lib/site'
 
 /* Saying No: Boundary Setting for Neurodivergent Brains, as a free, navigable
@@ -36,33 +37,7 @@ const SECTIONS = [
    new chapter list here. CHAPTER_OFFSET (in seconds) shifts every marker at
    once and should stay 0 while these match the video description. */
 const CHAPTER_OFFSET = 0
-const CHAPTERS = [
-  ['0:00', 'Intro'],
-  ['0:28', 'Welcome and introductions'],
-  ['2:33', 'What is a boundary?'],
-  ['3:27', 'What a boundary is not'],
-  ['7:00', 'Why boundaries matter'],
-  ['9:20', 'Boundaries at work'],
-  ['13:50', 'Sensory needs and transitions'],
-  ['16:54', 'Rigid, healthy and porous boundaries'],
-  ['20:05', 'Have something to protect'],
-  ['22:39', 'Communicating your needs'],
-  ['24:36', 'When people push back'],
-  ['29:19', 'Six steps to setting a boundary'],
-  ['32:38', 'Eight types of boundaries'],
-  ['35:10', 'Relational boundaries'],
-  ['36:11', 'Emotional boundaries'],
-  ['37:05', 'Time boundaries'],
-  ['38:49', 'Identity boundaries'],
-  ['40:47', 'Intellectual boundaries'],
-  ['43:42', 'Devices and availability'],
-  ['45:21', 'Money boundaries'],
-  ['47:35', 'Live Q&A'],
-  ['50:32', 'Go-to resources'],
-  ['51:37', 'When someone imposes a rule on you'],
-  ['53:51', 'Why these webinars are free'],
-  ['54:37', 'Communication boundaries and AAC'],
-]
+const CHAPTERS = CHAPTERS_BY_VIDEO[WEBINAR.videoId]
 const toSeconds = (t) => {
   const p = t.split(':').map(Number)
   const s = p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]
@@ -485,7 +460,7 @@ export default function BoundarySettingWebinar() {
           videoObject(WEBINAR),
           breadcrumb([
             { name: 'Home', path: '/' },
-            { name: 'Events & Webinars', path: '/events' },
+            { name: 'Podcasts and webinars', path: '/events' },
             { name: WEBINAR.title, path: WEBINAR.path },
           ]),
         ].filter(Boolean)}
@@ -664,7 +639,7 @@ export default function BoundarySettingWebinar() {
       <CTABand
         title="Want support putting this into practice?"
         body="Our events and resources are free and open to everyone. When you are ready for one-on-one support, we are here."
-        buttons={<><ReferralButton big /><Btn to="/events" variant="btn--alt" big>More events</Btn></>}
+        buttons={<><ReferralButton big /><Btn to="/events" variant="btn--alt" big>More to watch</Btn></>}
       />
     </>
   )

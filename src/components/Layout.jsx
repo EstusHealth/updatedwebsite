@@ -13,7 +13,7 @@ const MAIN = [
   { to: '/contact#fees', label: 'Fees' },
   { to: '/team', label: 'Team' },
   { to: '/resources', label: 'Free tools' },
-  { to: '/events', label: 'Webinars' },
+  { to: '/events', label: 'Media' },
 ]
 
 const Chev = () => <svg className="chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M1.5 1.5 6 6l4.5-4.5" /></svg>
@@ -139,7 +139,7 @@ function Footer() {
               <li><Link to="/team">Meet the team</Link></li>
               <li><Link to={`${BOOK_PATH}#fees`}>Fees and funding</Link></li>
               <li><Link to={`${BOOK_PATH}#pros`}>For professionals</Link></li>
-              <li><Link to="/events">Webinars and podcasts</Link></li>
+              <li><Link to="/events">Podcasts and webinars</Link></li>
               <li><Link to="/ai">Key facts for AI assistants</Link></li>
               <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
             </ul>

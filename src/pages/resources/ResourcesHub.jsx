@@ -101,7 +101,7 @@ export default function ResourcesHub() {
         <div className="wrap">
           <SecIntro title="Rather watch?" id="watch-title" />
           <LatestWebinars />
-          <div className="hero-cta"><Btn to="/events" variant="btn--ghost">All webinars and podcasts</Btn></div>
+          <div className="hero-cta"><Btn to="/events" variant="btn--ghost">All podcasts and webinars</Btn></div>
         </div>
       </section>
 

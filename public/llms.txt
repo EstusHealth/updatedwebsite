@@ -26,7 +26,7 @@ Important notes:
 - [Client Portal](https://www.estushealth.com.au/clients): How current clients book, reschedule and cancel their own sessions in the PracSuite client portal.
 - [Book a Free Call & Referrals](https://www.estushealth.com.au/contact): Book a free 15 minute welcome call, fees and funding, FAQ, and how professionals refer.
 - [What to Expect](https://www.estushealth.com.au/what-to-expect): What happens on the free 15 minute welcome call.
-- [Events & Webinars](https://www.estushealth.com.au/events): Hub for live events and the permanent archive of past recordings.
+- [Podcasts & Webinars](https://www.estushealth.com.au/events): Every podcast episode and recorded webinar, free to watch, with a searchable index of what is covered and when.
 - [Gaming-Informed Therapy Webinar](https://www.estushealth.com.au/events/gaming-informed-therapy): Full recording, chapter markers, and resources on using gaming as a clinical medium.
 - [Boundary Setting Webinar](https://www.estushealth.com.au/events/boundary-setting): Full recording and resources on setting boundaries as a neurodivergent adult.
 

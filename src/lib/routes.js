@@ -46,7 +46,7 @@ export const ROUTES = [
   { path: '/services/assessments-reports', label: 'Assessments & Reports', group: 'Services', priority: 0.8, lastmod: '2026-12-22' },
 
   // Events
-  { path: '/events', label: 'Events & Webinars', group: 'Events', priority: 0.7, lastmod: '2026-12-22' },
+  { path: '/events', label: 'Podcasts & Webinars', group: 'Events', priority: 0.8, lastmod: '2026-12-27' },
   { path: '/events/gaming-informed-therapy', label: 'Gaming-Informed Therapy Webinar', group: 'Events', priority: 0.7, lastmod: '2026-12-01' },
   { path: '/events/boundary-setting', label: 'Boundary Setting Webinar', group: 'Events', priority: 0.7, lastmod: '2026-12-01' },
 
