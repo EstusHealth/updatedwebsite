@@ -1,86 +1,71 @@
 import { useRef, useState } from 'react'
-import { BOOK_PATH, PODCASTS, SOCIALS } from '../lib/site'
+import { BOOK_PATH, SOCIALS } from '../lib/site'
 import { EPISODES } from '../lib/episodes'
 import { Btn, PlayIcon } from './Bits'
 
 /* ==========================================================================
-   The home hero. What we do and one button, next to the latest from the
-   podcast. Tap any episode and it plays in the big spot.
+   The home hero. What we do and one button, next to the people from the
+   podcast. The logo's four colours are the four episodes: pick one and the
+   whole hero turns that colour. Press play and it plays right there.
 
    Episodes live in lib/episodes.js. Nothing loads from YouTube until someone
    presses play.
    ========================================================================== */
 const YOUTUBE = SOCIALS.find((s) => s.icon === 'youtube').href
 
-function Still({ e, big }) {
-  return (
-    <img
-      src={`/img/episode-${e.ep}${big ? '' : '-480'}.webp`}
-      srcSet={big ? `/img/episode-${e.ep}-480.webp 480w, /img/episode-${e.ep}.webp 1280w` : undefined}
-      sizes={big ? '(max-width: 1000px) 94vw, 680px' : undefined}
-      alt="" width={big ? 1280 : 480} height={big ? 720 : 270} loading={big ? 'eager' : 'lazy'}
-    />
-  )
-}
-
 export default function LatestMedia() {
-  const [now, setNow] = useState(EPISODES[0])
+  const [at, setAt] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const player = useRef(null)
+  const show = useRef(null)
+  const e = EPISODES[at]
 
-  const play = (e) => {
-    setNow(e); setPlaying(true)
-    // On a phone the list sits below the player, so bring the player back.
-    if (player.current?.getBoundingClientRect().top < 90) player.current.scrollIntoView({ block: 'start' })
+  const pick = (i) => {
+    setAt(i)
+    // On a phone the episodes sit below the picture, so bring it back into view.
+    if (show.current?.getBoundingClientRect().top < 70) show.current.scrollIntoView({ block: 'start' })
   }
 
   return (
-    <section className="media-hero" aria-labelledby="hero-title">
-      <div className="wrap">
-        <div className="media-top">
-          <div className="media-copy">
-            <h1 id="hero-title">Neuroaffirming occupational therapy for kids, teens and adults</h1>
-            <p>Help with routines, school, anxiety, sensory needs and social skills. Based in Perth, online Australia-wide.</p>
-            <div className="hero-cta"><Btn to={BOOK_PATH} big>Get started</Btn><Btn href="#start" variant="btn--ghost" big>Where do I start?</Btn></div>
-          </div>
-          <div className="media-now jump-target" ref={player}>
-            {playing ? (
-              <div className="media-frame">
-                <iframe
-                  key={now.videoId} src={`https://www.youtube-nocookie.com/embed/${now.videoId}?autoplay=1&rel=0`}
-                  title={`${now.title}, with ${now.guest}`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                  referrerPolicy="strict-origin-when-cross-origin" allowFullScreen
-                />
+    <section className={`stage on-fill stage--${at + 1}`} aria-labelledby="hero-title">
+      <div className="wrap stage-in">
+        <div className="stage-copy">
+          <h1 id="hero-title">Neuroaffirming occupational therapy for kids, teens and adults</h1>
+          <p>Help with routines, school, anxiety, sensory needs and social skills. Based in Perth, online Australia-wide.</p>
+          <div className="hero-cta"><Btn to={BOOK_PATH} variant="btn--white" big>Get started</Btn><a className="text-link" href="#start">Where do I start?</a></div>
+        </div>
+
+        <div className={`stage-show${playing ? ' is-playing' : ''}`} ref={show}>
+          {playing ? (
+            <>
+              <iframe
+                key={e.videoId} src={`https://www.youtube-nocookie.com/embed/${e.videoId}?autoplay=1&rel=0`}
+                title={`${e.title}, with ${e.guest}`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin" allowFullScreen
+              />
+              <button type="button" className="stage-close" onClick={() => setPlaying(false)}>Close the video</button>
+            </>
+          ) : (
+            <>
+              <div className="stage-people" key={at} aria-hidden="true">
+                <img className={e.photo ? 'liam' : 'liam is-solo'} src="/img/pod-liam.webp" alt="" width="552" height="513" />
+                {e.photo && <img className="guest" src={`/img/${e.photo.src}.webp`} alt="" width={e.photo.w} height={e.photo.h} style={{ width: `${e.photo.show}%` }} />}
               </div>
-            ) : (
-              <button type="button" className="media-frame" onClick={() => play(now)} aria-label={`Play ${now.title}, ${now.mins} minutes`}>
-                <Still e={now} big />
-                <span className="play-badge"><PlayIcon size={34} /></span>
+              <button type="button" className="stage-play" onClick={() => setPlaying(true)}>
+                <span className="disc"><PlayIcon size={34} /></span>
+                <span><b><span className="sr">Play </span>{e.title}</b><span><span className="stage-who">Liam and {e.guest}, </span>{e.mins} minutes</span></span>
               </button>
-            )}
-            <div aria-live="polite">
-              <h2>{now.title}</h2>
-              <p>{now.line}</p>
-              <p className="media-meta">With {now.guest}. {now.mins} minutes.</p>
-            </div>
-          </div>
+            </>
+          )}
         </div>
-        <div className="media-more">
-          <div className="media-head">
-            <h2>More from our podcast, {PODCASTS.performanceLab.name}</h2>
-            <a className="text-link" href={`${YOUTUBE}/videos`} target="_blank" rel="noopener">All episodes on YouTube</a>
-          </div>
-          <ul>
-            {EPISODES.filter((e) => e !== now).map((e) => (
-              <li key={e.ep}>
-                <button type="button" onClick={() => play(e)}>
-                  <span className="media-thumb"><Still e={e} /></span>
-                  <span><b>{e.title}</b><span className="media-meta">{e.mins} minutes</span></span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+      </div>
+
+      <div className="stage-rail" role="group" aria-label="Latest from our podcast">
+        {EPISODES.map((x, i) => (
+          <button key={x.videoId} type="button" aria-pressed={i === at} onClick={() => pick(i)}>
+            <b>{x.title}</b><span>With {x.guest}</span>
+          </button>
+        ))}
+        <a href={`${YOUTUBE}/videos`} target="_blank" rel="noopener"><b>All episodes</b><span>On YouTube</span></a>
       </div>
     </section>
   )

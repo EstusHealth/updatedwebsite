@@ -365,25 +365,51 @@ a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 .seg button:hover { background: var(--sky); }
 .seg button[aria-pressed="true"] { background: var(--navy-fill); color: #fff; }
 
-/* 08 · LATEST MEDIA (home hero) ===========================================
-   What we do on the left, the newest episode on the right, three more below. */
-.media-hero { background: var(--sky); padding: 64px 0 56px; }
-.media-top { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 53fr); gap: 56px; align-items: center; }
-.media-copy h1 { font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1.03; letter-spacing: -.02em; text-wrap: balance; }
-.media-copy > p { margin: 22px 0 0; font-size: 1.3125rem; line-height: calc(var(--lh) - .08); max-width: 44ch; }
-.media-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: var(--r-m); overflow: hidden; background: #0B0D0F; cursor: pointer; }
-.media-frame img, .media-frame iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
-.media-now h2 { margin: 18px 0 4px; font-size: 1.625rem; }
-.media-now p { margin: 0; }
-.media-meta { color: var(--text-soft); }
-.media-more { margin-top: 48px; }
-.media-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-bottom: 14px; }
-.media-head h2 { font-size: 1.375rem; }
-.media-more ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
-.media-more button { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.media-more button b { display: block; font-family: var(--f-head); font-weight: 600; font-size: 1.25rem; line-height: 1.2; color: var(--heading); }
-.media-more button:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.media-thumb img { display: block; width: 100%; height: auto; border-radius: var(--r-s); }
+/* 08 · THE STAGE (home hero) ==============================================
+   The people from the podcast, standing on a block of brand colour. The four
+   colours of the logo bar are the four episodes along the bottom, and the
+   one that is showing runs up into the stage. */
+.stage { --c1: #344982; --c2: #2B6894; --c3: #1C7382; --c4: #8E3F7A; --now: var(--c1); padding: 0; overflow: hidden; background: var(--now); color: #fff; transition: background-color .45s ease; }
+.stage--2 { --now: var(--c2); }
+.stage--3 { --now: var(--c3); }
+.stage--4 { --now: var(--c4); }
+.stage-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; min-height: min(620px, calc(100svh - 190px)); }
+.stage-copy { align-self: center; padding: 56px 0; position: relative; z-index: 2; }
+.stage-copy h1 { color: #fff; font-size: clamp(2.75rem, 5.1vw, 4.75rem); line-height: .99; letter-spacing: -.025em; text-wrap: balance; }
+.stage-copy p { margin: 24px 0 0; max-width: 40ch; font-size: 1.3125rem; line-height: calc(var(--lh) - .1); }
+.stage-copy .hero-cta { gap: 12px 28px; }
+
+.stage-show { position: relative; align-self: end; }
+.stage-people { position: relative; aspect-ratio: 62 / 52; }
+.stage-people::before { content: ''; position: absolute; left: 50%; bottom: -34%; width: 118%; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .11); transform: translateX(-50%); }
+.stage-people img { position: absolute; bottom: 0; height: auto; max-width: none; animation: stand-up .6s cubic-bezier(.2, .8, .3, 1) both; }
+.stage-people .liam { left: -7%; width: 72%; }
+.stage-people .liam.is-solo { left: 6%; width: 88%; }
+.stage-people .guest { right: -11%; animation-delay: .07s; }
+@keyframes stand-up { from { transform: translateY(14%); opacity: 0; } }
+
+.stage-play { position: absolute; left: 50%; bottom: 26px; z-index: 2; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; width: max-content; max-width: 100%; padding: 10px 30px 10px 10px; border: 0; border-radius: 999px; background: #fff; color: #1D2550; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; box-shadow: 0 14px 40px rgb(13 18 51 / .35); }
+.stage-play .disc { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--now); color: #fff; transition: transform .2s ease, background-color .45s ease; }
+.stage-play:hover .disc { transform: scale(1.08); }
+.stage-play b { display: block; font-family: var(--f-head); font-weight: 700; font-size: 1.5rem; line-height: 1.15; }
+
+.stage-show.is-playing { align-self: center; padding: 40px 0; }
+.stage-show iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-m); background: #0B0D0F; }
+.stage-close { min-height: 44px; margin-top: 8px; padding: 8px 0; border: 0; background: none; color: #fff; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+.stage-rail { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, .72fr); background: var(--deep); }
+.stage-rail > * { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 104px; padding: 18px 24px; border: 0; color: #fff; font: inherit; line-height: 1.35; text-align: left; }
+.stage-rail b { font-family: var(--f-head); font-weight: 700; font-size: 1.3125rem; line-height: 1.15; }
+.stage-rail button { position: relative; cursor: pointer; }
+.stage-rail button:nth-child(1) { background: var(--c1); }
+.stage-rail button:nth-child(2) { background: var(--c2); }
+.stage-rail button:nth-child(3) { background: var(--c3); }
+.stage-rail button:nth-child(4) { background: var(--c4); }
+.stage-rail button::after { content: ''; position: absolute; inset: 0 0 auto; height: 0; background: #fff; transition: height .15s ease; }
+.stage-rail button:hover::after { height: 5px; }
+.stage-rail button[aria-pressed="true"]::after { height: 5px; }
+.stage-rail > a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.stage-rail :focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
 
 /* 09 · HOME SECTIONS ====================================================== */
@@ -742,17 +768,28 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 
 /* 24 · HERO AND FINDER ON SMALLER SCREENS ================================= */
 @media (max-width: 1000px) {
-  .media-top { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .media-more ul { gap: 20px; }
-  .media-more button { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .stage-in { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
+  .stage-copy { padding: 48px 0 12px; }
+  .stage-show { width: 100%; max-width: 620px; margin: 0 auto; }
+  .stage-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-rail > a { grid-column: 1 / -1; min-height: 72px; }
 }
 @media (max-width: 680px) {
-  .media-hero { padding: 32px 0 44px; }
-  .media-copy > p { margin-top: 16px; font-size: 1.1875rem; }
-  .media-copy .hero-cta { margin-top: 24px; }
-  .media-more { margin-top: 32px; }
-  .media-more ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .media-more button { grid-template-columns: 136px minmax(0, 1fr); gap: 14px; }
+  .stage-copy { padding: 32px 0 0; }
+  .stage-copy h1 { font-size: clamp(2.375rem, 11.4vw, 3rem); }
+  .stage-copy p { margin-top: 16px; font-size: 1.1875rem; }
+  .stage-copy .hero-cta { margin-top: 22px; gap: 4px 20px; }
+  .stage-copy .hero-cta .btn { flex: 0 0 auto; }
+  .stage-show { width: auto; margin: 4px -20px 0; }
+  .stage-people .liam { left: -4%; }
+  .stage-play { bottom: 12px; gap: 12px; padding: 5px 24px 5px 5px; }
+  .stage-play .disc { width: 52px; height: 52px; }
+  .stage-play .stage-who { display: none; }
+  .stage-play b { font-size: 1.25rem; }
+  .stage-show.is-playing { padding: 28px 20px 16px; }
+  .stage-rail > * { min-height: 100px; padding: 14px 20px; }
+  .stage-rail b { font-size: 1.1875rem; }
+  .stage-rail span { font-size: 1rem; }
   .finder { gap: 8px; }
   .answer.is-empty { display: none; }
   .finder .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
