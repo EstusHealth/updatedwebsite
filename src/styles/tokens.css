@@ -926,8 +926,8 @@ html[data-size="3"] .mins { white-space: normal; }
 .reels a:hover { transform: translateY(-5px); }
 .reels a:focus-visible { outline: 3px solid #FFD36B; outline-offset: 4px; }
 .reels img { display: block; width: 100%; height: auto; }
-.reels .mcard-play { left: auto; right: 10px; top: 10px; width: 40px; height: 40px; margin: 0; border-width: 2px; }
-.reels .mcard-play svg { width: 20px; height: 20px; }
+.reels .mcard-play { left: auto; right: 8px; top: auto; bottom: 6px; width: 32px; height: 32px; margin: 0; border-width: 2px; }
+.reels .mcard-play svg { width: 17px; height: 17px; margin-left: 2px !important; }
 
 .lib-index { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 64px; align-items: start; }
 .lib-index details { border-top: 1px solid var(--line); }
