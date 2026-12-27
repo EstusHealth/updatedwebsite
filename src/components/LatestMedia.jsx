@@ -4,7 +4,7 @@ import { EPISODES } from '../lib/episodes'
 import { Btn, PlayIcon } from './Bits'
 
 /* ==========================================================================
-   The home hero. What we do and one button, next to the people from the
+   The home hero. What we do and one button, next to the latest from our
    podcast. The logo's four colours are the four episodes: pick one and the
    whole hero turns that colour. Press play and it plays right there.
 
@@ -34,7 +34,7 @@ export default function LatestMedia() {
           <div className="hero-cta"><Btn to={BOOK_PATH} variant="btn--white" big>Get started</Btn><a className="text-link" href="#start">Where do I start?</a></div>
         </div>
 
-        <div className={`stage-show${playing ? ' is-playing' : ''}`} ref={show}>
+        <div className="stage-show" ref={show}>
           {playing ? (
             <>
               <iframe
@@ -46,14 +46,14 @@ export default function LatestMedia() {
             </>
           ) : (
             <>
-              <div className="stage-people" key={at} aria-hidden="true">
-                <img className={e.photo ? 'liam' : 'liam is-solo'} src="/img/pod-liam.webp" alt="" width="552" height="513" />
-                {e.photo && <img className="guest" src={`/img/${e.photo.src}.webp`} alt="" width={e.photo.w} height={e.photo.h} style={{ width: `${e.photo.show}%` }} />}
-              </div>
-              <button type="button" className="stage-play" onClick={() => setPlaying(true)}>
-                <span className="disc"><PlayIcon size={34} /></span>
-                <span><b><span className="sr">Play </span>{e.title}</b><span><span className="stage-who">Liam and {e.guest}, </span>{e.mins} minutes</span></span>
+              <button type="button" className="stage-thumb" key={at} onClick={() => setPlaying(true)} aria-label={`Play ${e.title}, with ${e.guest}, ${e.mins} minutes`}>
+                <img
+                  src={`/img/episode-${e.ep}.webp`} srcSet={`/img/episode-${e.ep}-720.webp 720w, /img/episode-${e.ep}.webp 1280w`}
+                  sizes="(max-width: 1000px) 94vw, 680px" alt="" width="1280" height="720"
+                />
+                <span className="disc"><PlayIcon size={40} /></span>
               </button>
+              <p className="stage-note">With {e.guest}, {e.mins} min</p>
             </>
           )}
         </div>

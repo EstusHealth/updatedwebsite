@@ -6,13 +6,13 @@
    the last one. Pick ones a parent or client would want to watch: the business
    and leadership episodes live on YouTube.
 
-   `videoId` is the YouTube ID. `photo` is the guest with the background cut
-   out, saved in public/img: file name, width, height, and how wide to show it
-   (percent of the picture area). No photo? Liam stands there by himself.
+   `videoId` is the YouTube ID. `ep` is the episode number, and finds the
+   picture: the YouTube thumbnail, saved in public/img as episode-NN.webp
+   (1280 wide) and episode-NN-720.webp.
    ========================================================================== */
 export const EPISODES = [
-  { videoId: 'ZCMlTEt8LyQ', title: 'Gaming is the way in', guest: 'Andrew Kinch', mins: 68, photo: { src: 'pod-andrew', w: 633, h: 465, show: 82 } },
-  { videoId: 'HuwnyP5wtvQ', title: 'Building independence', guest: 'Yosmerys Aparicio Cuencas', mins: 81, photo: { src: 'pod-yosmerys', w: 711, h: 620, show: 84 } },
-  { videoId: 'eZIELzzurF0', title: 'New dad energy', guest: 'Nic Voican', mins: 78, photo: { src: 'pod-nic', w: 900, h: 629, show: 100 } },
-  { videoId: '9jKGOPxFdI4', title: 'The future of OT', guest: 'Arif Kamil', mins: 99 },
+  { ep: '14', videoId: 'ZCMlTEt8LyQ', title: 'Gaming is the way in', guest: 'Andrew Kinch', mins: 68 },
+  { ep: '12', videoId: 'HuwnyP5wtvQ', title: 'Building independence', guest: 'Yosmerys Aparicio Cuencas', mins: 81 },
+  { ep: '05', videoId: 'eZIELzzurF0', title: 'New dad energy', guest: 'Nic Voican', mins: 78 },
+  { ep: '04', videoId: '9jKGOPxFdI4', title: 'The future of OT', guest: 'Arif Kamil', mins: 99 },
 ]
