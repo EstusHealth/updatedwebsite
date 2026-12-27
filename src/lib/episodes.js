@@ -8,7 +8,7 @@
 
    `videoId` is the YouTube ID. `ep` is the episode number, and finds the
    picture: the YouTube thumbnail, saved in public/img as episode-NN.webp
-   (1280 wide) and episode-NN-720.webp.
+   (1280 wide), episode-NN-720.webp and episode-NN-360.webp.
    ========================================================================== */
 export const EPISODES = [
   { ep: '14', videoId: 'ZCMlTEt8LyQ', title: 'Gaming is the way in', guest: 'Andrew Kinch', mins: 68 },

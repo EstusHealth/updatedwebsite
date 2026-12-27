@@ -367,13 +367,13 @@ a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 
 /* 08 · THE STAGE (home hero) ==============================================
    The podcast on a block of brand colour. The four
-   colours of the logo bar are the four episodes along the bottom, and the
-   one that is showing runs up into the stage. */
+   colours of the logo bar are the four episode buttons along the bottom. The
+   one that is showing turns white. */
 .stage { --c1: #344982; --c2: #2B6894; --c3: #1C7382; --c4: #8E3F7A; --now: var(--c1); padding: 0; overflow: hidden; background: var(--now); color: #fff; transition: background-color .45s ease; }
 .stage--2 { --now: var(--c2); }
 .stage--3 { --now: var(--c3); }
 .stage--4 { --now: var(--c4); }
-.stage-in { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: 48px; align-items: center; min-height: min(620px, calc(100svh - 190px)); }
+.stage-in { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: 48px; align-items: center; min-height: min(590px, calc(100svh - 250px)); }
 .stage-copy { padding: 56px 0; position: relative; z-index: 2; }
 .stage-copy h1 { color: #fff; font-size: clamp(2.75rem, 4.9vw, 4.5rem); line-height: .99; letter-spacing: -.025em; text-wrap: balance; }
 .stage-copy p { margin: 24px 0 0; max-width: 40ch; font-size: 1.3125rem; line-height: calc(var(--lh) - .1); }
@@ -391,19 +391,23 @@ a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 .stage-show iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-m); background: #0B0D0F; }
 .stage-close { display: block; min-height: 52px; padding: 14px 0 8px; border: 0; background: none; color: #fff; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
-.stage-rail { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, .72fr); background: var(--deep); }
-.stage-rail > * { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 104px; padding: 18px 24px; border: 0; color: #fff; font: inherit; line-height: 1.35; text-align: left; }
-.stage-rail b { font-family: var(--f-head); font-weight: 700; font-size: 1.3125rem; line-height: 1.15; }
-.stage-rail button { position: relative; cursor: pointer; }
-.stage-rail button:nth-child(1) { background: var(--c1); }
-.stage-rail button:nth-child(2) { background: var(--c2); }
-.stage-rail button:nth-child(3) { background: var(--c3); }
-.stage-rail button:nth-child(4) { background: var(--c4); }
-.stage-rail button::after { content: ''; position: absolute; inset: 0 0 auto; height: 0; background: #fff; transition: height .15s ease; }
-.stage-rail button:hover::after { height: 5px; }
-.stage-rail button[aria-pressed="true"]::after { height: 5px; }
-.stage-rail > a:hover b { text-decoration: underline; text-underline-offset: 4px; }
-.stage-rail :focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.stage-rail { position: relative; z-index: 2; padding: 18px 0 28px; background: var(--deep); }
+.stage-rail h2 { margin: 0 0 12px; color: #fff; font-size: 1.1875rem; line-height: 1.3; }
+.stage-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, .8fr); gap: 14px; }
+.stage-picks > * { display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 10px; border: 2px solid rgb(255 255 255 / .55); border-radius: var(--r-m); color: #fff; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; box-shadow: 0 5px 0 rgb(0 0 0 / .38); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.stage-picks > *:hover { border-color: #fff; transform: translateY(-3px); box-shadow: 0 8px 0 rgb(0 0 0 / .38); }
+.stage-picks > *:active { transform: translateY(4px); box-shadow: 0 1px 0 rgb(0 0 0 / .38); }
+.stage-picks button:nth-child(1) { background: var(--c1); }
+.stage-picks button:nth-child(2) { background: var(--c2); }
+.stage-picks button:nth-child(3) { background: var(--c3); }
+.stage-picks button:nth-child(4) { background: var(--c4); }
+.stage-picks button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #1D2550; }
+.stage-picks img { flex: none; width: 92px; height: auto; border-radius: 6px; }
+.stage-picks b { display: block; text-wrap: balance; font-family: var(--f-head); font-weight: 700; font-size: 1.125rem; line-height: 1.12; }
+.stage-picks b + span { display: block; margin-top: 3px; font-size: 1rem; }
+.stage-picks > a { justify-content: space-between; padding: 10px 18px; background: none; font-family: var(--f-head); font-weight: 600; font-size: 1.125rem; line-height: 1.2; }
+.stage-picks > a svg { flex: none; }
+.stage-rail :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
 
 /* 09 · HOME SECTIONS ====================================================== */
@@ -761,12 +765,18 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 }
 
 /* 24 · HERO AND FINDER ON SMALLER SCREENS ================================= */
+@media (max-width: 1240px) {
+  .stage-picks { gap: 12px; }
+  .stage-picks > * { gap: 10px; }
+  .stage-picks img { width: 72px; }
+  .stage-picks b { font-size: 1.0625rem; }
+}
 @media (max-width: 1000px) {
   .stage-in { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
   .stage-copy { padding: 48px 0 12px; }
   .stage-show { padding: 28px 0 24px; }
-  .stage-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stage-rail > a { grid-column: 1 / -1; min-height: 72px; }
+  .stage-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-picks > a { grid-column: 1 / -1; min-height: 60px; }
 }
 @media (max-width: 680px) {
   .stage-copy { padding: 32px 0 0; }
@@ -776,9 +786,10 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   .stage-copy .hero-cta .btn { flex: 0 0 auto; }
   .stage-show { padding: 24px 0 14px; }
   .stage-thumb .disc { width: 62px; height: 62px; margin: -31px 0 0 -31px; border-width: 4px; }
-  .stage-rail > * { min-height: 100px; padding: 14px 20px; }
-  .stage-rail b { font-size: 1.1875rem; }
-  .stage-rail span { font-size: 1rem; }
+  .stage-picks { gap: 16px 12px; }
+  .stage-picks button { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 8px 12px; }
+  .stage-picks button > span { padding: 0 4px; }
+  .stage-picks img { width: 100%; }
   .finder { gap: 8px; }
   .answer.is-empty { display: none; }
   .finder .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

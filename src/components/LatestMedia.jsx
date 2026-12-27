@@ -59,13 +59,22 @@ export default function LatestMedia() {
         </div>
       </div>
 
-      <div className="stage-rail" role="group" aria-label="Latest from our podcast">
-        {EPISODES.map((x, i) => (
-          <button key={x.videoId} type="button" aria-pressed={i === at} onClick={() => pick(i)}>
-            <b>{x.title}</b><span>With {x.guest}</span>
-          </button>
-        ))}
-        <a href={`${YOUTUBE}/videos`} target="_blank" rel="noopener"><b>All episodes</b><span>On YouTube</span></a>
+      <div className="stage-rail">
+        <div className="wrap">
+          <h2 id="pick-title">Pick an episode</h2>
+          <div className="stage-picks" role="group" aria-labelledby="pick-title">
+            {EPISODES.map((x, i) => (
+              <button key={x.videoId} type="button" aria-pressed={i === at} onClick={() => pick(i)}>
+                <img src={`/img/episode-${x.ep}-360.webp`} alt="" width="360" height="203" />
+                <span><b>{x.title}</b><span>{i === at ? 'Showing now' : `${x.mins} min`}</span></span>
+              </button>
+            ))}
+            <a href={`${YOUTUBE}/videos`} target="_blank" rel="noopener">
+              All episodes on YouTube
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )
