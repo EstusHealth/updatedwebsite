@@ -49,7 +49,7 @@ export default function LatestMedia() {
               <button type="button" className="stage-thumb" key={at} onClick={() => setPlaying(true)} aria-label={`Play ${e.title}, with ${e.guest}, ${e.mins} minutes`}>
                 <img
                   src={`/img/episode-${e.ep}.webp`} srcSet={`/img/episode-${e.ep}-720.webp 720w, /img/episode-${e.ep}.webp 1280w`}
-                  sizes="(max-width: 1000px) 94vw, 680px" alt="" width="1280" height="720"
+                  sizes="(max-width: 760px) 94vw, 540px" alt="" width="1280" height="720"
                 />
                 <span className="disc"><PlayIcon size={40} /></span>
               </button>
@@ -61,7 +61,13 @@ export default function LatestMedia() {
 
       <div className="stage-rail">
         <div className="wrap">
-          <h2 id="pick-title">Pick an episode</h2>
+          <div className="stage-head">
+            <h2 id="pick-title">Pick an episode</h2>
+            <a className="text-link" href={`${YOUTUBE}/videos`} target="_blank" rel="noopener">
+              All episodes on YouTube
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg>
+            </a>
+          </div>
           <div className="stage-picks" role="group" aria-labelledby="pick-title">
             {EPISODES.map((x, i) => (
               <button key={x.videoId} type="button" aria-pressed={i === at} onClick={() => pick(i)}>
@@ -69,10 +75,6 @@ export default function LatestMedia() {
                 <span><b>{x.title}</b><span>{i === at ? 'Showing now' : `${x.mins} min`}</span></span>
               </button>
             ))}
-            <a href={`${YOUTUBE}/videos`} target="_blank" rel="noopener">
-              All episodes on YouTube
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg>
-            </a>
           </div>
         </div>
       </div>
