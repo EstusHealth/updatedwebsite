@@ -30,6 +30,7 @@ the sitemap or llms.txt, or a redirect points nowhere.
 | Colours, type, spacing, light and dim | `src/styles/tokens.css` |
 | Comfort settings | `src/lib/comfort.js`, `src/components/Comfort.jsx` |
 | Podcast episodes, on the media page and in the home page hero | `src/lib/episodes.js` |
+| Instagram reels on the media page | `src/lib/reels.js` |
 | Video chapters, for the search and index on the media page | `src/lib/chapters.js` |
 | The "Where do I start?" finder | `src/components/Finder.jsx` |
 | Pages and their URLs | `src/lib/pages.js` and `src/lib/routes.js` |

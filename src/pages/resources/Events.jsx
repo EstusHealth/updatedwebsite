@@ -6,6 +6,7 @@ import Theatre from '../../components/Theatre'
 import { PODCASTS, INSTAGRAM, SOCIALS } from '../../lib/site'
 import { WEBINARS } from '../../lib/webinars'
 import { EPISODES } from '../../lib/episodes'
+import { REELS } from '../../lib/reels'
 import { CHAPTERS, toSeconds } from '../../lib/chapters'
 
 /* ==========================================================================
@@ -184,6 +185,28 @@ export default function Events() {
         </div>
       </section>
 
+      <section className="lib-shelf band" aria-labelledby="ig-title">
+        <div className="wrap">
+          <div className="lib-head">
+            <div>
+              <h2 className="sec-head" id="ig-title">On Instagram</h2>
+              <p className="lead">Short, relatable videos from the team. @{INSTAGRAM.split('/')[3]}</p>
+            </div>
+            <Btn href={INSTAGRAM} variant="btn--white">Follow us</Btn>
+          </div>
+          <ul className="reels">
+            {REELS.map((r) => (
+              <li key={r.id}>
+                <a href={`https://www.instagram.com/reel/${r.id}/`} target="_blank" rel="noopener">
+                  <img src={`/img/reel-${r.img}.webp`} alt={`Watch on Instagram: ${r.text}`} loading="lazy" width="480" height="853" />
+                  <span className="mcard-play"><PlayIcon size={24} /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section aria-labelledby="index-title">
         <div className="wrap lib-index">
           <SecIntro title="The index" id="index-title">Everything we cover, and when. Open a video and pick a part.</SecIntro>
@@ -212,7 +235,7 @@ export default function Events() {
             <div>
               <h3>Journal Club</h3>
               <p>Every week on Instagram. Read the prompt, then work through your own open loops.</p>
-              <Btn href={INSTAGRAM}>Follow on Instagram</Btn>
+              <Btn to="/resources/open-loops">Try Open Loops</Btn>
             </div>
             <div>
               <h3>Shorts and new episodes</h3>

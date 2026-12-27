@@ -921,6 +921,14 @@ html[data-size="3"] .mins { white-space: normal; }
 .mcard .mcard-who { margin-top: 4px; font-weight: 700; color: var(--text); }
 .mcard .text-link { position: relative; z-index: 2; padding: 8px 0; }
 
+.reels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.reels a { position: relative; display: block; border-radius: var(--r-m); overflow: hidden; background: #0B0D0F; transition: transform .2s ease; }
+.reels a:hover { transform: translateY(-5px); }
+.reels a:focus-visible { outline: 3px solid #FFD36B; outline-offset: 4px; }
+.reels img { display: block; width: 100%; height: auto; }
+.reels .mcard-play { left: auto; right: 10px; top: 10px; width: 40px; height: 40px; margin: 0; border-width: 2px; }
+.reels .mcard-play svg { width: 20px; height: 20px; }
+
 .lib-index { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 64px; align-items: start; }
 .lib-index details { border-top: 1px solid var(--line); }
 .lib-index details:last-child { border-bottom: 1px solid var(--line); }
@@ -967,6 +975,7 @@ html:has(dialog.theatre[open]) { overflow: hidden; }
   .lib-hero h1 { max-width: none; }
   .mgrid, .mgrid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lib-index { grid-template-columns: minmax(0, 1fr); }
+  .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lib-more { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .theatre { width: 100vw; height: 100dvh; max-height: none; border-radius: 0; }
   .theatre-in { display: block; max-height: none; height: 100%; overflow-y: auto; }
@@ -995,10 +1004,13 @@ html:has(dialog.theatre[open]) { overflow: hidden; }
   .mgrid, .mgrid--4 { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .mcard { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: center; }
   .mcard-pic { border-radius: 10px; }
-  .mcard-play { width: 38px; height: 38px; margin: -19px 0 0 -19px; border-width: 2px; }
-  .mcard-play svg { width: 20px; height: 20px; }
+  .mcard .mcard-play { width: 38px; height: 38px; margin: -19px 0 0 -19px; border-width: 2px; }
+  .mcard .mcard-play svg { width: 20px; height: 20px; }
   .mcard h3 { margin: 0; font-size: 1.1875rem; }
   .mcard-line { display: none; }
+  .reels { display: flex; gap: 12px; margin: 0 -20px; padding: 6px 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 20px; scrollbar-width: none; }
+  .reels::-webkit-scrollbar { display: none; }
+  .reels li { flex: 0 0 168px; scroll-snap-align: start; }
   .mcard .mcard-who { font-weight: 400; font-size: 1rem; }
   .mcard .text-link { font-size: 1rem; }
   .lib-index ol { columns: 1; }
