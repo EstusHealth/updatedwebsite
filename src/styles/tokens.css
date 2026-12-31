@@ -386,14 +386,15 @@ a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 .stage-show { position: relative; padding: 32px 0 14px; }
 .stage-show::before { content: ''; position: absolute; left: 50%; top: 50%; width: 112%; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .09); transform: translate(-50%, -50%); }
 .stage-show > * { position: relative; }
-.stage-thumb { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-m); background: #0B0D0F; overflow: hidden; cursor: pointer; box-shadow: 0 24px 60px rgb(13 18 51 / .42); animation: rise .5s cubic-bezier(.2, .8, .3, 1) both; }
+.stage-link { display: block; color: #fff; text-decoration: none; }
+.stage-link:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: var(--r-m); }
+.stage-thumb { display: block; position: relative; width: 100%; border-radius: var(--r-m); background: #0B0D0F; overflow: hidden; box-shadow: 0 24px 60px rgb(13 18 51 / .42); animation: rise .5s cubic-bezier(.2, .8, .3, 1) both; }
 .stage-thumb img { display: block; width: 100%; height: auto; }
 @keyframes rise { from { transform: translateY(28px); opacity: 0; } }
 .stage-thumb .disc { position: absolute; left: 50%; top: 34%; display: grid; place-items: center; width: 76px; height: 76px; margin: -38px 0 0 -38px; border: 4px solid #fff; border-radius: 50%; background: var(--now); color: #fff; transition: transform .2s ease; }
-.stage-thumb:hover .disc { transform: scale(1.1); }
-.stage-note { margin: 0; padding: 10px 0 0; min-height: 44px; font-weight: 700; font-size: 1.0625rem; }
-.stage-show iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-m); background: #0B0D0F; }
-.stage-close { display: block; min-height: 44px; padding: 10px 0 6px; border: 0; background: none; color: #fff; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.stage-link:hover .disc { transform: scale(1.1); }
+.stage-note { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 10px 0 0; min-height: 44px; font-weight: 700; font-size: 1.0625rem; }
+.stage-go { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 .stage-rail { position: relative; z-index: 2; padding: 8px 0 22px; background: var(--deep); }
 .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 4px; }

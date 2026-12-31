@@ -2,19 +2,22 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BOOK_PATH } from '../lib/site'
 import { HOME_EPISODES as EPISODES } from '../lib/episodes'
-import { Btn, PlayIcon } from './Bits'
+import { Btn } from './Bits'
 
 /* ==========================================================================
    The home hero. What we do and one button, next to the latest from our
    podcast. The logo's four colours are the four episodes: pick one and the
-   whole hero turns that colour. Press play and it plays right there.
+   whole hero turns that colour. The picture opens that episode's own page,
+   where people can watch it or read the main ideas.
 
-   Episodes live in lib/episodes.js. Nothing loads from YouTube until someone
-   presses play.
+   Episodes live in lib/episodes.js. Nothing here loads from YouTube.
    ========================================================================== */
+const Arrow = ({ size = 18 }) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+)
+
 export default function LatestMedia() {
   const [at, setAt] = useState(0)
-  const [playing, setPlaying] = useState(false)
   const show = useRef(null)
   const e = EPISODES[at]
 
@@ -34,27 +37,19 @@ export default function LatestMedia() {
         </div>
 
         <div className="stage-show" ref={show}>
-          {playing ? (
-            <>
-              <iframe
-                key={e.videoId} src={`https://www.youtube-nocookie.com/embed/${e.videoId}?autoplay=1&rel=0`}
-                title={`${e.title}, with ${e.guest}`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                referrerPolicy="strict-origin-when-cross-origin" allowFullScreen
+          <Link className="stage-link" key={at} to={e.path}>
+            <span className="stage-thumb">
+              <img
+                src={`/img/episode-${e.ep}.webp`} srcSet={`/img/episode-${e.ep}-720.webp 720w, /img/episode-${e.ep}.webp 1280w`}
+                sizes="(max-width: 760px) 94vw, 540px" alt="" width="1280" height="720"
               />
-              <button type="button" className="stage-close" onClick={() => setPlaying(false)}>Close the video</button>
-            </>
-          ) : (
-            <>
-              <button type="button" className="stage-thumb" key={at} onClick={() => setPlaying(true)} aria-label={`Play ${e.title}, with ${e.guest}, ${e.mins} minutes`}>
-                <img
-                  src={`/img/episode-${e.ep}.webp`} srcSet={`/img/episode-${e.ep}-720.webp 720w, /img/episode-${e.ep}.webp 1280w`}
-                  sizes="(max-width: 760px) 94vw, 540px" alt="" width="1280" height="720"
-                />
-                <span className="disc"><PlayIcon size={40} /></span>
-              </button>
-              <p className="stage-note">With {e.guest}, {e.mins} min</p>
-            </>
-          )}
+              <span className="disc"><Arrow size={38} /></span>
+            </span>
+            <span className="stage-note">
+              <span><span className="sr">{e.title}. </span>With {e.guest}, {e.mins} min</span>
+              <span className="stage-go">Watch or read it</span>
+            </span>
+          </Link>
         </div>
       </div>
 
@@ -64,7 +59,7 @@ export default function LatestMedia() {
             <h2 id="pick-title">Pick an episode</h2>
             <Link className="text-link" to="/events">
               See all episodes
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+              <Arrow />
             </Link>
           </div>
           <div className="stage-picks" role="group" aria-labelledby="pick-title">
