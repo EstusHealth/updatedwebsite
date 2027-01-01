@@ -101,12 +101,11 @@ const BIOS = [
   {
     id: 'liam', name: 'Liam Fagan', img: '/team-liam.jpg',
     role: 'Founder and clinical supervisor',
-    status: 'Small caseload. New therapy clients see Nik or Nam', statusClosed: true,
+    status: 'New therapy clients see Nik or Nam', statusClosed: true,
     opening: 'Liam gamifies his own laundry. He builds systems that fit your brain, not the other way around.',
     listTitle: 'What Liam does here',
     list: [
-      'Sees a small caseload',
-      'Busy with assessments, supervision and operations',
+      'Runs Estus and supervises the team',
       'Hosts our podcast, Performance Lab: Protocols',
       'Driving assessments in Perth, opening soon',
     ],
