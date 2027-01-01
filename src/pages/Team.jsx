@@ -102,6 +102,17 @@ const BIOS = [
       ['Named Estus after', 'The healing item in Dark Souls'],
       ['Off the clock', 'Lawn care, storm chasing and engineering documentaries'],
     ],
+    pc: {
+      short: 'Ryzen 7 5700X3D, RTX 4070 Super, 32GB RAM. Noctua cooler and fans.',
+      parts: [
+        ['CPU', 'AMD Ryzen 7 5700X3D'],
+        ['GPU', 'Nvidia GeForce RTX 4070 Super'],
+        ['RAM', '32GB DDR4'],
+        ['Cooler', 'Noctua NH-D15, with Noctua fans'],
+        ['Case', 'Lian Li Lancool II'],
+      ],
+      photo: { src: '/img/liam-pc-720.webp', alt: "Liam's PC in a white case with a glass side, showing two beige Noctua cooler towers", w: 720, h: 675 },
+    },
     works: ['PDA profiles', 'Executive function', 'Late diagnosis', 'Gaming-informed therapy', 'Complex health'],
     podcast: PODCASTS.performanceLab,
     waitlist: true,
