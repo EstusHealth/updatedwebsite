@@ -41,7 +41,7 @@ export const ROUTES = [
 
   // Services
   { path: '/services/occupational-therapy', label: 'Occupational Therapy', group: 'Services', priority: 0.8, lastmod: '2026-12-22' },
-  { path: '/services/small-hinges', label: 'Small Hinges Programs', group: 'Services', priority: 0.8, lastmod: '2026-12-22' },
+  { path: '/services/small-hinges', label: 'Quick wins', group: 'Services', priority: 0.8, lastmod: '2027-01-01' },
   { path: '/services/gaming-informed-therapy', label: 'Gaming-Informed Therapy', group: 'Services', priority: 0.8, lastmod: '2026-12-22' },
   { path: '/services/assessments-reports', label: 'Assessments & Reports', group: 'Services', priority: 0.8, lastmod: '2026-12-22' },
 

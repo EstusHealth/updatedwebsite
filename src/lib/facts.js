@@ -1,6 +1,6 @@
 /* ==========================================================================
    Practice facts shown on more than one page: fee, funding, team, FAQ and
-   Small Hinges. Change them here and every page follows, including /ai.
+   quick wins. Change them here and every page follows, including /ai.
    ========================================================================== */
 export const RATE = '$193.99'
 export const RATE_NUMBER = 193.99
@@ -42,13 +42,15 @@ export const FAQ = [
   { q: 'What if we are not the right fit?', a: 'We will say so honestly and help you find someone who is.' },
 ]
 
-/* Small Hinges: six single-session OT hinges. Each hinge is one session.
-   People pick one, a few or all six, so a program is 1 to 6 sessions. */
-export const HINGES = [
-  { id: 'sleep', h: 'Sleep', p: 'A wind-down that suits your brain and a sleep window you can actually keep.', out: 'A wind-down routine and a set bedtime window' },
-  { id: 'morning', h: 'Mornings', p: 'Up and out the door without burning your energy before the day starts.', out: 'A morning sequence with the decisions taken out' },
-  { id: 'energy', h: 'Energy', p: 'Spend energy on purpose, with rest built in rather than earned.', out: 'A weekly energy budget' },
-  { id: 'load', h: 'Mental load', p: 'Fewer things held in your head, so the important ones get done.', out: 'One place for everything, and a way to empty your head' },
-  { id: 'transitions', h: 'Transitions', p: 'Easier switches between tasks, places and parts of the day.', out: 'A switch routine for your hardest change of the day' },
-  { id: 'shutdown', h: 'Shutdown', p: 'A clear end to the work day, so your brain can clock off.', out: 'A five minute end-of-day ritual' },
+/* Quick wins (was Small Hinges): one thing, one session. `say` is how a parent
+   would put it. `how` is what an OT does about it, for people who have never
+   seen an OT. Keep every `how` to what we do, never what will change: no
+   promises (Ahpra advertising rules). Up to six sessions. */
+export const QUICK_WINS = [
+  { id: 'screens', h: 'Screen time', say: 'Turning it off ends in a fight.', how: "We plan how a game ends, not just when. You leave with a switch-off routine to try." },
+  { id: 'homework', h: 'Homework', say: 'It takes two hours to start.', how: 'We look at the spot, the noise and the first step. You leave with a set-up to try that night.' },
+  { id: 'house', h: 'Helping around the house', say: 'I ask five times, then do it myself.', how: 'We take one job and make it easy to see, start and finish. You leave with that job set up.' },
+  { id: 'mornings', h: 'Mornings', say: 'Getting out the door is a battle.', how: 'We take decisions out of the morning. You leave with a short order for what happens when.' },
+  { id: 'bedtime', h: 'Bedtime', say: 'It drags on all night.', how: 'We look at the light, the noise and the hour before bed. You leave with a wind-down to try.' },
+  { id: 'energy', h: 'Energy', say: "Everyone's wiped out by Wednesday.", how: 'We work out what drains and what refills. You leave with a plan for the week with rest in it.' },
 ]

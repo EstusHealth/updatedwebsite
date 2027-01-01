@@ -38,7 +38,7 @@ export const CAPACITY = {
 // finder points to it, but it is out of the menus (site map v2, October 2026).
 export const SERVICES = [
   { to: '/services/occupational-therapy', label: 'Ongoing OT', line: 'Regular sessions on daily life' },
-  { to: '/services/small-hinges', label: 'Small Hinges', line: 'One to six sessions, one thing each' },
+  { to: '/services/small-hinges', label: 'Quick wins', line: 'One thing, one session' },
   { to: '/services/gaming-informed-therapy', label: 'Gaming-informed therapy', line: 'Therapy through the games you love' },
   { to: '/resources/driving-ot', label: 'Driving OT', line: 'Opening soon in Perth', soon: true },
 ]

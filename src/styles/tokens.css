@@ -565,23 +565,13 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
 .who .nm { font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; line-height: 1.1; color: var(--heading); }
 .who .ln { font-size: 1.0625rem; line-height: 1.45; color: var(--text-soft); }
 
-/* 15 · SMALL HINGES ======================================================= */
-.hinges { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; align-items: start; }
-.hinge-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.hinge { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 6px 22px; text-align: left; cursor: pointer; border: 0; border-radius: var(--r-m); background: var(--surface-2); color: var(--text); padding: 20px; align-content: start; grid-template-rows: auto auto auto 1fr; }
-.hinge:hover { background: var(--sky); }
-.hinge[aria-pressed="true"] { background: var(--tint-teal); }
-.hinge b { font-family: var(--f-head); font-weight: 700; font-size: 1.5rem; line-height: 1.1; color: var(--heading); }
-.hinge span { font-size: 1.0625rem; line-height: 1.45; color: var(--text-soft); }
-.hinge .out { color: var(--text); margin-top: 6px; }
-.hinge .leaf { grid-row: 1 / span 4; width: 132px; aspect-ratio: 3 / 4; position: relative; display: block; border-radius: 6px; background: #121838; }
-.hinge .leaf video, .hinge .leaf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
-.hinge .panel { position: absolute; inset: 0; border-radius: 6px; transform-origin: left; transition: transform .55s cubic-bezier(.3, .9, .4, 1); background: var(--door, #344982); box-shadow: inset 0 0 0 9px rgb(255 255 255 / .16); }
-.hinge .panel::after { content: ''; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #FFD36B; right: 16px; top: 50%; }
-.hinge[aria-pressed="true"] .panel { transform: perspective(520px) rotateY(-82deg); }
-.hinge:hover .panel { transform: perspective(520px) rotateY(-14deg); }
-.hinge[aria-pressed="true"]:hover .panel { transform: perspective(520px) rotateY(-82deg); }
-.hinge-sum { position: sticky; top: 100px; }
+/* 15 · QUICK WINS ========================================================= */
+.wins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; margin: 0; padding: 0; list-style: none; }
+.wins img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); }
+.wins h3 { margin-top: 18px; font-size: 1.625rem; }
+.wins p { margin: 8px 0 0; color: var(--text-soft); }
+.wins .say { margin-top: 4px; font-weight: 700; color: var(--text); }
+.wins-else { margin: 48px 0 0; font-size: 1.25rem; }
 
 /* 16 · FOOTER ============================================================= */
 .foot { background: var(--foot-bg); color: var(--on-dark-soft); }
@@ -707,8 +697,9 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
 }
 @media (max-width: 1000px) {
   .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-split, .finder, .hinges, .two-col { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .answer, .hinge-sum { position: static; }
+  .hero-split, .finder, .two-col { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .answer { position: static; }
+  .wins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3, .grid-4, .kv, .kv--4, .lib, .numgrid, .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seq { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
@@ -723,15 +714,14 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
   section { padding: 60px 0; }
   .wrap { padding-left: 20px; padding-right: 20px; }
   .hero, .hero--page { padding: 48px 0; }
-  .grid-2, .grid-3, .grid-4, .kv, .kv--4, .lib, .numgrid, .game-grid, .crew, .watch, .doors, .hinge-list, .seq, .seq--3, .foot-doors { grid-template-columns: minmax(0, 1fr); }
+  .grid-2, .grid-3, .grid-4, .kv, .kv--4, .lib, .numgrid, .game-grid, .crew, .watch, .doors, .seq, .seq--3, .foot-doors { grid-template-columns: minmax(0, 1fr); }
   .seq { gap: 24px; }
   .seq > li { padding: 0 0 0 72px; min-height: 56px; }
   .seq > li:not(:last-child)::after { display: block; top: 52px; bottom: -24px; left: 25px; right: auto; width: 3px; height: auto; }
   .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .moments p { font-size: 1.1875rem; margin-top: 12px; }
   .clip { border-radius: 18px; }
-  .hinge { grid-template-columns: 104px minmax(0, 1fr); padding: 16px; gap: 6px 16px; }
-  .hinge .leaf { width: 104px; }
+  .wins { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .crew li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 20px; align-items: center; }
   .crew img { border-radius: var(--r-m); }
   .crew h3 { margin-top: 0; font-size: 1.5rem; }
@@ -782,17 +772,15 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 .door--ot > img { right: 0; top: 0; bottom: 0; width: 42%; height: 100%; object-position: 50% 30%; }
 .door--game { padding-right: 42%; }
 .door--game > img { right: 0; top: 0; width: 38%; height: 100%; object-position: 50% 30%; }
-.door--hinge::after { content: ''; position: absolute; right: 36px; bottom: 0; width: 92px; height: 150px; background: #FFD36B; clip-path: polygon(0 0, 100% 16%, 100% 100%, 0 100%); transform-origin: left; }
-.door--hinge::before { content: ''; position: absolute; right: 36px; bottom: 0; width: 118px; height: 150px; background: #134F5A; }
-.door--hinge::after { z-index: 1; right: 62px; }
-.door--hinge p, .door--hinge .go { max-width: calc(100% - 150px); position: relative; z-index: 2; }
+.door--hinge { padding-right: 42%; }
+.door--hinge > img { right: 0; top: 0; width: 38%; height: 100%; object-position: 20% 50%; }
 @media (max-width: 680px) {
   .door--ot { padding: 28px 28px 300px; }
   .door--ot > img { left: 0; top: auto; bottom: 0; width: 100%; height: 270px; object-position: 50% 22%; }
   .door--game { padding: 200px 28px 28px; }
   .door--game > img { left: 0; width: 100%; height: 176px; object-position: 50% 14%; }
-  .door--hinge::before, .door--hinge::after { display: none; }
-  .door--hinge p, .door--hinge .go { max-width: none; }
+  .door--hinge { padding: 200px 28px 28px; }
+  .door--hinge > img { left: 0; width: 100%; height: 176px; }
   .door--drive .btn { width: 100%; }
 }
 

@@ -66,9 +66,10 @@ export default function Home() {
               <img src="/clips/headphones.webp" alt="" loading="lazy" width="540" height="720" />
             </Link>
             <Link to="/services/small-hinges" className="door door--hinge">
-              <h3>Small Hinges</h3>
-              <p>One session, one thing: sleep, mornings, energy, mental load, transitions or switching off.</p>
-              <span className="go">Pick your hinges</span>
+              <img src="/img/quick-homework.webp" alt="" loading="lazy" width="900" height="675" />
+              <h3>Quick wins</h3>
+              <p>New to OT? Pick one thing, like screen time, homework or mornings. One session.</p>
+              <span className="go">See what we can help with</span>
             </Link>
             <Link to="/services/gaming-informed-therapy" className="door door--game">
               <img src="/clips/gaming-door.webp" alt="" loading="lazy" width="700" height="671" />

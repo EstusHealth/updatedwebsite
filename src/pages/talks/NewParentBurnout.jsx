@@ -57,7 +57,7 @@ const TALK = {
   guest: { name: 'Nic Voican', about: 'Nic is an occupational therapist and the founder of Kintsugi OT in Newcastle, where he works mostly with autistic adults. He is also a dad of two.' },
   related: [
     ['Autistic burnout quiz', '/resources/burnout-quiz', 'See where you are right now.'],
-    ['Small Hinges', '/services/small-hinges', 'One session on one thing, such as sleep, mornings or mental load.'],
+    ['Quick wins', '/services/small-hinges', 'One session on one thing, such as bedtime, mornings or energy.'],
     ['Saying no: boundary setting', '/events/boundary-setting', 'The free workshop Liam and Nic ran together.'],
   ],
 }
