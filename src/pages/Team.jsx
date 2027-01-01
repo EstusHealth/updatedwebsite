@@ -111,6 +111,7 @@ const BIOS = [
     ],
     story: 'He came to OT from accounting, finance and university libraries, because he wanted to help people build systems that work for them. Direct, practical, and built around real life.',
     facts: [
+      ['At Estus since', 'May 2025, when he founded it'],
       ['Playing', "Roblox, UFC 5, Elden Ring and GTA 6. Still Tony Hawk's Pro Skater, where he's ranked top four in the world for speedruns."],
       ['Plays on', 'PC and PlayStation'],
       ['Named Estus after', 'The healing item in Dark Souls'],

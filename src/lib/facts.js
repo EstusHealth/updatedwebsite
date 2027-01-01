@@ -23,7 +23,7 @@ export const TEAM = [
 export const STAY = {
   head: 'Our OTs stay.',
   short: 'Every OT who has joined Estus is still here.',
-  dates: 'Nam joined in May 2025 as a founding OT. Nik joined in September 2025. Both are staying for 2027.',
+  dates: 'Liam founded Estus in May 2025. Nam joined that same month as a founding OT, and Nik joined in September 2025. All three are here for 2027.',
 }
 // Largest size available for each portrait, for srcset.
 export const PORTRAIT_MAX = { nik: 564, nam: 589, liam: 720 }
