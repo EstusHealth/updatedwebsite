@@ -40,6 +40,7 @@ const BIOS = [
     facts: [
       ['At Estus since', 'September 2025'],
       ['Playing', 'The Finals, Minecraft and Dead by Daylight. Rocket League too, badly. His clients love teaching him.'],
+      ['Plays on', 'PC and PlayStation'],
       ['Board game', 'Catan'],
       ['Speaks', 'English, Hindi, Gujarati and Sindhi'],
     ],
@@ -62,6 +63,7 @@ const BIOS = [
     facts: [
       ['At Estus since', 'May 2025, as a founding OT'],
       ['Playing', 'Minecraft, Roblox, Sea of Thieves and Repo. Always up for co-op.'],
+      ['Plays on', 'PC and Xbox'],
       ['Training', 'Football and gym'],
       ['Building', 'His own PC'],
       ['Speaks', 'More than one language'],
@@ -83,7 +85,8 @@ const BIOS = [
     ],
     story: 'He came to OT from accounting, finance and university libraries, because he wanted to help people build systems that work for them. Direct, practical, and built around real life.',
     facts: [
-      ['Playing', "Tony Hawk's Pro Skater. Ranked top four in the world for speedruns."],
+      ['Playing', "Roblox, UFC 5, Elden Ring and GTA 6. Still Tony Hawk's Pro Skater, where he's ranked top four in the world for speedruns."],
+      ['Plays on', 'PC and PlayStation'],
       ['Named Estus after', 'The healing item in Dark Souls'],
       ['Off the clock', 'Lawn care, storm chasing and engineering documentaries'],
     ],
