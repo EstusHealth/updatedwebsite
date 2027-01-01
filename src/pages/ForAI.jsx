@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import SEO, { breadcrumb, ORG_ID } from '../components/SEO'
 import { PageHero } from '../components/Bits'
-import { RATE, FUNDING, FAQ, TEAM, QUICK_WINS, STAY } from '../lib/facts'
+import { RATE, FUNDING, FAQ, TEAM, SHORT_TERM, STAY } from '../lib/facts'
 import { CAPACITY, EMAIL } from '../lib/site'
 import { ORIGIN } from '../lib/origin'
 
 /*
   /ai: key facts for AI assistants, answer engines and agents.
 
-  Plain, factual, one page. Fees, funding, FAQ, team and quick wins are
+  Plain, factual, one page. Fees, funding, FAQ, team and short-term OT are
   imported from src/lib/facts.js, like every other page, so this page cannot drift
   from the rest of the site. Update that file, not this page. Bump
   UPDATED when the hand-written text below changes.
@@ -25,7 +25,7 @@ const WHO = [
 
 const SERVICES = [
   ['Occupational Therapy', '/services/occupational-therapy', 'Ongoing neuroaffirming OT: executive function, daily routines, sensory and emotional regulation, work and study, and life transitions.'],
-  ['Quick wins (single-session OT)', '/services/small-hinges', `One online session on one thing that is hard at home, with something to try that week. Formerly called Small Hinges. Add more if wanted, up to six sessions. Common areas: ${QUICK_WINS.map((q) => q.h.toLowerCase()).join(', ')}.`],
+  ['Short-term OT', '/services/small-hinges', `One online session on one thing that is hard at home, with something to try that week. Formerly called Small Hinges. Add more if wanted, up to six sessions. Common areas: ${SHORT_TERM.map((q) => q.h.toLowerCase()).join(', ')}.`],
   ['Gaming-Informed Therapy', '/services/gaming-informed-therapy', 'Therapy that uses games as a real clinical medium, plus a private, clinician-moderated Minecraft Bedrock server for clients between sessions.'],
   ['Assessments & Reports', '/services/assessments-reports', 'Functional capacity assessments, NDIS reports and OT documentation. Done by Nik Peshwani.'],
   ['Driving OT (coming soon)', '/resources/driving-ot', 'In-person driving assessments in Perth for learner drivers and fitness to drive. Waitlist open now.'],

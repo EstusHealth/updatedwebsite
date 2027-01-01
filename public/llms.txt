@@ -15,7 +15,7 @@ Important notes:
 ## Services
 
 - [Occupational Therapy](https://www.estushealth.com.au/services/occupational-therapy): Neuroaffirming OT for autistic adults, teens, PDA profiles, and ADHD.
-- [Quick wins](https://www.estushealth.com.au/services/small-hinges): One online OT session on one thing that is hard at home (screen time, homework, helping around the house, mornings, bedtime, energy). Formerly Small Hinges. Add more if wanted, up to six sessions.
+- [Short-term OT](https://www.estushealth.com.au/services/small-hinges): One online OT session on one thing that is hard at home (screen time, homework, helping around the house, mornings, bedtime, energy). Formerly Small Hinges. Add more if wanted, up to six sessions.
 - [Gaming-Informed Therapy](https://www.estushealth.com.au/services/gaming-informed-therapy): Therapy that uses gaming as a genuine clinical medium, plus a private, whitelisted, clinician-moderated Minecraft Bedrock server for clients between sessions.
 - [Assessments & Reports](https://www.estushealth.com.au/services/assessments-reports): Functional capacity and OT assessments, including NDIS reports. Done by Nik Peshwani.
 

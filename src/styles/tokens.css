@@ -565,13 +565,13 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
 .who .nm { font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; line-height: 1.1; color: var(--heading); }
 .who .ln { font-size: 1.0625rem; line-height: 1.45; color: var(--text-soft); }
 
-/* 15 · QUICK WINS ========================================================= */
-.wins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; margin: 0; padding: 0; list-style: none; }
-.wins img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); }
-.wins h3 { margin-top: 18px; font-size: 1.625rem; }
-.wins p { margin: 8px 0 0; color: var(--text-soft); }
-.wins .say { margin-top: 4px; font-weight: 700; color: var(--text); }
-.wins-else { margin: 48px 0 0; font-size: 1.25rem; }
+/* 15 · SHORT-TERM OT ========================================================= */
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; margin: 0; padding: 0; list-style: none; }
+.areas img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); }
+.areas h3 { margin-top: 18px; font-size: 1.625rem; }
+.areas p { margin: 8px 0 0; color: var(--text-soft); }
+.areas .say { margin-top: 4px; font-weight: 700; color: var(--text); }
+.areas-else { margin: 48px 0 0; font-size: 1.25rem; }
 
 /* 16 · FOOTER ============================================================= */
 .foot { background: var(--foot-bg); color: var(--on-dark-soft); }
@@ -699,7 +699,7 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
   .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-split, .finder, .two-col { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .answer { position: static; }
-  .wins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3, .grid-4, .kv, .kv--4, .lib, .numgrid, .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seq { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
@@ -721,7 +721,7 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
   .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .moments p { font-size: 1.1875rem; margin-top: 12px; }
   .clip { border-radius: 18px; }
-  .wins { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .areas { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .crew li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 20px; align-items: center; }
   .crew img { border-radius: var(--r-m); }
   .crew h3 { margin-top: 0; font-size: 1.5rem; }

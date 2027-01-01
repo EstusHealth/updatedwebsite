@@ -19,19 +19,19 @@ const WHO = [
 ]
 
 const OT = { service: 'Ongoing OT', to: '/services/occupational-therapy', withWho: 'Nik or Nam' }
-const quickWin = (name) => ({
-  service: `Quick win: ${name.toLowerCase()}`, to: '/services/small-hinges', withWho: 'Nik or Nam',
+const shortTerm = (name) => ({
+  service: `Short-term OT: ${name.toLowerCase()}`, to: '/services/small-hinges', withWho: 'Nik or Nam',
   why: `One session on ${name.toLowerCase()}, with something to use that week. Add more sessions if you want them, or stop there.`,
 })
 
 const NEEDS = [
-  { id: 'mornings', label: 'Getting out the door', ...quickWin('Mornings') },
-  { id: 'sleep', label: 'Sleep', ...quickWin('Sleep'), tool: ['Chronotype quiz', '/resources/chronotype-quiz'] },
+  { id: 'mornings', label: 'Getting out the door', ...shortTerm('Mornings') },
+  { id: 'sleep', label: 'Sleep', ...shortTerm('Sleep'), tool: ['Chronotype quiz', '/resources/chronotype-quiz'] },
   { id: 'starting', label: 'Starting and finishing things', ...OT, why: 'Planning, starting and following through is everyday OT work. We build systems that fit your brain.', tool: ['Energy quiz', '/resources/energy-quiz'] },
   { id: 'sensory', label: 'Noise, light and clothes', ...OT, why: 'We work out what costs the most, then change the space and the routine around it.', tool: ['Sensory profile', '/resources/sensory-profile'] },
   { id: 'school', label: 'School, anxiety or friends', ...OT, why: 'Regular sessions on the parts of the week that feel hardest, at a pace that feels safe.' },
   { id: 'empty', label: 'Running on empty', ...OT, why: 'We look at where the energy goes, then take some of the load off.', tool: ['Burnout quiz', '/resources/burnout-quiz'] },
-  { id: 'shutdown', label: 'Switching off after work', ...quickWin('Switching off') },
+  { id: 'shutdown', label: 'Switching off after work', ...shortTerm('Switching off') },
   { id: 'games', label: 'Games are the way in', service: 'Gaming-informed therapy', to: '/services/gaming-informed-therapy', withWho: 'Nik or Nam', why: 'OT through the games you already love, plus our private Minecraft server between sessions.' },
   { id: 'report', label: 'An assessment or report', service: 'Assessments and reports', to: '/services/assessments-reports', withWho: 'Nik', why: 'Functional capacity assessments, NDIS reports and OT documentation, done in a low-demand way.' },
   { id: 'driving', label: 'Learning to drive', service: 'Driving OT', to: '/resources/driving-ot', withWho: 'Liam', soon: true, why: 'In-person driving assessments in Perth are opening soon. Join the waitlist and we will tell you when.' },

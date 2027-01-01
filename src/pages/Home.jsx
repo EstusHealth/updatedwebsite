@@ -66,8 +66,8 @@ export default function Home() {
               <img src="/clips/headphones.webp" alt="" loading="lazy" width="540" height="720" />
             </Link>
             <Link to="/services/small-hinges" className="door door--hinge">
-              <img src="/img/quick-homework.webp" alt="" loading="lazy" width="900" height="675" />
-              <h3>Quick wins</h3>
+              <img src="/img/homework-900.webp" alt="" loading="lazy" width="900" height="675" />
+              <h3>Short-term OT</h3>
               <p>New to OT? Pick one thing, like screen time, homework or mornings. One session.</p>
               <span className="go">See what we can help with</span>
             </Link>

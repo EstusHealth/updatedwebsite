@@ -47,7 +47,7 @@ export const PAGES = {
   '/services/occupational-therapy': page(() => import('../pages/services/OccupationalTherapy')),
   '/services/gaming-informed-therapy': page(() => import('../pages/services/GamingInformedTherapy')),
   '/services/assessments-reports': page(() => import('../pages/services/AssessmentsReports')),
-  '/services/small-hinges': page(() => import('../pages/services/QuickWins')),
+  '/services/small-hinges': page(() => import('../pages/services/ShortTermOT')),
 
   '/resources': page(() => import('../pages/resources/ResourcesHub')),
   '/resources/understanding-pda': page(() => import('../pages/resources/UnderstandingPDA')),

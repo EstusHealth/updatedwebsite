@@ -1,6 +1,6 @@
 /* ==========================================================================
    Practice facts shown on more than one page: fee, funding, team, FAQ and
-   quick wins. Change them here and every page follows, including /ai.
+   short-term OT. Change them here and every page follows, including /ai.
    ========================================================================== */
 export const RATE = '$193.99'
 export const RATE_NUMBER = 193.99
@@ -42,11 +42,11 @@ export const FAQ = [
   { q: 'What if we are not the right fit?', a: 'We will say so honestly and help you find someone who is.' },
 ]
 
-/* Quick wins (was Small Hinges): one thing, one session. `say` is how a parent
+/* Short-term OT (was Small Hinges): one thing, one session. `say` is how a parent
    would put it. `how` is what an OT does about it, for people who have never
    seen an OT. Keep every `how` to what we do, never what will change: no
    promises (Ahpra advertising rules). Up to six sessions. */
-export const QUICK_WINS = [
+export const SHORT_TERM = [
   { id: 'screens', h: 'Screen time', say: 'Turning it off ends in a fight.', how: "We plan how a game ends, not just when. You leave with a switch-off routine to try." },
   { id: 'homework', h: 'Homework', say: 'It takes two hours to start.', how: 'We look at the spot, the noise and the first step. You leave with a set-up to try that night.' },
   { id: 'house', h: 'Helping around the house', say: 'I ask five times, then do it myself.', how: 'We take one job and make it easy to see, start and finish. You leave with that job set up.' },
