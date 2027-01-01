@@ -14,9 +14,9 @@ export const FUNDING = [
 ]
 
 export const TEAM = [
-  { id: 'nik', name: 'Nik Peshwani', who: 'Assessments and ongoing therapy', blurb: 'Experimenter energy. Tries it on himself before he suggests it to you.', img: '/img/nik' },
-  { id: 'nam', name: 'Nam Lang', who: 'Ongoing therapy', blurb: 'Storyteller energy. Meets you through the game or story you already love.', img: '/img/nam' },
-  { id: 'liam', name: 'Liam Fagan', who: 'Founder and clinical supervisor', blurb: "Systems energy. If it can be tracked or turned into a system, Liam's tried it on himself first.", img: '/img/liam' },
+  { id: 'nik', name: 'Nik Peshwani', who: 'Assessments and ongoing therapy', blurb: 'Helps teens and adults with getting started, sleep and late diagnosis. Tries it on himself first.', img: '/img/nik' },
+  { id: 'nam', name: 'Nam Lang', who: 'Ongoing therapy', blurb: 'Helps kids, teens and young adults through the anime, games and stories they already love.', img: '/img/nam' },
+  { id: 'liam', name: 'Liam Fagan', who: 'Founder and clinical supervisor', blurb: 'Runs Estus and supervises the team. Came to OT from accounting and libraries.', img: '/img/liam' },
 ]
 // Largest size available for each portrait, for srcset.
 export const PORTRAIT_MAX = { nik: 564, nam: 589, liam: 720 }
