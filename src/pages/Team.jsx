@@ -1,6 +1,6 @@
 import SEO, { breadcrumb, ORG_ID } from '../components/SEO'
-import { PageHero, CapacityNotice, CTABand, Btn, No, LivePortrait, SecIntro } from '../components/Bits'
-import { CAPACITY, PODCASTS } from '../lib/site'
+import { PageHero, CapacityNotice, CTABand, Btn, No, LivePortrait, SecIntro, Ticks } from '../components/Bits'
+import { BOOK_PATH, CAPACITY, DRIVING_WAITLIST, PODCASTS } from '../lib/site'
 import { ORIGIN } from '../lib/origin'
 
 const PRINCIPLES = [
@@ -17,55 +17,104 @@ const DONT = [
   ['Pushing through at any cost', 'we don\'t believe in "no pain, no gain" approaches. Sustainable progress respects capacity limits.'],
 ]
 
+/* Each profile answers three things, in this order: is this person for me,
+   what are sessions like, and who are they outside work.
+
+   Ahpra: no "specialist", "specialises" or "expert". OTs have no specialist
+   registration. No promises about results, and no quotes from clients.
+   No ages either: who someone sees depends on what they need. */
 const BIOS = [
   {
-    id: 'nik', name: 'Nik Peshwani', img: '/team-nik.jpg', archetype: 'Experimenter',
+    id: 'nik', name: 'Nik Peshwani', img: '/team-nik.jpg',
     role: 'Occupational therapist. Clinical lead, executive function',
-    status: CAPACITY.clinicianStatus, statusClosed: false,
-    opening: "Nik tests it on himself before he'll ever suggest it to you, and he'll tell you straight when something isn't working.",
-    approach: "Turned down a place in medical school, realising he wanted to improve quality of life, not just treat illness. Brings a gaming-informed, identity-respecting lens, particularly for high-masking people who've spent years being told they're fine. Leads with curiosity instead of labels.",
-    interests: 'Currently deep into The Finals. Plays Minecraft, Dead by Daylight, and Rocket League ("badly," by his own admission, but his clients love teaching him). Catan is his all-time favourite board game. Big into fitness, macros, nutrition, and supplements. A lifelong learner who experiments on himself before recommending anything to clients. Speaks Hindi, Gujarati, English, and Sindhi.',
-    works: ['Assessments & reports', 'Executive function', 'ADHD', 'Adolescents & adults', 'Sleep', 'Sensory profiles', 'Hypermobility & pain', 'Late diagnosis'],
+    status: CAPACITY.clinicianStatus,
+    opening: "Nik tests it on himself before he suggests it to you. If something isn't working, he'll tell you straight.",
+    listTitle: 'Nik might suit you if',
+    list: [
+      "You know what to do, but you can't get started",
+      "You found out late, or you've spent years being told you're fine",
+      'You need an assessment or a report',
+    ],
+    story: 'He starts with curiosity, not labels, and games are welcome in the session. Nik turned down a place in medical school because he wanted to work on quality of life.',
+    facts: [
+      ['Playing', 'The Finals, Minecraft and Dead by Daylight. Rocket League too, badly. His clients love teaching him.'],
+      ['Board game', 'Catan'],
+      ['Speaks', 'English, Hindi, Gujarati and Sindhi'],
+    ],
+    works: ['Executive function', 'ADHD', 'Late diagnosis', 'Sleep', 'Sensory profiles', 'Hypermobility and pain', 'Assessments and reports'],
     podcast: PODCASTS.otAndYap,
+    book: true,
   },
   {
-    id: 'nam', name: 'Nam Lang', img: '/team-nam.jpg', archetype: 'Storyteller',
+    id: 'nam', name: 'Nam Lang', img: '/team-nam.jpg',
     role: 'Occupational therapist. Clinical lead, gaming and anime-informed therapy',
-    status: CAPACITY.clinicianStatus, statusClosed: false,
-    opening: "Nam meets people through the story they're already inside of: anime, a game, a build. He works from there.",
-    approach: "Specialises in autistic youth and young adults through the things they already care about. Anime, gaming, and storytelling aren't rewards in his sessions, they're the medium. Interests are windows into how someone thinks, what they value, and where they feel most themselves.",
-    interests: 'Uses anime storylines as therapeutic tools. Keen sportsperson: football, gym, always training for something. PC and Xbox gamer (Minecraft, Roblox, Sea of Thieves, Repo), always open to co-op. Currently building a PC with a wood-grain CPU cooler. Speaks multiple languages, and brings a multicultural lens to his clinical work.',
-    works: ['Anime-informed therapy', 'Gaming-informed therapy', 'Youth & young adults', 'Screen & gaming transitions', 'Daily living independence', 'Minecraft server', 'Paediatrics'],
+    status: CAPACITY.clinicianStatus,
+    opening: 'Nam starts with what you already love: an anime, a game, a build. Then he works from there.',
+    listTitle: 'Nam might suit you if',
+    list: [
+      'Talking about yourself is hard, but talking about your favourite game is easy',
+      'Turning the game off is the hardest part of the day',
+      'You want to do more for yourself at home',
+    ],
+    story: "Anime, games and stories aren't a reward for doing therapy. They are how the therapy happens. What you love shows how you think and what matters to you.",
+    facts: [
+      ['Playing', 'Minecraft, Roblox, Sea of Thieves and Repo. Always up for co-op.'],
+      ['Training', 'Football and gym'],
+      ['Building', 'A PC with a wood-grain cooler'],
+      ['Speaks', 'More than one language'],
+    ],
+    works: ['Gaming-informed therapy', 'Anime-informed therapy', 'Screen and gaming transitions', 'Daily living', 'Minecraft server'],
     podcast: null,
+    book: true,
   },
   {
-    id: 'liam', name: 'Liam Fagan', img: '/team-liam.jpg', archetype: 'Systems & structure',
+    id: 'liam', name: 'Liam Fagan', img: '/team-liam.jpg',
     role: 'Founder and clinical supervisor',
-    status: 'Limited availability. Clinical supervision', statusClosed: true,
-    opening: "The kind of person who gamifies his own laundry. If it can be tracked or turned into a system, Liam's tried it on himself first.",
-    approach: 'Came to OT through accounting, finance, and university librarianship before realising he wanted to help people build systems that work for their brains. Sessions are direct, practical, and built around real life, not textbook goals.',
-    interests: "Outside the clinic, Liam's interests run to lawn care, storm chasing, spreadsheets and engineering documentaries. He spends his downtime reading nutrition labels. Also holds a top-four world record speedrun in Tony Hawk's Pro Skater, and named the company after the healing item in Dark Souls.",
-    works: ['PDA profiles', 'Gaming-informed therapy', 'Executive function', 'Late diagnosis', 'Complex health', 'Autism'],
+    status: 'New therapy clients see Nik or Nam', statusClosed: true,
+    opening: 'Liam gamifies his own laundry. He builds systems that fit your brain, not the other way around.',
+    listTitle: 'What Liam does here',
+    list: [
+      'Runs Estus and supervises the team',
+      'Hosts our podcast, Performance Lab: Protocols',
+      'Driving assessments in Perth, opening soon',
+    ],
+    story: 'He came to OT from accounting, finance and university libraries, because he wanted to help people build systems that work for them. Direct, practical, and built around real life.',
+    facts: [
+      ['Playing', "Tony Hawk's Pro Skater. Ranked top four in the world for speedruns."],
+      ['Named Estus after', 'The healing item in Dark Souls'],
+      ['Off the clock', 'Lawn care, storm chasing and engineering documentaries'],
+    ],
+    works: ['PDA profiles', 'Executive function', 'Late diagnosis', 'Gaming-informed therapy', 'Complex health'],
     podcast: PODCASTS.performanceLab,
+    waitlist: true,
   },
 ]
 
 function Bio({ b }) {
+  const first = b.name.split(' ')[0]
   return (
     <article className="bio jump-target" id={b.id}>
-      <LivePortrait id={b.id} name={b.name} sizes="380px" />
-      <div>
+      <div className="bio-pic"><LivePortrait id={b.id} name={b.name} sizes="380px" /></div>
+      <div className="bio-main">
         <h3>{b.name}</h3>
-        <p className="role" style={{ margin: '10px 0 4px', color: 'var(--mauve)' }}>{b.role}</p>
-        <p className={`status${b.statusClosed ? ' status--closed' : ''}`} style={{ margin: 0 }}>{b.status}</p>
+        <p className="role">{b.role}</p>
+        <p className={`status${b.statusClosed ? ' status--closed' : ''}`}>{b.status}</p>
         <p className="opening">{b.opening}</p>
-        <p>{b.approach}</p>
-        <p>{b.interests}</p>
-        <ul className="pills" aria-label={`${b.name.split(' ')[0]} works with`}>
+        <h4>{b.listTitle}</h4>
+        <Ticks items={b.list} />
+        <p className="bio-story">{b.story}</p>
+        <ul className="pills" aria-label={`${first} works with`}>
           {b.works.map((w) => <li className="badge" key={w}>{w}</li>)}
         </ul>
-        {b.podcast && <p style={{ margin: '24px 0 0' }}><Btn href={b.podcast.url} variant="btn--ghost">Listen to {b.podcast.name}</Btn></p>}
+        <div className="hero-cta">
+          {b.book && <Btn to={BOOK_PATH}>Get started<span className="sr"> with {first}</span></Btn>}
+          {b.waitlist && <Btn href={DRIVING_WAITLIST}>Join the driving waitlist</Btn>}
+          {b.podcast && <Btn href={b.podcast.url} variant="btn--ghost">Listen to {b.podcast.name}</Btn>}
+        </div>
       </div>
+      <dl className="bio-facts" aria-label={`${first} outside work`}>
+        {b.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
     </article>
   )
 }
@@ -107,7 +156,7 @@ export default function Team() {
       <section id="bios" className="jump-target" aria-labelledby="bios-title">
         <div className="wrap">
           <SecIntro title="Three OTs. Three very different brains." id="bios-title">
-            All three of us are qualified occupational therapists. What's different is who we are as people, and that's what decides if we're the right fit for you.
+            Assessments are with Nik. Ongoing therapy is with Nik or Nam, whoever suits your times. Read both and see who sounds like your kind of person.
           </SecIntro>
           <div>{BIOS.map((b) => <Bio key={b.id} b={b} />)}</div>
           <CapacityNotice />

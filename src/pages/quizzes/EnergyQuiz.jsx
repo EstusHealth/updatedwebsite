@@ -138,7 +138,7 @@ const ARCHETYPES = {
     },
     nextResource: {
       title: "Let's optimise your energy budget",
-      description: "At Estus Health, we help you find the right balance between conservation and investment. Our OTs specialise in energy management strategies that expand your capacity without burning you out.",
+      description: "At Estus Health, we help you find the right balance between conservation and investment. Our OTs help with energy management strategies that expand your capacity without burning you out.",
       cta: "Get in touch with our team",
     },
   },

@@ -57,12 +57,12 @@ export const DRIVING_WAITLIST = 'https://questot.forms.pracsuite.com/t/xhbEFdfxJ
 export const CLINICIANS = {
   nik: {
     key: 'nik', label: 'Nik', first: 'Nik', full: 'Nik Peshwani', tag: 'Assessments and ongoing therapy',
-    line: 'Experimenter energy. Tries it on himself before he suggests it to you.',
+    line: 'Helps with getting started, sleep and late diagnosis. Tries it on himself first.',
     img: '/team-nik.jpg', href: 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1ybJU7segeBzzxCaU-AwvuPHN00dhjU3LSsLuayFjUDfO92PWYqCd5m1XF3teaGlgZFRU31WFh', cta: 'Pick a time with Nik', tone: 'c-blue',
   },
   nam: {
     key: 'nam', label: 'Nam', first: 'Nam', full: 'Nam Lang', tag: 'Ongoing therapy',
-    line: 'Storyteller energy. Meets you through the game or story you already love.',
+    line: 'Works through the anime, games and stories people already love.',
     img: '/team-nam.jpg', href: 'https://calendar.app.google/vGXRQqSbPwSXsY8q9', cta: 'Pick a time with Nam', tone: 'c-plum',
   },
   drive: {
