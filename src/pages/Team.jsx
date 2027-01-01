@@ -65,9 +65,21 @@ const BIOS = [
       ['Playing', 'Minecraft, Roblox, Sea of Thieves and Repo. Always up for co-op.'],
       ['Plays on', 'PC and Xbox'],
       ['Training', 'Football and gym'],
-      ['Building', 'His own PC'],
       ['Speaks', 'More than one language'],
     ],
+    pc: {
+      short: 'Ryzen 7 7800X3D, RX 9070 XT, 32GB RAM. He built it himself.',
+      parts: [
+        ['CPU', 'AMD Ryzen 7 7800X3D'],
+        ['GPU', 'PowerColor Reaper Radeon RX 9070 XT 16GB'],
+        ['Motherboard', 'Gigabyte B850M Force WiFi 6E V2'],
+        ['RAM', 'Crucial Pro 32GB DDR5-6000'],
+        ['Cooler', 'DeepCool AK620 G2'],
+        ['Power supply', 'XPG Core Reactor II VE 850W Gold'],
+        ['Case', 'Fractal Design North, charcoal black'],
+      ],
+      photo: { src: '/img/nam-pc-720.webp', alt: "Nam's PC being built, with the graphics card going in", w: 720, h: 644 },
+    },
     works: ['Gaming-informed therapy', 'Anime-informed therapy', 'Screen and gaming transitions', 'Daily living', 'Minecraft server'],
     podcast: null,
     book: true,
@@ -118,9 +130,19 @@ function Bio({ b }) {
           {b.podcast && <Btn href={b.podcast.url} variant="btn--ghost">Listen to {b.podcast.name}</Btn>}
         </div>
       </div>
-      <dl className="bio-facts" aria-label={`${first} outside work`}>
-        {b.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
-      </dl>
+      <div className="bio-facts">
+        <dl aria-label={`${first} outside work`}>
+          {b.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+          {b.pc && <div><dt>PC specs</dt><dd>{b.pc.short}</dd></div>}
+        </dl>
+        {b.pc && (
+          <details>
+            <summary>See the full build<span className="sr">: {first}'s PC</span></summary>
+            {b.pc.photo && <img src={b.pc.photo.src} alt={b.pc.photo.alt} width={b.pc.photo.w} height={b.pc.photo.h} loading="lazy" />}
+            <ul>{b.pc.parts.map(([t, d]) => <li key={t}><b>{t}:</b> {d}</li>)}</ul>
+          </details>
+        )}
+      </div>
     </article>
   )
 }

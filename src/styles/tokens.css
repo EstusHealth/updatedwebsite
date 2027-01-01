@@ -687,8 +687,15 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
 .bio h4 { margin: 28px 0 10px; font-size: 1.25rem; }
 .bio .bio-story { margin: 22px 0 0; }
 .bio .tick svg { flex: none; margin-top: 3px; }
-.bio-facts { margin: 0; padding: 22px 24px; border-radius: var(--r-m); background: var(--surface-2); }
-.bio-facts > div + div { margin-top: 14px; }
+.bio-facts { padding: 22px 24px; border-radius: var(--r-m); background: var(--surface-2); }
+.bio-facts dl { margin: 0; }
+.bio-facts dl > div + div { margin-top: 14px; }
+.bio-facts summary { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; list-style: none; }
+.bio-facts summary::-webkit-details-marker { display: none; }
+.bio-facts summary:hover { color: var(--mauve); }
+.bio .bio-facts details img { width: 100%; max-width: none; height: auto; aspect-ratio: auto; margin: 6px 0 14px; border-radius: var(--r-m); }
+.bio-facts ul { margin: 0; padding: 0; list-style: none; }
+.bio-facts li { padding: 7px 0; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.4; }
 .bio-facts dt { font-weight: 700; color: var(--teal); }
 .bio-facts dd { margin: 0; line-height: 1.45; }
 
