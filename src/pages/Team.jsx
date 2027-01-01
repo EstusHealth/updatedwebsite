@@ -79,7 +79,7 @@ const BIOS = [
       ['Playing', 'Minecraft, Roblox, Sea of Thieves and Repo. Always up for co-op.'],
       ['Plays on', 'PC and Xbox'],
       ['Training', 'Football and gym'],
-      ['Speaks', 'More than one language'],
+      ['Speaks', 'English and Vietnamese'],
     ],
     pc: {
       short: 'Ryzen 7 7800X3D, RX 9070 XT, 32GB RAM. He built it himself.',
