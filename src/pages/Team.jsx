@@ -63,7 +63,7 @@ const BIOS = [
       ['At Estus since', 'May 2025, as a founding OT'],
       ['Playing', 'Minecraft, Roblox, Sea of Thieves and Repo. Always up for co-op.'],
       ['Training', 'Football and gym'],
-      ['Building', 'A PC with a wood-grain cooler'],
+      ['Building', 'His own PC'],
       ['Speaks', 'More than one language'],
     ],
     works: ['Gaming-informed therapy', 'Anime-informed therapy', 'Screen and gaming transitions', 'Daily living', 'Minecraft server'],
