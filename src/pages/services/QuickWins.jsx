@@ -29,7 +29,7 @@ export default function QuickWins() {
       />
       <PageHero title="Not sure how an OT can help? Start with a quick win."
         sub="Pick one thing that's hard at home. We work on it together in one online session, and you leave with something to try that week."
-        photo={{ src: '/img/golf-800.webp', alt: 'Nam and Nik in Estus Health shirts, working out a mini golf scorecard', w: 800, h: 1024, style: { maxHeight: 440, objectPosition: '50% 25%' } }}>
+        photo={{ src: '/img/team-1100.webp', alt: 'Liam, Nam and Nik standing together at an axe throwing venue', w: 1100, h: 689 }}>
         <Btn href="#pick" big>See what we can help with</Btn>
         <Btn to="/services/occupational-therapy" variant="btn--ghost" big>I need ongoing OT</Btn>
       </PageHero>
