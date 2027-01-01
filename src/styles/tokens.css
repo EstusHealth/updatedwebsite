@@ -673,6 +673,9 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
 
 /* 19 · BIOS =============================================================== */
 .bio { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 28px 64px; align-items: start; padding: 72px 0; border-top: 1px solid var(--line); }
+.stay { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 8px 64px; align-items: center; margin-bottom: 64px; padding: 32px 36px; border-radius: var(--r-l); background: var(--tint-teal); }
+.stay h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.stay p { margin: 0; }
 .bio-main { grid-column: 2; grid-row: 1 / span 2; }
 .bio:first-child { border-top: 0; padding-top: 0; }
 .bio img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-l); }
@@ -742,6 +745,7 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
   .hero-cta .btn { flex: 1 1 100%; }
   .bio { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 24px; padding: 48px 0; }
   .bio-main { grid-column: auto; grid-row: auto; }
+  .stay { grid-template-columns: minmax(0, 1fr); margin-bottom: 44px; padding: 26px 24px; border-radius: 22px; }
   .bio img { max-width: 260px; }
   .facet__label { flex-basis: 100%; }
   .faq .ans { padding-right: 0; }

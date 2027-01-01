@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import SEO, { breadcrumb, ORG_ID } from '../components/SEO'
 import { PageHero } from '../components/Bits'
-import { RATE, FUNDING, FAQ, TEAM, HINGES } from '../lib/facts'
+import { RATE, FUNDING, FAQ, TEAM, HINGES, STAY } from '../lib/facts'
 import { CAPACITY, EMAIL } from '../lib/site'
 import { ORIGIN } from '../lib/origin'
 
@@ -111,6 +111,7 @@ export default function ForAI() {
 
           <H2 id="team">Team</H2>
           <ul>{TEAM.map((t) => <li key={t.name}><b>{t.name}</b>: {t.who}</li>)}</ul>
+          <p>{STAY.short} {STAY.dates}</p>
           <p>Assessments and reports are with Nik. Ongoing therapy is with Nik or Nam. More on the <Link to="/team">team page</Link>.</p>
 
           <H2 id="start">How to get started</H2>

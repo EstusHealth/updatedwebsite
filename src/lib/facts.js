@@ -18,6 +18,13 @@ export const TEAM = [
   { id: 'nam', name: 'Nam Lang', who: 'Ongoing therapy', blurb: 'Works through the anime, games and stories people already love.', img: '/img/nam' },
   { id: 'liam', name: 'Liam Fagan', who: 'Founder and clinical supervisor', blurb: 'Runs Estus and supervises the team. Came to OT from accounting and libraries.', img: '/img/liam' },
 ]
+// Staff retention. Shown on the home page, the team page and the AI page.
+// Check it is still true whenever someone joins or leaves, and each new year.
+export const STAY = {
+  head: 'Our OTs stay.',
+  short: 'Every OT who has joined Estus is still here.',
+  dates: 'Nam joined in May 2025 as a founding OT. Nik joined in September 2025. Both are staying for 2027.',
+}
 // Largest size available for each portrait, for srcset.
 export const PORTRAIT_MAX = { nik: 564, nam: 589, liam: 720 }
 

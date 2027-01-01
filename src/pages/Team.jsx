@@ -2,6 +2,7 @@ import SEO, { breadcrumb, ORG_ID } from '../components/SEO'
 import { PageHero, CapacityNotice, CTABand, Btn, No, LivePortrait, SecIntro, Ticks } from '../components/Bits'
 import { BOOK_PATH, CAPACITY, DRIVING_WAITLIST, PODCASTS } from '../lib/site'
 import { ORIGIN } from '../lib/origin'
+import { STAY } from '../lib/facts'
 
 const PRINCIPLES = [
   { h: 'Lived experience matters', p: 'Several members of our team are neurodivergent ourselves. We understand this work from the inside: the struggles, the strengths, and what actually helps.' },
@@ -37,6 +38,7 @@ const BIOS = [
     ],
     story: 'He starts with curiosity, not labels, and games are welcome in the session. Nik turned down a place in medical school because he wanted to work on quality of life.',
     facts: [
+      ['At Estus since', 'September 2025'],
       ['Playing', 'The Finals, Minecraft and Dead by Daylight. Rocket League too, badly. His clients love teaching him.'],
       ['Board game', 'Catan'],
       ['Speaks', 'English, Hindi, Gujarati and Sindhi'],
@@ -58,6 +60,7 @@ const BIOS = [
     ],
     story: "Anime, games and stories aren't a reward for doing therapy. They are how the therapy happens. What you love shows how you think and what matters to you.",
     facts: [
+      ['At Estus since', 'May 2025, as a founding OT'],
       ['Playing', 'Minecraft, Roblox, Sea of Thieves and Repo. Always up for co-op.'],
       ['Training', 'Football and gym'],
       ['Building', 'A PC with a wood-grain cooler'],
@@ -158,6 +161,10 @@ export default function Team() {
           <SecIntro title="Three OTs. Three very different brains." id="bios-title">
             Assessments are with Nik. Ongoing therapy is with Nik or Nam, whoever suits your times. Read both and see who sounds like your kind of person.
           </SecIntro>
+          <div className="stay">
+            <h3>{STAY.head}</h3>
+            <p><b>{STAY.short}</b> {STAY.dates} It takes time to trust someone, and nobody wants to keep starting again.</p>
+          </div>
           <div>{BIOS.map((b) => <Bio key={b.id} b={b} />)}</div>
           <CapacityNotice />
         </div>

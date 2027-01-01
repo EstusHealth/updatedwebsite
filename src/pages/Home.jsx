@@ -8,6 +8,7 @@ import Journey from '../components/Journey'
 import WatchListen from '../components/WatchListen'
 import { Btn, BookButton, Crew, FactBand, SecIntro, TeamPhoto } from '../components/Bits'
 import { CAPACITY, DRIVING_WAITLIST } from '../lib/site'
+import { STAY } from '../lib/facts'
 
 const MOMENTS = [
   { clip: 'kitchen', h: 'Walked into the kitchen. No idea why.' },
@@ -97,7 +98,7 @@ export default function Home() {
             <TeamPhoto />
             <div>
               <h2 className="sec-head" id="team-title">You'll talk to one of these three.</h2>
-              <p className="lead" style={{ marginTop: 20 }}>Not a call centre and not a waitlist robot. The OT on your free call is the OT you'd work with.</p>
+              <p className="lead" style={{ marginTop: 20 }}>Not a call centre and not a waitlist robot. The OT on your free call is the OT you'd work with. {STAY.short}</p>
               <p style={{ margin: '18px 0 0' }}><b>{CAPACITY.heading}</b> Places go in the order referrals come in.</p>
               <div className="hero-cta"><Btn to="/team" variant="btn--ghost">Read their full bios</Btn></div>
             </div>
