@@ -1,27 +1,19 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
-import LatestMedia from '../components/LatestMedia'
 import Film from '../components/Film'
 import Finder from '../components/Finder'
 import Clip from '../components/Clip'
 import Journey from '../components/Journey'
-import LatestWebinars from '../components/LatestWebinars'
-import { Btn, BookButton, Crew, CTABand, FactBand, SecIntro, TeamPhoto } from '../components/Bits'
-import { CAPACITY, COMMCARD_APP, DRIVING_WAITLIST } from '../lib/site'
+import WatchListen from '../components/WatchListen'
+import { Btn, BookButton, Crew, FactBand, SecIntro, TeamPhoto } from '../components/Bits'
+import { CAPACITY, DRIVING_WAITLIST } from '../lib/site'
 
 const MOMENTS = [
   { clip: 'kitchen', h: 'Walked into the kitchen. No idea why.' },
   { clip: 'keys', h: 'The keys were right here.' },
   { clip: 'dishes', h: "It's only the dishes. Still can't start." },
   { clip: 'floor', h: 'Home. Bag down. Floor.' },
-]
-
-const TOOLS = [
-  { to: '/resources/sensory-profile', h: 'Sensory profile', p: 'Map what drains you and what helps. Keep it as a PDF. Kids and adult versions.', t: '7 minutes' },
-  { to: '/resources/energy-quiz', h: 'Energy quiz', p: 'Find your pattern: sprinter, drifter, juggler or conserver.', t: '3 minutes' },
-  { href: COMMCARD_APP, h: 'CommCard', p: 'Tap-to-speak phrases for when words are hard. No login.', t: 'App' },
-  { to: '/resources/understanding-pda', h: 'Understanding PDA', p: "Why the usual advice backfires, and what to do instead.", t: '8 minute read' },
 ]
 
 function Moments() {
@@ -38,6 +30,9 @@ function Moments() {
   )
 }
 
+/* Seven blocks, in the order a new person asks:
+   what is this, can I use it, is this me, what do you do, who are you,
+   can I trust you, what happens next. */
 export default function Home() {
   return (
     <>
@@ -47,7 +42,6 @@ export default function Home() {
         path="/"
       />
 
-      <LatestMedia />
       <Film />
       <FactBand />
 
@@ -57,13 +51,6 @@ export default function Home() {
             That's really us, at home. It isn't laziness. The set-up is asking too much, and a set-up can change.
           </SecIntro>
           <Moments />
-        </div>
-      </section>
-
-      <section id="start" className="tint-plum jump-target" aria-labelledby="start-title">
-        <div className="wrap">
-          <SecIntro title="Where do I start?" id="start-title">Three taps. We'll point you to the right service, the right OT and the real cost.</SecIntro>
-          <Finder />
         </div>
       </section>
 
@@ -96,6 +83,11 @@ export default function Home() {
               <a className="btn btn--alt" style={{ color: 'var(--navy)', borderColor: 'var(--navy)' }} href={DRIVING_WAITLIST} target="_blank" rel="noopener">Join the waitlist</a>
             </div>
           </div>
+
+          <div id="start" className="start-box jump-target" role="group" aria-labelledby="start-title">
+            <SecIntro title="Not sure which one?" id="start-title">Three taps. We'll point you to the right service, the right OT and the real cost.</SecIntro>
+            <Finder />
+          </div>
         </div>
       </section>
 
@@ -114,39 +106,23 @@ export default function Home() {
         </div>
       </section>
 
+      <WatchListen />
+
       <section aria-labelledby="how-title">
         <div className="wrap">
-          <SecIntro title="What happens after you press the button" id="how-title" />
-          <Journey />
-          <div className="hero-cta" style={{ marginTop: 48 }}><BookButton big /><Link className="text-link" to="/contact#faq">Read the common questions</Link></div>
+          <div className="go-box on-fill">
+            <div className="go-top">
+              <div>
+                <h2 className="sec-head" id="how-title">Start with a 5 minute form.</h2>
+                <p>Then a free 15 minute call. Camera off is fine. If phone calls are hard, tell us and we'll use text, email or chat.</p>
+              </div>
+              <div className="hero-cta"><BookButton big /><Btn to="/contact#pros" variant="btn--ghost" big>I'm referring a client</Btn></div>
+            </div>
+            <Journey />
+          </div>
+          <p className="go-else">Not ready to talk? <Link className="text-link" to="/resources">Try our free quizzes, guides and tools</Link></p>
         </div>
       </section>
-
-      <section className="tint-teal" aria-labelledby="tools-title">
-        <div className="wrap">
-          <SecIntro title="Not ready to talk? Take something useful." id="tools-title">Free, no sign-up, and yours to keep.</SecIntro>
-          <ul className="tools-list">
-            {TOOLS.map((t) => {
-              const inner = <><b>{t.h}</b><span>{t.p}</span><span className="mins">{t.t}</span></>
-              return <li key={t.h}>{t.to ? <Link to={t.to}>{inner}</Link> : <a href={t.href}>{inner}</a>}</li>
-            })}
-          </ul>
-          <div className="hero-cta"><Btn to="/resources" variant="btn--ghost">See all quizzes, guides and tools</Btn></div>
-        </div>
-      </section>
-
-      <section aria-labelledby="webinars-title" style={{ paddingBottom: 0 }}>
-        <div className="wrap">
-          <SecIntro title="Watch a full workshop, free" id="webinars-title" />
-          <LatestWebinars />
-        </div>
-      </section>
-
-      <CTABand
-        title="Start with a 5 minute form."
-        body="Then a free 15 minute call. Camera off is fine. If phone calls are hard, tell us and we'll use text, email or chat."
-        buttons={<><BookButton big /><Btn to="/contact#pros" variant="btn--ghost" big>I'm referring a client</Btn></>}
-      />
     </>
   )
 }

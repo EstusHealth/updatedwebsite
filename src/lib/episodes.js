@@ -2,7 +2,7 @@
    Every episode of Performance Lab: Protocols that is on YouTube, newest
    first. One list, two places:
      - the media page (/events) shows all of them
-     - the home page hero shows the ones with a `home` number, in that order.
+     - Watch and listen on the home page shows the ones with a `home` number, in that order.
        Four at a time, one per colour of the logo bar. Pick ones a parent or
        client would want to watch.
 

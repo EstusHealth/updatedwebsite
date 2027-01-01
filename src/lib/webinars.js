@@ -8,7 +8,7 @@
    pages do not call YouTube until someone presses play. `dateISO` is when the workshop ran; `uploadISO` is when the
    current recording went up on YouTube (used for the video schema). To publish
    a new webinar: add an entry here, create its page component, and wire the
-   route in App.jsx. The newest ones also show on the home page and the
+   route in App.jsx. They also show in Watch and listen on the home page, and on the
    resources hub through <LatestWebinars />.
 
    `talk: true` means its page uses the shared design in
