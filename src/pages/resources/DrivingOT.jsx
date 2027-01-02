@@ -1,13 +1,13 @@
 import SEO, { breadcrumb } from '../../components/SEO'
-import { PageHero, CTABand, Btn, ReferralButton, SecIntro } from '../../components/Bits'
-import DrivingLaunch from '../../components/DrivingLaunch'
-import { GIVEWAY_APP, DRIVING_WAITLIST } from '../../lib/site'
+import { CTABand, Btn, ReferralButton, SecIntro } from '../../components/Bits'
+import DrivingHero from '../../components/DrivingHero'
+import { GIVEWAY_APP } from '../../lib/site'
 
 /* ==========================================================================
-   Driving OT: the free driving resources hub. Scope note for future edits:
-   this page is about learning and preparation only. Formal fitness-to-drive
-   and occupational therapy driver assessments require a credentialled OT
-   driver assessor, so nothing here should imply Estus performs them.
+   Driving OT: the two driving assessments that launch in 2027, then the free
+   driving tools. Scope note for future edits: formal fitness-to-drive and
+   occupational therapy driver assessments require a credentialled OT driver
+   assessor, so until bookings open everything here must say "coming soon".
    ========================================================================== */
 
 const WHY = [
@@ -35,8 +35,8 @@ export default function DrivingOT() {
   return (
     <>
       <SEO
-        title="Driving OT | Free Driving Resources | Estus Health"
-        description="Free learner driver resources from Estus Health: 3D WA road rules practice, a learner driver quiz and neuroaffirming driving tips."
+        title="Driving OT Perth | Assessments and Free Tools | Estus Health"
+        description="OT driving assessments in Perth, launching 2027: potential to drive and fitness to drive. Plus free 3D WA road rules practice and a learner driver quiz."
         path="/resources/driving-ot"
         schema={breadcrumb([
           { name: 'Home', path: '/' },
@@ -44,18 +44,20 @@ export default function DrivingOT() {
           { name: 'Driving OT', path: '/resources/driving-ot' },
         ])}
       />
-      <PageHero badge="Driving assessments launching 2027" title="Driving is an occupation." accent="Train it like one."
-        sub2="Free driving resources, built by occupational therapists in Perth."
-        sub="Reading a handbook and reading a road are two different skills. These tools work on the second one: seeing the scene, spotting the hazard, and choosing the safe move before you are doing it at 60km/h."
-        photo={{ src: '/clips/tesla-live.webp', alt: 'A grey Tesla from above, with clouds and trees reflected in its glass roof', w: 900, h: 900, live: { name: 'tesla-live', label: 'drone footage of a Tesla as Liam gets in' } }}>
-        <Btn href={GIVEWAY_APP} big>Play Give Way!</Btn>
-        <Btn to="/resources/learner-driver-quiz" variant="btn--alt" big>Learner Driver Quiz</Btn>
-        <Btn href={DRIVING_WAITLIST} variant="btn--ghost" big>Join the waitlist</Btn>
-      </PageHero>
+      <DrivingHero />
 
-      {/* The launch */}
-      <section>
-        <div className="wrap"><DrivingLaunch as="h2" link={false} /></div>
+      {/* The free tools */}
+      <section id="free-tools" className="jump-target">
+        <div className="wrap">
+          <SecIntro title="Driving is an occupation. Train it like one.">
+            Reading a handbook and reading a road are two different skills. Our free tools work on the second one: seeing
+            the scene, spotting the hazard, and choosing the safe move before you are doing it at 60km/h.
+          </SecIntro>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
+            <Btn href={GIVEWAY_APP} big>Play Give Way!</Btn>
+            <Btn to="/resources/learner-driver-quiz" variant="btn--alt" big>Learner Driver Quiz</Btn>
+          </div>
+        </div>
       </section>
 
       {/* The game */}

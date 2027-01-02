@@ -468,7 +468,7 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
 .drive-launch-words { width: min(100%, 560px); padding: 48px 36px; }
 .drive-launch h2, .drive-launch h3 { color: #fff; font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
 .drive-launch p { margin: 16px 0 0; font-size: 1.1875rem; max-width: 44ch; }
-.drive-launch .drive-launch-tag { margin: 0 0 14px; padding-top: 16px; font-weight: 700; background: linear-gradient(90deg, #5670BD 25%, #3F8CC4 25% 50%, #2CA5B8 50% 75%, #C673B0 75%) 0 0 / 176px 6px no-repeat; }
+.drive-launch .drive-launch-tag { margin: 0 0 14px; }
 .drive-launch .hero-cta { gap: 12px 24px; margin-top: 26px; }
 
 .tools-list { list-style: none; margin: 0; padding: 0; }
@@ -910,6 +910,40 @@ html[data-size="3"] .mins { white-space: normal; }
   .film-words p { margin-top: 12px; font-size: 1.125rem; }
   .film-words .hero-cta { margin-top: 18px; gap: 4px 20px; }
   .film-words .hero-cta .btn { flex: 0 0 auto; min-height: 52px; }
+}
+
+/* The Driving OT hero (components/DrivingHero.jsx): one film, two halves, a
+   panel for each. Under 1200px the film sits on top and the words go below. */
+.film--drive { min-height: clamp(600px, calc(100svh - 77px), 58vw); background: #161B42; }
+.film--drive .film-pic { position: absolute; inset: 0; }
+.film--drive .film-pic img { position: absolute; inset: 0; object-position: 75% 50%; }
+.film--drive .film-pic video { object-position: 75% 50%; }
+.film--drive .film-shade { background: linear-gradient(90deg, rgb(13 18 51 / .95), rgb(13 18 51 / .88) 42%, rgb(13 18 51 / .3) 62%, transparent 76%); pointer-events: none; }
+.film--drive .film-play { position: absolute; z-index: 2; right: 24px; bottom: 24px; }
+.film--drive .film-in { justify-content: center; gap: 44px; padding-block: 48px; pointer-events: none; }
+.film--drive .film-in > * { pointer-events: auto; max-width: 660px; }
+.film--drive .film-words .drive-launch-tag { margin: 0 0 16px; }
+.drive-launch-tag { padding-top: 16px; font-weight: 700; background: linear-gradient(90deg, #5670BD 25%, #3F8CC4 25% 50%, #2CA5B8 50% 75%, #C673B0 75%) 0 0 / 176px 6px no-repeat; }
+.film-parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.film-parts button { display: block; width: 100%; height: 44px; margin-bottom: -6px; padding: 0; border: 0; background: none; cursor: pointer; }
+.film-parts i { display: block; height: 8px; background: linear-gradient(var(--c), var(--c)) 0 / calc(var(--done, 0) * 100%) 100% no-repeat rgb(255 255 255 / .34); transition: height .2s ease; }
+.film-parts button:hover i { height: 14px; }
+.film-parts li:nth-child(1) { --c: #2CA5B8; }
+.film-parts li:nth-child(2) { --c: #C673B0; }
+.film-parts h2 { color: #fff; font-size: 1.625rem; line-height: 1.15; }
+.film-parts p { margin: 8px 0 0; font-size: 1.0625rem; line-height: calc(var(--lh) - .12); }
+@media (max-width: 1200px) {
+  .film--drive { display: block; min-height: 0; }
+  .film--drive .film-pic { position: relative; inset: auto; aspect-ratio: 2 / 1; overflow: hidden; }
+  .film--drive .film-pic img, .film--drive .film-pic video { transform: scale(1.5); transform-origin: 88% 45%; }
+  .film--drive .film-shade { background: linear-gradient(0deg, #161B42, transparent 26%); }
+  .film--drive .film-play { right: 16px; bottom: 16px; }
+  .film--drive .film-in { padding-block: 12px 40px; gap: 32px; }
+}
+@media (max-width: 680px) {
+  .film--drive .film-pic { aspect-ratio: 5 / 4; }
+  .film--drive .film-pic img, .film--drive .film-pic video { transform: none; }
+  .film-parts { grid-template-columns: 1fr; gap: 14px; }
 }
 
 /* 26 · THE MEDIA PAGE =====================================================

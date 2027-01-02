@@ -3,8 +3,8 @@ import Live from './Live'
 import { DRIVING_WAITLIST } from '../lib/site'
 
 /* ==========================================================================
-   Driving on the Spectrum: the launch block. On the home page (in "Ways to
-   work with us") and the Driving OT page.
+   Driving on the Spectrum: the launch block on the home page, in "Ways to
+   work with us". The Driving OT page has its own film: see DrivingHero.jsx.
 
    The footage is public/clips/driving-launch.mp4: 20 seconds, silent, cut
    down from the launch short. Same rules as every other moving photo on the
@@ -14,7 +14,7 @@ import { DRIVING_WAITLIST } from '../lib/site'
 
    The service has not launched. Keep "Coming soon" until bookings open.
    ========================================================================== */
-export default function DrivingLaunch({ as: H = 'h3', link = true }) {
+export default function DrivingLaunch() {
   return (
     <div className="drive-launch on-fill">
       <Live name="driving-launch" label="driving in Perth, a car from above, and Liam walking up a sunny lane">
@@ -22,11 +22,11 @@ export default function DrivingLaunch({ as: H = 'h3', link = true }) {
       </Live>
       <div className="drive-launch-words">
         <p className="drive-launch-tag">Coming soon. Launching 2027.</p>
-        <H>Driving on the Spectrum</H>
+        <h3>Driving on the Spectrum</h3>
         <p>OT driving assessments, in person in Perth. For learners who want a clear path forward, and anyone still deciding if driving is for them.</p>
         <div className="hero-cta">
           <a className="btn btn--white" href={DRIVING_WAITLIST} target="_blank" rel="noopener">Join the waitlist</a>
-          {link && <Link className="text-link" to="/resources/driving-ot">Try our free driving tools</Link>}
+          <Link className="text-link" to="/resources/driving-ot">See the two assessments</Link>
         </div>
       </div>
     </div>

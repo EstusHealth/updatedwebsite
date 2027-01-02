@@ -75,19 +75,22 @@ To remove the panel, delete `<Film />` from `src/pages/Home.jsx`.
 ## Photos that move
 
 `src/components/Live.jsx` puts a silent slow motion clip over a photo. It is used on the staff profiles (Team page and
-home page), the gaming page and the Driving OT page. Only one plays at a time, each has a pause button, and nothing plays
+home page), the gaming page and the home page driving block. Only one plays at a time, each has a pause button, and nothing plays
 if someone has turned movement off.
 
 - Staff clips are `public/clips/<nik|nam|liam>-live.mp4`, 720 x 900. Each opens and closes on that person's headshot, so
   if you change a headshot, remake the clip.
-- The others (`gaming-*`, `lane`, `tesla-live`) have a `.webp` still that is the clip's first frame.
+- The others (`gaming-*`, `lane`, `driving-launch`) have a `.webp` still that is the clip's first frame.
 - To stop one moving, swap `LivePortrait` for `Portrait`, or take the `<Live>` wrapper off the image.
 
-## Driving on the Spectrum launch block
+## Driving on the Spectrum
 
-`src/components/DrivingLaunch.jsx`, on the home page and the Driving OT page. The footage is `public/clips/driving-launch.mp4`
-(20 seconds, silent) with a `.webp` still of its first frame. The words are in the component. When bookings open, change
-"Coming soon. Launching 2027." and the button there, and the badge in `src/pages/resources/DrivingOT.jsx`.
+Two silent films, one per page, so nothing plays twice.
+- **Home page:** `src/components/DrivingLaunch.jsx`, footage `public/clips/driving-launch.mp4`.
+- **Driving OT page hero:** `src/components/DrivingHero.jsx`, footage `public/clips/driving-hero.mp4`. First half is Potential to
+  drive, second half is Fitness to drive. The words and the time each half starts are at the top of the file.
+
+When bookings open, change "Coming soon. Launching 2027." and the button in both.
 
 ## Clips and photos
 
