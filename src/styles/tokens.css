@@ -946,6 +946,44 @@ html[data-size="3"] .mins { white-space: normal; }
   .film-parts { grid-template-columns: 1fr; gap: 14px; }
 }
 
+/* The Driving OT page (pages/resources/DrivingOT.jsx) */
+.drive-which { border-top: 8px solid var(--teal-brand); }
+.drive-which--fitness { border-top-color: var(--plum-brand); }
+.drive-which h3 { font-size: 1.875rem; }
+.drive-which .drive-ask { margin: 8px 0 20px; font-size: 1.25rem; line-height: 1.35; color: var(--text-soft); }
+.drive-which dl, .drive-car dl, .drive-answers dl { margin: 0; }
+.drive-which dl > div, .drive-car dl > div { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 2px 16px; }
+.drive-which dt, .drive-car dt { font-weight: 700; color: var(--heading); }
+.drive-which dd, .drive-car dd, .drive-answers dd { margin: 0; }
+.drive-car { padding: 0 0 28px; overflow: hidden; }
+.drive-car img { display: block; width: 100%; height: auto; }
+.drive-car h3 { font-size: 1.5rem; margin-top: 26px; }
+.drive-car > :not(img) { margin-inline: 28px; }
+.drive-car > p { margin-block: 8px 18px; color: var(--text-soft); }
+.drive-car > dl + p { margin-block: 16px 0; }
+.assess { width: 100%; border-collapse: collapse; text-align: left; font-size: 1.125rem; }
+.assess th, .assess td { padding: 20px 28px 20px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+.assess thead th { padding-block: 0 12px; font-weight: 700; color: var(--teal); }
+.assess tbody th { width: 24%; font-family: var(--f-head); font-weight: 600; font-size: 1.5rem; line-height: 1.2; color: var(--heading); }
+.assess tbody td:nth-child(2) { width: 42%; }
+.assess tbody td:nth-child(3) { color: var(--text-soft); }
+.assess-label { display: none; }
+.drive-answers { gap: 48px 64px; }
+.drive-answers h3 { font-size: 1.5rem; margin-bottom: 14px; }
+.drive-answers dl > div { padding: 14px 0; border-top: 1px solid rgb(255 255 255 / .28); }
+.drive-answers dt { font-family: var(--f-head); font-weight: 600; font-size: 1.25rem; color: #fff; }
+.drive-answers dd { margin-top: 2px; color: var(--on-dark-soft); }
+@media (max-width: 1000px) {
+  .drive-which dl > div, .drive-car dl > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .wrap table.assess, .assess tbody, .assess tr, .assess th, .assess td { display: block; width: auto !important; }
+  .assess thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .assess tr { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .assess th, .assess td { padding: 0 0 10px; border: 0; }
+  .assess-label { display: block; font-weight: 700; font-size: 1rem; color: var(--teal); }
+}
+
 /* 26 · THE MEDIA PAGE =====================================================
    A library you can search. The wall of thumbnails sits behind the search. */
 .lib-hero { padding: 52px 0 48px; overflow: hidden; background: var(--navy-fill); color: #fff; }

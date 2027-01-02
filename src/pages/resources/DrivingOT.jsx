@@ -1,147 +1,243 @@
-import SEO, { breadcrumb } from '../../components/SEO'
-import { CTABand, Btn, ReferralButton, SecIntro } from '../../components/Bits'
+import SEO, { breadcrumb, service } from '../../components/SEO'
+import { CTABand, Btn, Faq, SecIntro } from '../../components/Bits'
 import DrivingHero from '../../components/DrivingHero'
-import { GIVEWAY_APP } from '../../lib/site'
+import { GIVEWAY_APP, DRIVING_WAITLIST, EMAIL } from '../../lib/site'
 
 /* ==========================================================================
-   Driving OT: the two driving assessments that launch in 2027, then the free
-   driving tools. Scope note for future edits: formal fitness-to-drive and
-   occupational therapy driver assessments require a credentialled OT driver
-   assessor, so until bookings open everything here must say "coming soon".
+   Driving OT: what the two driving assessments look at, and how. Launching
+   2027.
+
+   The checks listed here match the report builders on the Estus Training Hub
+   (Potential to Drive and Fitness to Drive). If a builder changes, change
+   this page too.
+
+   Scope note for future edits: formal fitness-to-drive and occupational
+   therapy driver assessments require a credentialled OT driver assessor, so
+   until bookings open everything here must say "coming soon". We recommend;
+   the Department of Transport and Major Infrastructure decides on licences.
    ========================================================================== */
 
-const WHY = [
-  ['It is a whole-brain task', 'Driving asks you to scan, predict, decide, and move at the same time, while the scene keeps changing. Executive function, sensory processing, and motor planning all show up at once.'],
-  ['Knowing the rule is not the skill', 'Plenty of learners can recite the give way rules and still freeze at a live intersection. Reading a page is nothing like reading a road.'],
-  ['The load is invisible', 'Glare, engine noise, a talking passenger, an instructor watching. For a lot of neurodivergent drivers the sensory cost is the hard part, not the steering.'],
-  ['It is a freedom task', 'A licence changes what work, study, and friendship look like. That is why it is worth practising properly, and why giving up on it costs so much.'],
+const WHICH = [
+  {
+    id: 'potential', h: 'Potential to drive', ask: 'Could I learn to drive, and what would help?',
+    rows: [
+      ['Good for', 'Learners who find lessons overwhelming, and anyone still deciding if driving is for them'],
+      ['Ls needed?', 'No. You can do this before you get them'],
+      ['In the car', 'You start in the passenger seat'],
+      ['Who comes', 'Bring a parent, carer or someone who knows you well'],
+    ],
+  },
+  {
+    id: 'fitness', h: 'Fitness to drive', ask: 'Is it safe for me to drive, or to get back to driving?',
+    rows: [
+      ['Good for', 'Drivers with a new diagnosis, a stroke or injury, or a change in vision, thinking or movement'],
+      ['Licence needed?', 'Yes. You need to be licensed to drive on the day'],
+      ['In the car', 'You drive, and we watch'],
+      ['Who comes', 'Just you, or bring someone to part one'],
+    ],
+  },
 ]
 
 const STEPS = [
-  ['Look around', 'You sit in the driver\'s seat of a 3D street. Drag to look left and right, check the mirrors, or switch to the view from above.'],
-  ['Choose', 'On some scenes you find the danger first. Then pick what you would do from four answers. There is no timer.'],
-  ['Watch it happen', 'The scene plays out, so you see who goes first and why. Then you get the rule, and the Drive Safe page it comes from.'],
+  ['Off the road', 'We sit down together, talk, and do some short checks. No driving yet.'],
+  ['In the car', 'On another day, we head out. We start somewhere quiet and build up from there.'],
+  ['Your answer', 'We tell you what we saw, what it means and what to do next. You get it in writing.'],
 ]
 
-const WHO = [
-  'Learner drivers working toward the WA theory test or a driving assessment',
-  'Autistic and ADHD learners who want to rehearse the thinking before rehearsing the car',
-  'Adults returning to driving after a break, a burnout, or a health change',
-  'Parents and supervising drivers who want something to talk through together',
-  'OTs, driving instructors, and support workers looking for a free teaching tool',
+const OFF_ROAD = [
+  ['Vision', 'A letter chart, how far you can see to each side, and how your eyes follow something moving', 'Spotting signs, mirrors, and people stepping out'],
+  ['Thinking and attention', 'Short puzzles on paper or a tablet. Some are timed', 'Picking out what matters, and keeping up when a lot happens at once'],
+  ['Movement', 'Strength, reach, coordination, and turning your head', 'Steering, braking, and checking your blind spot'],
+  ['Road rules', 'Diagrams of intersections, and photos of real hazards', 'Knowing who goes first without stopping to work it out'],
+  ['Your story', 'A chat about your health, any medication, your driving so far, and where you want driving to take you. For learners, a parent or carer also fills in a short form about things like cooking, shopping and catching the bus', 'Planning a meal and planning a drive use a lot of the same skills'],
+]
+
+const IN_CAR = [
+  {
+    id: 'car-potential', img: '/img/drive-passenger-1000.webp', alt: 'Liam getting into the front passenger seat of a grey car, seen from above',
+    h: 'Potential to drive: you start as the passenger', p: 'Someone else drives. You do one job at a time, so it doesn\'t pile up.',
+    items: [
+      ['Lane position', 'Call out where the car is sitting in its lane'],
+      ['Scanning', 'Call out what you see: signs, brake lights, people, side streets'],
+      ['Judging gaps', 'Say when it\'s safe to go at an intersection'],
+      ['Problem solving', 'Talk us through what you\'d do if the car broke down'],
+    ],
+    note: 'Got your Ls? You may have a turn behind the wheel too. It isn\'t a practice driving test. We\'re looking at how you pick up something new, and what helps when it gets stressful.',
+  },
+  {
+    id: 'car-fitness', img: '/img/drive-wheel-1000.webp', alt: 'A woman in sunglasses driving, both hands on the wheel',
+    h: 'Fitness to drive: you drive, we watch', p: 'We write down what we see on the road, not just what a test score says.',
+    items: [
+      ['Car control', 'Steering, pedals, gears and indicators'],
+      ['Looking', 'Mirrors, head checks, and noticing people and bikes'],
+      ['Speed and position', 'Your speed, your lane, and your distance from the car in front'],
+      ['Decisions', 'Choosing gaps, changing lanes, seeing hazards early, finding your way'],
+      ['Road rules', 'Giving way, signs, signals and roundabouts'],
+      ['Staying focused', 'Keeping it up for the whole drive, in traffic, without tiring'],
+    ],
+    note: 'If a change to the car could help, like a steering wheel knob or a left foot accelerator, we look at that too.',
+  },
+]
+
+const ANSWERS = [
+  ['Potential to drive', [
+    ['Ready now', 'Carry on with lessons.'],
+    ['Ready with support', 'Lessons with an instructor who teaches the way you learn.'],
+    ['Not yet', 'A plan for the skills to build first.'],
+    ['Not driving', 'Other ways to get where you want to go.'],
+  ]],
+  ['Fitness to drive', [
+    ['Keep driving', 'No changes needed.'],
+    ['Keep driving, with conditions', 'Like automatic only, daylight only, or close to home.'],
+    ['Lessons or equipment first', 'Then we check again.'],
+    ['Not safe right now', 'We talk about what comes next, and how you\'ll get around.'],
+  ]],
+]
+
+const FAQS = [
+  { q: 'Can I drive if I\'m autistic or have ADHD?', a: 'Plenty of autistic people and ADHDers drive. We look at how you drive, or how you learn to, not at the name of a diagnosis.' },
+  { q: 'Is it a pass or fail test?', a: 'No. It isn\'t the driving test you sit for your licence, and no single score decides it. We put everything together: the checks, your story, and what we see in the car.' },
+  { q: 'What if I get overwhelmed?', a: 'Tell us, and we\'ll stop. You can ask for a break whenever you need one. Knowing what overwhelms you, and what helps, is useful. It goes into the plan.' },
+  { q: 'Who decides about my licence?', a: 'The Department of Transport and Major Infrastructure. We write a report with what we saw and what we recommend. With your okay, we send a copy to your doctor.' },
+  {
+    q: 'Do I have to tell the Department about a health condition?',
+    a: <>In WA, yes, if it is permanent or long term and likely to affect your driving. That includes people on their Ls. You can <a className="text-link" href="https://www.transport.wa.gov.au/licensing/report-a-medical-condition.asp" target="_blank" rel="noopener">read the rules and report it on the Department's website</a>. If you aren't sure whether yours counts, ask your doctor.</>,
+  },
+  {
+    q: 'I\'m a GP or support coordinator. Can I refer someone?',
+    a: <>Yes. Ask them to join the waitlist, or email <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> and we'll tell you when bookings open. On WA's Medical Assessment Certificate (M107A), you can ask for an occupational therapist assessment.</>,
+  },
 ]
 
 export default function DrivingOT() {
   return (
     <>
       <SEO
-        title="Driving OT Perth | Assessments and Free Tools | Estus Health"
-        description="OT driving assessments in Perth, launching 2027: potential to drive and fitness to drive. Plus free 3D WA road rules practice and a learner driver quiz."
+        title="OT Driving Assessments Perth | Estus Health"
+        description="OT driving assessments in Perth, launching 2027. See what we check off the road and in the car, for learners and for fitness to drive. Join the waitlist."
         path="/resources/driving-ot"
-        schema={breadcrumb([
-          { name: 'Home', path: '/' },
-          { name: 'Free Resources', path: '/resources' },
-          { name: 'Driving OT', path: '/resources/driving-ot' },
-        ])}
+        schema={[
+          service({
+            name: 'Occupational therapy driving assessments',
+            description: 'In-person driving assessments in Perth, launching 2027: Potential to drive, for learners and people deciding whether to learn, and Fitness to drive, for drivers whose health has changed. Waitlist open.',
+            path: '/resources/driving-ot',
+          }),
+          breadcrumb([
+            { name: 'Home', path: '/' },
+            { name: 'Driving OT', path: '/resources/driving-ot' },
+          ]),
+        ]}
       />
       <DrivingHero />
 
-      {/* The free tools */}
-      <section id="free-tools" className="jump-target">
+      <section aria-labelledby="which-title">
         <div className="wrap">
-          <SecIntro title="Driving is an occupation. Train it like one.">
-            Reading a handbook and reading a road are two different skills. Our free tools work on the second one: seeing
-            the scene, spotting the hazard, and choosing the safe move before you are doing it at 60km/h.
+          <SecIntro title="Which one is for you?" id="which-title">
+            Both look at how you see, think, move and make decisions around traffic. They answer different questions.
           </SecIntro>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
-            <Btn href={GIVEWAY_APP} big>Play Give Way!</Btn>
-            <Btn to="/resources/learner-driver-quiz" variant="btn--alt" big>Learner Driver Quiz</Btn>
-          </div>
-        </div>
-      </section>
-
-      {/* The game */}
-      <section id="give-way" className="jump-target">
-        <div className="wrap">
-          <SecIntro title="Give Way! Learn the rules by seeing them">
-            112 WA road scenes in 3D, seen from the driver's seat: give way rules, roundabouts, lights, signs and
-            lines, sharing the road, speed, rail crossings, parking, overtaking and what to do when things go wrong.
-          </SecIntro>
-          <a href={GIVEWAY_APP} style={{ display: 'block', marginTop: 28 }}>
-            <img src="/giveway/img/poster.webp" width="1280" height="800" loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: 'var(--r-l)', display: 'block' }}
-              alt="Give Way! seen from the driver's seat: a 3D street with a car crossing from the right and a queue ahead" />
-          </a>
-          <div className="numgrid" style={{ marginTop: 32 }}>
-            {STEPS.map(([h, p], i) => (
-              <article className="card" key={h}><div className="num" aria-hidden="true">{i + 1}</div><h3>{h}</h3><p>{p}</p></article>
-            ))}
-          </div>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
-            <Btn href={GIVEWAY_APP} big>Play Give Way!</Btn>
-          </div>
-          <p style={{ color: 'var(--text-soft)', marginTop: 16 }}>
-            Free, no sign up. Your progress stays on your own device. Works on a phone, a tablet or a computer.
-          </p>
-        </div>
-      </section>
-
-      {/* Why driving is an OT thing */}
-      <section>
-        <div className="wrap">
-          <h2 className="sec-head">It is not just a car thing.</h2>
-          <div className="grid grid-2" style={{ marginTop: 32 }}>
-            {WHY.map(([h, p]) => (
-              <article className="card" key={h}>
-                <h3 style={{ color: 'var(--heading)', fontSize: '1.05rem', marginBottom: 8 }}>{h}</h3>
-                <p style={{ color: 'var(--text-soft)', margin: 0 }}>{p}</p>
+          <div className="grid grid-2">
+            {WHICH.map((w) => (
+              <article className={`card drive-which drive-which--${w.id}`} key={w.id}>
+                <h3>{w.h}</h3>
+                <p className="drive-ask">{w.ask}</p>
+                <dl>{w.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Who it is for */}
-      <section className="tint-section">
-        <div className="wrap wrap--narrow">
-          <h2 className="sec-head">Anyone learning the road.</h2>
-          <ul className="prose" style={{ marginTop: 20 }}>
-            {WHO.map((w) => <li key={w}>{w}</li>)}
-          </ul>
-          <div className="callout">
-            <p style={{ margin: 0 }}>
-              These are learning tools, not an assessment. They will not tell you whether you are safe to drive,
-              and they are not legal advice. A formal fitness-to-drive or on-road assessment is done by a
-              credentialled occupational therapy driver assessor. If you are not sure whether you need one,
-              ask us and we will point you in the right direction.
-            </p>
-          </div>
-          <p style={{ color: 'var(--text-soft)' }}>
-            Rules and page references come from Drive Safe, a handbook for Western Australian road users
-            (Department of Transport and Major Infrastructure). Always check the current handbook and the
-            Road Traffic Code 2000.
-          </p>
+      <section id="assess" className="tint-section jump-target" aria-labelledby="how-title">
+        <div className="wrap">
+          <SecIntro title="How it works" id="how-title">Both assessments have the same three steps.</SecIntro>
+          <ol className="seq seq--3">{STEPS.map(([h, p]) => <li key={h}><h3>{h}</h3><p>{p}</p></li>)}</ol>
         </div>
       </section>
 
-      {/* Pair it with the quiz */}
-      <section>
-        <div className="wrap wrap--narrow" style={{ textAlign: 'center' }}>
-          <h2 className="sec-head">What kind of learner driver are you?</h2>
-          <p className="lead" style={{ margin: '14px auto 0' }}>
-            Three quick sections reveal your driver type, your hazard radar and focus, and your sensory style on the
-            road, plus practical tips to grow. It pairs well with Give Way!: the quiz tells you where your attention goes,
-            and the game gives it something to do.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
-            <Btn to="/resources/learner-driver-quiz" big>Take the quiz</Btn>
+      <section aria-labelledby="off-title">
+        <div className="wrap">
+          <SecIntro title="Part one: off the road" id="off-title">Five areas, one at a time. Breaks are fine.</SecIntro>
+          <table className="assess">
+            <thead><tr><th scope="col">What we look at</th><th scope="col">How we check it</th><th scope="col">Why it matters on the road</th></tr></thead>
+            <tbody>
+              {OFF_ROAD.map(([what, how, why]) => (
+                <tr key={what}>
+                  <th scope="row">{what}</th>
+                  <td><span className="assess-label">How we check it</span>{how}</td>
+                  <td><span className="assess-label">Why it matters</span>{why}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="tint-section" aria-labelledby="car-title">
+        <div className="wrap">
+          <SecIntro title="Part two: in the car" id="car-title">This is where the two are different.</SecIntro>
+          <div className="grid grid-2">
+            {IN_CAR.map((c) => (
+              <article className="card drive-car" key={c.id}>
+                <img src={c.img} alt={c.alt} width="1000" height="626" loading="lazy" />
+                <h3>{c.h}</h3>
+                <p>{c.p}</p>
+                <dl>{c.items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                <p>{c.note}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band" aria-labelledby="answer-title">
+        <div className="wrap">
+          <SecIntro title="Then you get an honest answer" id="answer-title">Each assessment has four possible answers. Every one comes with a next step, in writing.</SecIntro>
+          <div className="grid grid-2 drive-answers">
+            {ANSWERS.map(([h, list]) => (
+              <div key={h}>
+                <h3>{h}</h3>
+                <dl>{list.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-title">
+        <div className="wrap">
+          <SecIntro title="Good questions" id="faq-title" />
+          <Faq items={FAQS} />
+        </div>
+      </section>
+
+      <section id="free-tools" className="tint-section jump-target" aria-labelledby="tools-title">
+        <div className="wrap hero-split" style={{ alignItems: 'center' }}>
+          <a href={GIVEWAY_APP}>
+            <img src="/giveway/img/poster.webp" width="1280" height="800" loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: 'var(--r-l)', display: 'block' }}
+              alt="Give Way! seen from the driver's seat: a 3D street with a car crossing from the right and a queue ahead" />
+          </a>
+          <div>
+            <h2 className="sec-head" id="tools-title">Start now, for free</h2>
+            <p className="lead" style={{ marginTop: 16 }}>
+              Give Way! has 112 WA road scenes in 3D. Look around, choose what you'd do, then watch what happens. There's no
+              timer and no sign up. The quiz shows where your attention goes on the road.
+            </p>
+            <div className="hero-cta">
+              <Btn href={GIVEWAY_APP} big>Play Give Way!</Btn>
+              <Btn to="/resources/learner-driver-quiz" variant="btn--ghost" big>Learner Driver Quiz</Btn>
+            </div>
+            <p style={{ color: 'var(--text-soft)', margin: '20px 0 0' }}>
+              These are for practice. They aren't an assessment and can't tell you if you're safe to drive. The rules come
+              from WA's Drive Safe handbook, so check the current one.
+            </p>
           </div>
         </div>
       </section>
 
       <CTABand
-        title="Driving is one piece of a bigger picture."
-        body="If getting on the road is part of a larger goal, independence, work, study, or just getting to the things you care about, that is occupational therapy work. We are here for it."
-        buttons={<><ReferralButton big /><Btn to="/services/occupational-therapy" variant="btn--alt" big>Our OT Services</Btn></>}
+        title="Be the first to know."
+        body="Driving on the Spectrum launches in 2027, in person in Perth. Join the waitlist and we'll tell you as soon as bookings open."
+        buttons={<Btn href={DRIVING_WAITLIST} variant="btn--white" big>Join the waitlist</Btn>}
       />
     </>
   )

@@ -35,7 +35,7 @@ export default function DrivingHero() {
           <p className="drive-launch-tag">Coming soon. Launching 2027.</p>
           <h1 id="hero-title">Driving on the Spectrum</h1>
           <p>Occupational therapy driving assessments, in person in Perth.</p>
-          <div className="hero-cta"><Btn href={DRIVING_WAITLIST} variant="btn--white" big>Join the waitlist</Btn><a className="text-link" href="#free-tools">Free driving tools</a></div>
+          <div className="hero-cta"><Btn href={DRIVING_WAITLIST} variant="btn--white" big>Join the waitlist</Btn><a className="text-link" href="#assess">See what we check</a></div>
         </div>
         <ul className="film-parts">
           {PARTS.map((p, i) => (
