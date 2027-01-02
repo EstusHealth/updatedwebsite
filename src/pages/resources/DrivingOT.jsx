@@ -3,6 +3,8 @@ import { CTABand, Btn, Faq, SecIntro } from '../../components/Bits'
 import DrivingHero from '../../components/DrivingHero'
 import { GIVEWAY_APP, DRIVING_WAITLIST, EMAIL } from '../../lib/site'
 
+const LUNCH_MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Lunch and learn: fitness to drive')}`
+
 /* ==========================================================================
    Driving OT: what the two driving assessments look at, and how. Launching
    2027.
@@ -23,6 +25,7 @@ const WHICH = [
     rows: [
       ['Good for', 'Learners who find lessons overwhelming, and anyone still deciding if driving is for them'],
       ['Ls needed?', 'No. You can do this with or without them'],
+      ['Off the road', 'Vision, thinking, movement and road rules, plus your life skills'],
       ['In the car', 'On your Ls, you drive. No Ls yet, you ride as a passenger'],
       ['Who comes', 'Bring a parent, carer or someone who knows you well'],
     ],
@@ -32,6 +35,7 @@ const WHICH = [
     rows: [
       ['Good for', 'Drivers with a new diagnosis, a stroke or injury, or a change in vision, thinking or movement'],
       ['Licence needed?', 'Yes. You need to be licensed to drive on the day'],
+      ['Off the road', 'Vision, thinking, movement and road rules, plus your health'],
       ['In the car', 'You drive a dual control car. A driving instructor sits beside you, and your OT watches from the back seat'],
       ['Who comes', 'Just you. You can bring someone along for the first part, before the drive'],
     ],
@@ -39,17 +43,40 @@ const WHICH = [
 ]
 
 const STEPS = [
-  ['Off the road', 'We sit down together, talk, and do some short checks. No driving yet.'],
+  ['Off the road', 'The pre-drive assessment. We talk, then check your vision, thinking, movement and road rules.'],
   ['In the car', 'Then we head out. It can be the same day. We start somewhere quiet and build up from there.'],
   ['Your answer', 'We tell you what we saw, what it means and what to do next. You get it in writing.'],
 ]
 
+/* Plain name, then the clinical name. Every check here is a screen: anything
+   unusual goes to an optometrist. */
+const VISION = [
+  [['Sharpness', 'Visual acuity'], 'You read a letter chart with each eye, then both together', 'Reading signs in time to act on them'],
+  [['Side vision', 'Visual fields'], 'You look straight at us and say when you spot a finger moving in from each corner', 'Noticing a car or a person coming from the side'],
+  [['Quick looks', 'Saccades'], 'Your eyes jump between two coloured pens while your head stays still', 'Going from the road, to the mirror, to your speed, and back'],
+  [['Smooth tracking', 'Visual pursuits'], 'Your eyes follow a slow moving pen', 'Keeping track of a moving car, bike or person'],
+  [['Eyes working together', 'Convergence'], 'You watch a target come towards your nose and say when it goes double', 'Seeing one clear picture when you look from the road to the dash'],
+  [['Eyes guiding hands', 'Visual motor'], 'You copy shapes that get trickier as you go', 'Seeing a bend and steering the right amount to match it'],
+]
+
 const OFF_ROAD = [
-  ['Vision', 'A letter chart, how far you can see to each side, and how your eyes follow something moving', 'Spotting signs, mirrors, and people stepping out'],
-  ['Thinking and attention', 'Short puzzles on paper or a tablet. Some are timed', 'Picking out what matters, and keeping up when a lot happens at once'],
-  ['Movement', 'Strength, reach, coordination, and turning your head', 'Steering, braking, and checking your blind spot'],
+  ['Thinking and attention', 'Timed puzzles on paper or a tablet. You tune out what doesn\'t matter, and switch between two things', 'Picking out what\'s important, and keeping up when a lot happens at once'],
+  ['Movement', 'Turning your head, reach, strength, coordination, and the feeling in your hands and feet', 'Steering, moving between the pedals, and checking your blind spot'],
   ['Road rules', 'Diagrams of intersections, and photos of real hazards', 'Knowing who goes first without stopping to work it out'],
-  ['Your story', 'A chat about your health, any medication, your driving so far, and where you want driving to take you. For learners, a parent or carer also fills in a short form about things like cooking, shopping and catching the bus', 'Planning a meal and planning a drive use a lot of the same skills'],
+  ['Your story', 'A chat about your health, any medication, how you learn best, how you get around now, and where you want to drive', 'It tells us what to look for in the car, and what will help you'],
+]
+
+/* Operational, tactical and strategic skills (Michon), in plain words. */
+const LIFE = [
+  ['Doing', 'Following a simple recipe, running the washing machine, or steering a trolley around a busy supermarket', 'Steering, braking, and staying in your lane'],
+  ['Adapting', 'Swapping an ingredient you\'ve run out of, or sorting it out when the bus doesn\'t come', 'Someone cuts in, a ball rolls out, or the road is closed'],
+  ['Planning', 'Writing a shopping list, sticking to a budget, and getting out the door on time', 'Knowing the way, leaving enough time, and checking you have fuel'],
+]
+
+const LIFE_HOW = [
+  ['Before the day', 'A parent, carer or someone who knows you well fills in a life skills checklist. It covers home, cooking, shopping, money and getting around. We use it to see which skills you already have, and which ones to build first.'],
+  ['On the day', 'We teach you something, then you try it. Like how to spot what matters on the road: brake lights, side streets, people about to cross. You don\'t need to know it already. We\'re looking at what helps it stick.'],
+  ['The bigger picture', 'We ask why you want to drive, and if it\'s your idea or someone else\'s. We also talk about how much time you have to practise, and what it costs to run a car.'],
 ]
 
 const IN_CAR = [
@@ -61,11 +88,11 @@ const IN_CAR = [
       ['No Ls yet', 'You ride as a passenger while someone else drives. You tell us what you see and what you\'d do'],
     ],
     items: [
-      ['Lane position', 'Knowing where the car is sitting in its lane'],
-      ['Scanning', 'Noticing signs, brake lights, people and side streets'],
-      ['Judging gaps', 'Picking when it\'s safe to go at an intersection'],
-      ['Problem solving', 'What you\'d do if something went wrong, like the car breaking down'],
-      ['Learning', 'How you pick up something new, and what helps when it gets stressful'],
+      ['Lane position', 'Telling us where the car is sitting in its lane, and why it moved'],
+      ['Scanning', 'Spotting signs, brake lights, people and side streets. We start with one thing, then add more as you go'],
+      ['Judging gaps', 'Knowing where to look at an intersection, and picking when it\'s safe to go'],
+      ['Problem solving', 'What you\'d do if the car broke down right here: where to stop, what comes first, and who to call'],
+      ['Learning', 'How you take on instructions, and what helps you stay calm when it gets stressful'],
     ],
     note: 'We do one thing at a time, so it doesn\'t pile up. It isn\'t a practice driving test.',
   },
@@ -93,8 +120,8 @@ const ANSWERS = [
   ['Potential to drive', [
     ['Ready now', 'Get your Ls, or carry on with lessons.'],
     ['Ready with support', 'Lessons with an instructor who teaches the way you learn.'],
-    ['Not yet', 'A plan for the skills to build first.'],
-    ['Not driving', 'Other ways to get where you want to go.'],
+    ['Not yet', 'A plan for the skills to build first, at home and with your OT. Then we look again.'],
+    ['Not driving', 'A plan for getting around your own way, like the bus, the train or rideshare.'],
   ]],
   ['Fitness to drive', [
     ['Keep driving', 'No changes needed.'],
@@ -114,10 +141,32 @@ const FAQS = [
     a: <>In WA, yes, if it is permanent or long term and likely to affect your driving. That includes people on their Ls. You can <a className="text-link" href="https://www.transport.wa.gov.au/licensing/report-a-medical-condition.asp" target="_blank" rel="noopener">read the rules and report it on the Department's website</a>. If you aren't sure whether yours counts, ask your doctor.</>,
   },
   {
-    q: 'I\'m a GP or support coordinator. Can I refer someone?',
-    a: <>Yes. Ask them to join the waitlist, or email <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> and we'll tell you when bookings open. On WA's Medical Assessment Certificate (M107A), you can ask for an occupational therapist assessment.</>,
+    q: 'I\'m a support coordinator. Can I refer someone?',
+    a: <>Yes. Ask them to join the waitlist, or email <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> and we'll tell you when bookings open.</>,
   },
 ]
+
+function CheckTable({ heads, rows }) {
+  return (
+    <table className="assess">
+      <thead><tr>{heads.map((h) => <th scope="col" key={h}>{h}</th>)}</tr></thead>
+      <tbody>
+        {rows.map(([what, how, why]) => {
+          const [name, term] = [].concat(what)
+          return (
+            <tr key={name}>
+              <th scope="row">{name}{term && <span className="assess-term">{term}</span>}</th>
+              <td><span className="assess-label">{heads[1]}</span>{how}</td>
+              <td><span className="assess-label">{heads[2]}</span>{why}</td>
+            </tr>
+          )
+        })}
+      </tbody>
+    </table>
+  )
+}
+
+const CHECK_HEADS = ['What we look at', 'How we check it', 'Why it matters on the road']
 
 export default function DrivingOT() {
   return (
@@ -166,23 +215,29 @@ export default function DrivingOT() {
 
       <section aria-labelledby="off-title">
         <div className="wrap">
-          <SecIntro title="Part one: off the road" id="off-title">Five areas, one at a time. Breaks are fine.</SecIntro>
-          <table className="assess">
-            <thead><tr><th scope="col">What we look at</th><th scope="col">How we check it</th><th scope="col">Why it matters on the road</th></tr></thead>
-            <tbody>
-              {OFF_ROAD.map(([what, how, why]) => (
-                <tr key={what}>
-                  <th scope="row">{what}</th>
-                  <td><span className="assess-label">How we check it</span>{how}</td>
-                  <td><span className="assess-label">Why it matters</span>{why}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <SecIntro title="Part one: off the road" id="off-title">This is the pre-drive assessment. Potential to drive and Fitness to drive both start here. We go one thing at a time, and breaks are fine.</SecIntro>
+          <h3 className="assess-h">Vision</h3>
+          <p className="assess-p">Much more than a letter chart. If you wear glasses or contacts, keep them on. If something needs a closer look, we'll point you to an optometrist.</p>
+          <CheckTable heads={CHECK_HEADS} rows={VISION} />
+          <h3 className="assess-h">Thinking, moving and knowing the road</h3>
+          <CheckTable heads={CHECK_HEADS} rows={OFF_ROAD} />
         </div>
       </section>
 
-      <section className="tint-section" aria-labelledby="car-title">
+      <section id="life-skills" className="tint-section jump-target" aria-labelledby="life-title">
+        <div className="wrap">
+          <SecIntro title="Potential to drive: your life skills count" id="life-title">
+            Driving is doing, adapting and planning, all at once. You already practise those at home. So we look at the life
+            skills you have now, and how they cross over to driving.
+          </SecIntro>
+          <CheckTable heads={['The skill', 'In everyday life', 'On the road']} rows={LIFE} />
+          <div className="grid grid-3" style={{ marginTop: 40 }}>
+            {LIFE_HOW.map(([h, p]) => <article className="card" key={h}><h3>{h}</h3><p style={{ margin: '8px 0 0' }}>{p}</p></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="car-title">
         <div className="wrap">
           <SecIntro title="Part two: in the car" id="car-title">Who sits where, and what we look at.</SecIntro>
           <div className="grid grid-2">
@@ -216,14 +271,36 @@ export default function DrivingOT() {
         </div>
       </section>
 
-      <section aria-labelledby="faq-title">
+      <section id="gps" className="jump-target" aria-labelledby="gp-title">
+        <div className="wrap drive-gp">
+          <div>
+            <h2 className="sec-head" id="gp-title">Fitness to drive: for GPs</h2>
+            <p className="lead">Not sure if your patient is safe to drive? That's what this assessment is for. With their okay, you get a written report with what we saw and what we recommend.</p>
+            <h3>Think of us when</h3>
+            <ul>
+              <li>You can't say fit or unfit on their Medical Assessment Certificate (M107A). The form lets you ask for an occupational therapist assessment</li>
+              <li>A stroke, brain injury or new diagnosis is changing what they can do</li>
+              <li>Their vision, thinking, strength or coordination has changed</li>
+              <li>They or their family are worried about near misses, getting lost or freezing in traffic</li>
+            </ul>
+          </div>
+          <article className="card">
+            <h3>Book a lunch and learn</h3>
+            <p>We'll come to your practice in Perth, bring lunch, and talk for 30 minutes, questions included.</p>
+            <p>We cover when to refer, what we check, and what you get back.</p>
+            <Btn href={LUNCH_MAIL} big>Email us to book</Btn>
+          </article>
+        </div>
+      </section>
+
+      <section className="tint-section" aria-labelledby="faq-title">
         <div className="wrap">
           <SecIntro title="Good questions" id="faq-title" />
           <Faq items={FAQS} />
         </div>
       </section>
 
-      <section id="free-tools" className="tint-section jump-target" aria-labelledby="tools-title">
+      <section id="free-tools" className="jump-target" aria-labelledby="tools-title">
         <div className="wrap hero-split" style={{ alignItems: 'center' }}>
           <a href={GIVEWAY_APP}>
             <img src="/giveway/img/poster.webp" width="1280" height="800" loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: 'var(--r-l)', display: 'block' }}
