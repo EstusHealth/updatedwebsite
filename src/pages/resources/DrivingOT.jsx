@@ -40,7 +40,7 @@ const WHICH = [
 
 const STEPS = [
   ['Off the road', 'We sit down together, talk, and do some short checks. No driving yet.'],
-  ['In the car', 'On another day, we head out. We start somewhere quiet and build up from there.'],
+  ['In the car', 'Then we head out. It can be the same day. We start somewhere quiet and build up from there.'],
   ['Your answer', 'We tell you what we saw, what it means and what to do next. You get it in writing.'],
 ]
 
