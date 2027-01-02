@@ -40,7 +40,7 @@ export const SERVICES = [
   { to: '/services/occupational-therapy', label: 'Ongoing OT', line: 'Regular sessions on daily life' },
   { to: '/services/small-hinges', label: 'Short-term OT', line: 'One thing, one session' },
   { to: '/services/gaming-informed-therapy', label: 'Gaming-informed therapy', line: 'Therapy through the games you love' },
-  { to: '/resources/driving-ot', label: 'Driving OT', line: 'Opening soon in Perth', soon: true },
+  { to: '/resources/driving-ot', label: 'Driving OT', line: 'Launching 2027 in Perth', soon: true },
 ]
 
 // The primary call to action. /contact is "Get started": people send the

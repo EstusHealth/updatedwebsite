@@ -4,10 +4,11 @@ import SEO from '../components/SEO'
 import Film from '../components/Film'
 import Finder from '../components/Finder'
 import Clip from '../components/Clip'
+import DrivingLaunch from '../components/DrivingLaunch'
 import Journey from '../components/Journey'
 import WatchListen from '../components/WatchListen'
 import { Btn, BookButton, Crew, FactBand, SecIntro, TeamPhoto } from '../components/Bits'
-import { CAPACITY, DRIVING_WAITLIST } from '../lib/site'
+import { CAPACITY } from '../lib/site'
 import { STAY } from '../lib/facts'
 
 const MOMENTS = [
@@ -77,13 +78,7 @@ export default function Home() {
               <p>Minecraft and other games as a way in, plus our own moderated server.</p>
               <span className="go">See how games help</span>
             </Link>
-            <div className="door door--drive">
-              <div>
-                <h3>Driving OT is opening soon in Perth</h3>
-                <p>Learner drivers and fitness to drive, in person. Get on the list and we'll tell you first.</p>
-              </div>
-              <a className="btn btn--alt" style={{ color: 'var(--navy)', borderColor: 'var(--navy)' }} href={DRIVING_WAITLIST} target="_blank" rel="noopener">Join the waitlist</a>
-            </div>
+            <DrivingLaunch />
           </div>
 
           <div id="start" className="start-box jump-target" role="group" aria-labelledby="start-title">

@@ -28,7 +28,7 @@ const SERVICES = [
   ['Short-term OT', '/services/small-hinges', `One online session on one thing that is hard at home, with something to try that week. Formerly called Small Hinges. Add more if wanted, up to six sessions. Common areas: ${SHORT_TERM.map((q) => q.h.toLowerCase()).join(', ')}.`],
   ['Gaming-Informed Therapy', '/services/gaming-informed-therapy', 'Therapy that uses games as a real clinical medium, plus a private, clinician-moderated Minecraft Bedrock server for clients between sessions.'],
   ['Assessments & Reports', '/services/assessments-reports', 'Functional capacity assessments, NDIS reports and OT documentation. Done by Nik Peshwani.'],
-  ['Driving OT (coming soon)', '/resources/driving-ot', 'In-person driving assessments in Perth for learner drivers and fitness to drive. Waitlist open now.'],
+  ['Driving OT (coming soon)', '/resources/driving-ot', 'In-person driving assessments in Perth for learner drivers and fitness to drive, launching 2027 as Driving on the Spectrum. Waitlist open now.'],
 ]
 
 const STEPS = [

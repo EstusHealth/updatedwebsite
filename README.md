@@ -83,6 +83,12 @@ if someone has turned movement off.
 - The others (`gaming-*`, `lane`, `tesla-live`) have a `.webp` still that is the clip's first frame.
 - To stop one moving, swap `LivePortrait` for `Portrait`, or take the `<Live>` wrapper off the image.
 
+## Driving on the Spectrum launch block
+
+`src/components/DrivingLaunch.jsx`, on the home page and the Driving OT page. The footage is `public/clips/driving-launch.mp4`
+(20 seconds, silent) with a `.webp` still of its first frame. The words are in the component. When bookings open, change
+"Coming soon. Launching 2027." and the button there, and the badge in `src/pages/resources/DrivingOT.jsx`.
+
 ## Clips and photos
 
 - `public/clips/`: silent loops cut from the Shorts B-roll Library, 540 x 720,

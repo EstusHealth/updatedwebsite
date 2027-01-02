@@ -1,5 +1,6 @@
 import SEO, { breadcrumb } from '../../components/SEO'
 import { PageHero, CTABand, Btn, ReferralButton, SecIntro } from '../../components/Bits'
+import DrivingLaunch from '../../components/DrivingLaunch'
 import { GIVEWAY_APP, DRIVING_WAITLIST } from '../../lib/site'
 
 /* ==========================================================================
@@ -43,7 +44,7 @@ export default function DrivingOT() {
           { name: 'Driving OT', path: '/resources/driving-ot' },
         ])}
       />
-      <PageHero badge="Driving assessments coming soon" title="Driving is an occupation." accent="Train it like one."
+      <PageHero badge="Driving assessments launching 2027" title="Driving is an occupation." accent="Train it like one."
         sub2="Free driving resources, built by occupational therapists in Perth."
         sub="Reading a handbook and reading a road are two different skills. These tools work on the second one: seeing the scene, spotting the hazard, and choosing the safe move before you are doing it at 60km/h."
         photo={{ src: '/clips/tesla-live.webp', alt: 'A grey Tesla from above, with clouds and trees reflected in its glass roof', w: 900, h: 900, live: { name: 'tesla-live', label: 'drone footage of a Tesla as Liam gets in' } }}>
@@ -51,6 +52,11 @@ export default function DrivingOT() {
         <Btn to="/resources/learner-driver-quiz" variant="btn--alt" big>Learner Driver Quiz</Btn>
         <Btn href={DRIVING_WAITLIST} variant="btn--ghost" big>Join the waitlist</Btn>
       </PageHero>
+
+      {/* The launch */}
+      <section>
+        <div className="wrap"><DrivingLaunch as="h2" link={false} /></div>
+      </section>
 
       {/* The game */}
       <section id="give-way" className="jump-target">

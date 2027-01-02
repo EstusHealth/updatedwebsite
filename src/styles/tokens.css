@@ -457,9 +457,19 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
 .door--ot p { font-size: 1.25rem; max-width: 34ch; }
 .door--hinge { background: #1B6F7D; }
 .door--game { background: var(--plum-fill); }
-.door--drive { grid-column: 1 / -1; background: var(--surface-2); color: var(--text); min-height: 0; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
-.door--drive h3 { font-size: 1.75rem; }
-.door--drive p { max-width: 56ch; color: var(--text-soft); }
+/* Driving on the Spectrum launch block (components/DrivingLaunch.jsx) */
+.drive-launch { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: 500px; border-radius: var(--r-l); background: #161B42; color: #fff; }
+.doors > .drive-launch { grid-column: 1 / -1; }
+.drive-launch .live { position: absolute; inset: 0; z-index: -1; }
+.drive-launch .live img { width: 100%; height: 100%; object-fit: cover; object-position: 75% 50%; }
+.drive-launch .live video { border-radius: 0; object-position: 75% 50%; }
+.drive-launch .live::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(13 18 51 / .94), rgb(13 18 51 / .86) 36%, rgb(13 18 51 / .3) 56%, transparent 72%); pointer-events: none; }
+.drive-launch .live-btn { z-index: 1; right: 20px; bottom: 20px; }
+.drive-launch-words { width: min(100%, 560px); padding: 48px 36px; }
+.drive-launch h2, .drive-launch h3 { color: #fff; font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+.drive-launch p { margin: 16px 0 0; font-size: 1.1875rem; max-width: 44ch; }
+.drive-launch .drive-launch-tag { margin: 0 0 14px; padding-top: 16px; font-weight: 700; background: linear-gradient(90deg, #5670BD 25%, #3F8CC4 25% 50%, #2CA5B8 50% 75%, #C673B0 75%) 0 0 / 176px 6px no-repeat; }
+.drive-launch .hero-cta { gap: 12px 24px; margin-top: 26px; }
 
 .tools-list { list-style: none; margin: 0; padding: 0; }
 .tools-list a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 130px; gap: 8px 32px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line); }
@@ -696,6 +706,11 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
   .nav-in { gap: 12px; }
 }
 @media (max-width: 1000px) {
+  .drive-launch { flex-direction: column; align-items: stretch; }
+  .drive-launch .live { position: relative; inset: auto; z-index: 0; aspect-ratio: 2 / 1; }
+  .drive-launch .live::after { background: linear-gradient(0deg, #161B42, transparent 26%); }
+  .drive-launch .live-btn { right: 14px; bottom: 14px; }
+  .drive-launch-words { width: auto; padding: 12px 24px 30px; }
   .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-split, .finder, .two-col { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .answer { position: static; }
@@ -720,6 +735,7 @@ html[data-size="3"] .nav-cta .btn { white-space: nowrap; padding-inline: 16px; }
   .seq > li:not(:last-child)::after { display: block; top: 52px; bottom: -24px; left: 25px; right: auto; width: 3px; height: auto; }
   .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .moments p { font-size: 1.1875rem; margin-top: 12px; }
+  .drive-launch .live { aspect-ratio: 5 / 4; }
   .clip { border-radius: 18px; }
   .areas { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .crew li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 20px; align-items: center; }
@@ -781,8 +797,7 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   .door--game > img { left: 0; width: 100%; height: 176px; object-position: 50% 14%; }
   .door--hinge { padding: 200px 28px 28px; }
   .door--hinge > img { left: 0; width: 100%; height: 176px; }
-  .door--drive .btn { width: 100%; }
-}
+  }
 
 /* 23 · GUIDES ON PHONES =================================================== */
 @media (max-width: 680px) {
