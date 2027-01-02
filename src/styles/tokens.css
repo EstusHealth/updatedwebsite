@@ -959,6 +959,7 @@ html[data-size="3"] .mins { white-space: normal; }
 .drive-car img { display: block; width: 100%; height: auto; }
 .drive-car h3 { font-size: 1.5rem; margin-top: 26px; }
 .drive-car > :not(img) { margin-inline: 28px; }
+.drive-car h4 { margin-block: 22px 8px; font-size: 1.125rem; }
 .drive-car > p { margin-block: 8px 18px; color: var(--text-soft); }
 .drive-car > dl + p { margin-block: 16px 0; }
 .assess { width: 100%; border-collapse: collapse; text-align: left; font-size: 1.125rem; }

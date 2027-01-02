@@ -22,8 +22,8 @@ const WHICH = [
     id: 'potential', h: 'Potential to drive', ask: 'Could I learn to drive, and what would help?',
     rows: [
       ['Good for', 'Learners who find lessons overwhelming, and anyone still deciding if driving is for them'],
-      ['Ls needed?', 'No. You can do this before you get them'],
-      ['In the car', 'You start in the passenger seat'],
+      ['Ls needed?', 'No. You can do this with or without them'],
+      ['In the car', 'On your Ls, you drive. No Ls yet, you ride as a passenger'],
       ['Who comes', 'Bring a parent, carer or someone who knows you well'],
     ],
   },
@@ -32,8 +32,8 @@ const WHICH = [
     rows: [
       ['Good for', 'Drivers with a new diagnosis, a stroke or injury, or a change in vision, thinking or movement'],
       ['Licence needed?', 'Yes. You need to be licensed to drive on the day'],
-      ['In the car', 'You drive, and we watch'],
-      ['Who comes', 'Just you, or bring someone to part one'],
+      ['In the car', 'You drive a dual control car. A driving instructor sits beside you, and your OT watches from the back seat'],
+      ['Who comes', 'Just you. You can bring someone along for the first part, before the drive'],
     ],
   },
 ]
@@ -55,18 +55,28 @@ const OFF_ROAD = [
 const IN_CAR = [
   {
     id: 'car-potential', img: '/img/drive-passenger-1000.webp', alt: 'Liam getting into the front passenger seat of a grey car, seen from above',
-    h: 'Potential to drive: you start as the passenger', p: 'Someone else drives. You do one job at a time, so it doesn\'t pile up.',
-    items: [
-      ['Lane position', 'Call out where the car is sitting in its lane'],
-      ['Scanning', 'Call out what you see: signs, brake lights, people, side streets'],
-      ['Judging gaps', 'Say when it\'s safe to go at an intersection'],
-      ['Problem solving', 'Talk us through what you\'d do if the car broke down'],
+    h: 'Potential to drive', p: 'Your seat depends on whether you have your Ls.',
+    seats: [
+      ['On your Ls', 'You drive a dual control car. A driving instructor sits beside you, and your OT watches from the back seat'],
+      ['No Ls yet', 'You ride as a passenger while someone else drives. You tell us what you see and what you\'d do'],
     ],
-    note: 'Got your Ls? You may have a turn behind the wheel too. It isn\'t a practice driving test. We\'re looking at how you pick up something new, and what helps when it gets stressful.',
+    items: [
+      ['Lane position', 'Knowing where the car is sitting in its lane'],
+      ['Scanning', 'Noticing signs, brake lights, people and side streets'],
+      ['Judging gaps', 'Picking when it\'s safe to go at an intersection'],
+      ['Problem solving', 'What you\'d do if something went wrong, like the car breaking down'],
+      ['Learning', 'How you pick up something new, and what helps when it gets stressful'],
+    ],
+    note: 'We do one thing at a time, so it doesn\'t pile up. It isn\'t a practice driving test.',
   },
   {
     id: 'car-fitness', img: '/img/drive-wheel-1000.webp', alt: 'A woman in sunglasses driving, both hands on the wheel',
-    h: 'Fitness to drive: you drive, we watch', p: 'We write down what we see on the road, not just what a test score says.',
+    h: 'Fitness to drive', p: 'You drive a dual control car, with two people on board to keep it safe and see how you go.',
+    seats: [
+      ['You', 'In the driver\'s seat'],
+      ['Driving instructor', 'In the front passenger seat, with their own set of controls. They can step in if they need to'],
+      ['Your OT', 'In the back seat, watching how you use the pedals and wheel, and how you respond to the road, other people and the instructor'],
+    ],
     items: [
       ['Car control', 'Steering, pedals, gears and indicators'],
       ['Looking', 'Mirrors, head checks, and noticing people and bikes'],
@@ -81,7 +91,7 @@ const IN_CAR = [
 
 const ANSWERS = [
   ['Potential to drive', [
-    ['Ready now', 'Carry on with lessons.'],
+    ['Ready now', 'Get your Ls, or carry on with lessons.'],
     ['Ready with support', 'Lessons with an instructor who teaches the way you learn.'],
     ['Not yet', 'A plan for the skills to build first.'],
     ['Not driving', 'Other ways to get where you want to go.'],
@@ -174,13 +184,16 @@ export default function DrivingOT() {
 
       <section className="tint-section" aria-labelledby="car-title">
         <div className="wrap">
-          <SecIntro title="Part two: in the car" id="car-title">This is where the two are different.</SecIntro>
+          <SecIntro title="Part two: in the car" id="car-title">Who sits where, and what we look at.</SecIntro>
           <div className="grid grid-2">
             {IN_CAR.map((c) => (
               <article className="card drive-car" key={c.id}>
                 <img src={c.img} alt={c.alt} width="1000" height="626" loading="lazy" />
                 <h3>{c.h}</h3>
                 <p>{c.p}</p>
+                <h4>Who sits where</h4>
+                <dl>{c.seats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                <h4>What we look at</h4>
                 <dl>{c.items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
                 <p>{c.note}</p>
               </article>
