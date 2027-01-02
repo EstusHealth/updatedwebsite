@@ -15,8 +15,8 @@ import { DRIVING_WAITLIST } from '../lib/site'
    The service has not launched. Keep "Coming soon" until bookings open.
    ========================================================================== */
 const PARTS = [
-  { at: 0, name: 'Potential to drive', body: 'For learners, and anyone still deciding if driving is for them. Off the road first, then in the car.' },
-  { at: 9.7, name: 'Fitness to drive', body: 'For drivers whose health has changed, or whose doctor needs to know more before signing the form.' },
+  { at: 0, name: 'Potential to drive', body: 'Could I learn to drive? For learners, and anyone still deciding.' },
+  { at: 9.7, name: 'Fitness to drive', body: 'Is it safe for me to drive? For drivers whose health has changed.' },
 ]
 const FILES = { wide: '/clips/driving-hero.mp4' }
 

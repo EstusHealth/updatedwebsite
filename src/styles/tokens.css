@@ -947,54 +947,48 @@ html[data-size="3"] .mins { white-space: normal; }
 }
 
 /* The Driving OT page (pages/resources/DrivingOT.jsx) */
-.drive-which { border-top: 8px solid var(--teal-brand); }
-.drive-which--fitness { border-top-color: var(--plum-brand); }
-.drive-which h3 { font-size: 1.875rem; }
-.drive-which .drive-ask { margin: 8px 0 20px; font-size: 1.25rem; line-height: 1.35; color: var(--text-soft); }
-.drive-which dl, .drive-car dl, .drive-answers dl { margin: 0; }
-.drive-which dl > div, .drive-car dl > div { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 2px 16px; }
-.drive-which dt, .drive-car dt { font-weight: 700; color: var(--heading); }
-.drive-which dd, .drive-car dd, .drive-answers dd { margin: 0; }
-.drive-car { padding: 0 0 28px; overflow: hidden; }
-.drive-car img { display: block; width: 100%; height: auto; }
-.drive-car h3 { font-size: 1.5rem; margin-top: 26px; }
-.drive-car > :not(img) { margin-inline: 28px; }
-.drive-car h4 { margin-block: 22px 8px; font-size: 1.125rem; }
-.drive-car > p { margin-block: 8px 18px; color: var(--text-soft); }
-.drive-car > dl + p { margin-block: 16px 0; }
-.assess { width: 100%; border-collapse: collapse; text-align: left; font-size: 1.125rem; }
-.assess th, .assess td { padding: 20px 28px 20px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
-.assess thead th { padding-block: 0 12px; font-weight: 700; color: var(--teal); }
-.assess tbody th { width: 24%; font-family: var(--f-head); font-weight: 600; font-size: 1.3125rem; line-height: 1.25; color: var(--heading); }
-.assess tbody td:nth-child(2) { width: 42%; }
-.assess tbody td:nth-child(3) { color: var(--text-soft); }
-.assess-label { display: none; }
-.assess-term { display: block; margin-top: 2px; font-family: var(--f-body); font-weight: 400; font-size: 1rem; color: var(--text-soft); }
-.assess-h { font-size: 1.75rem; margin: 0 0 12px; }
-.assess + .assess-h { margin-top: 64px; }
-.assess-p { max-width: 760px; margin: 0 0 28px; color: var(--text-soft); }
-.drive-gp { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px 64px; align-items: start; }
-.drive-gp .lead { margin: 16px 0 28px; }
-.drive-gp ul { margin: 12px 0 0; padding-left: 1.2em; }
-.drive-gp li + li { margin-top: 10px; }
-.drive-gp .card { border-top: 8px solid var(--plum-brand); }
-.drive-gp .card p { margin: 10px 0 0; }
-.drive-gp .card .btn { margin-top: 22px; }
-.drive-answers { gap: 48px 64px; }
-.drive-answers h3 { font-size: 1.5rem; margin-bottom: 14px; }
-.drive-answers dl > div { padding: 14px 0; border-top: 1px solid rgb(255 255 255 / .28); }
-.drive-answers dt { font-family: var(--f-head); font-weight: 600; font-size: 1.25rem; color: #fff; }
-.drive-answers dd { margin-top: 2px; color: var(--on-dark-soft); }
-@media (max-width: 1000px) {
-  .drive-which dl > div, .drive-car dl > div { grid-template-columns: minmax(0, 1fr); }
-}
+.drive-checks, .drive-pairs, .drive-seats ul, .drive-answers ul { list-style: none; margin: 0; padding: 0; }
+.drive-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; }
+.drive-checks svg { color: var(--teal); }
+.drive-checks li:last-child svg { color: var(--mauve); }
+.drive-checks h3 { margin: 12px 0 2px; font-size: 1.75rem; }
+.drive-checks p { margin: 0; color: var(--text-soft); }
+.drive-more { margin-top: 48px; }
+.drive-more dl { margin: 0; padding-bottom: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; }
+.drive-more dt { font-weight: 700; color: var(--heading); }
+.drive-more dt span { font-weight: 400; color: var(--text-soft); }
+.drive-more dd { margin: 0; color: var(--text-soft); }
+.drive-pairs li { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); gap: 32px; align-items: center; padding: 26px 0; border-top: 2px solid var(--line); font-family: var(--f-head); font-size: clamp(1.375rem, 2.6vw, 2rem); line-height: 1.15; color: var(--heading); }
+.drive-pairs svg { color: var(--mauve); }
+.drive-pairs strong { font-weight: 700; }
+.drive-seats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; align-items: center; }
+.drive-seats .lead { margin: 16px 0 20px; }
+.drive-seats li { padding: 12px 0; border-top: 1px solid var(--line); font-family: var(--f-head); font-weight: 600; font-size: 1.375rem; line-height: 1.2; color: var(--heading); }
+.drive-nols { margin: 20px 0 0; }
+.seat-map { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto; }
+.seat-map text { font-family: var(--f-head); font-weight: 700; font-size: 22px; fill: var(--heading); }
+.car-body { fill: var(--sky); stroke: var(--heading); stroke-width: 4; }
+.car-tyre { fill: var(--heading); }
+.car-glass { fill: var(--surface); stroke: var(--heading); stroke-width: 3; }
+.car-wheel { fill: none; stroke: var(--heading); stroke-width: 5; }
+.car-line { stroke: var(--heading); stroke-width: 3; stroke-linecap: round; fill: none; }
+.seat-you { fill: var(--teal-fill); }
+.seat-instructor { fill: var(--plum-brand); }
+.seat-ot { fill: var(--blue-fill); }
+.seat-empty { fill: var(--line); }
+.drive-answers { gap: 40px 64px; }
+.drive-answers h3 { font-size: 1.25rem; margin-bottom: 12px; color: var(--on-dark-accent); }
+.drive-answers li { padding: 14px 0; border-top: 1px solid rgb(255 255 255 / .28); font-family: var(--f-head); font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
+.drive-gp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 64px; align-items: center; }
+.drive-gp .lead { margin: 16px 0 0; max-width: 46ch; }
 @media (max-width: 760px) {
-  .drive-gp { grid-template-columns: minmax(0, 1fr); }
-  .wrap table.assess, .assess tbody, .assess tr, .assess th, .assess td { display: block; width: auto !important; }
-  .assess thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .assess tr { padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .assess th, .assess td { padding: 0 0 10px; border: 0; }
-  .assess-label { display: block; font-weight: 700; font-size: 1rem; color: var(--teal); }
+  .drive-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+  .drive-checks h3 { font-size: 1.375rem; }
+  .drive-more dl, .drive-seats, .drive-gp { grid-template-columns: minmax(0, 1fr); }
+  .drive-pairs li { grid-template-columns: 24px minmax(0, 1fr); gap: 6px 12px; padding: 20px 0; }
+  .drive-pairs span { grid-column: 1 / -1; }
+  .drive-pairs svg { width: 24px; }
+  .drive-gp .btn { justify-self: start; }
 }
 
 /* 26 · THE MEDIA PAGE =====================================================
